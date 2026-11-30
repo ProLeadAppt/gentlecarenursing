@@ -352,7 +352,7 @@ export const DVA_PAGE: ServicePageData = {
     },
     {
       id: "dva-referral",
-      question: "How do I refer a veteran for care?",
+      question: "How do I arrange DVA community nursing in Sydney?",
       answer:
         "Submit an enquiry through our Request Care form, or contact us directly. We'll work with the veteran, their family, and their treating team to arrange appropriate care.",
     },
@@ -364,6 +364,11 @@ export const DVA_PAGE: ServicePageData = {
       "Get in touch and we'll arrange the right care for you or your loved one.",
   },
   relatedLinks: [
+    {
+      title: "Clinical nursing at home",
+      href: "/services/nursing-care",
+      description: "Explore nursing care at home.",
+    },
     {
       title: "Post-hospital care after discharge",
       href: "/services/post-hospital-care",

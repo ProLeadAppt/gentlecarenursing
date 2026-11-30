@@ -107,7 +107,7 @@ export default function HomePageContent() {
                   </div>
                   <p>{item.description}</p>
                   <Link href={item.href} className="premium-text-link">
-                    Learn more<span className="sr-only"> about {item.label}</span><ArrowUpRight aria-hidden="true" />
+                    {item.href === "/dva" ? "Explore DVA community nursing" : <>Learn more<span className="sr-only"> about {item.label}</span></>}<ArrowUpRight aria-hidden="true" />
                   </Link>
                 </article>
               ))}
@@ -137,7 +137,7 @@ export default function HomePageContent() {
                   <h3>{item.label}</h3>
                   <p>{item.description}</p>
                   <Link href={item.href} className="premium-text-link">
-                    Read more<span className="sr-only"> about {item.label}</span><ArrowUpRight aria-hidden="true" />
+                    {item.href === "/services/nursing-care" ? "Explore in-home clinical nursing" : <>Read more<span className="sr-only"> about {item.label}</span></>}<ArrowUpRight aria-hidden="true" />
                   </Link>
                 </div>
               </article>
@@ -183,7 +183,10 @@ export default function HomePageContent() {
             <div className="premium-contact-note">
               <h3>Coordinators &amp; discharge planners</h3>
               <p>Support coordinators and discharge planners can contact us to discuss referral information, care needs and availability.</p>
-              <Link className="premium-text-link" href="/referrers">For referrers<ArrowUpRight aria-hidden="true" /></Link>
+              <div className="flex flex-wrap gap-x-6">
+                <Link className="premium-text-link" href="/referrers">For referrers<ArrowUpRight aria-hidden="true" /></Link>
+                <Link className="premium-text-link" href="/referral">Referral form<ArrowUpRight aria-hidden="true" /></Link>
+              </div>
             </div>
             <a href={SITE.phoneHref} className="premium-phone"><span>Phone</span>{SITE.phone}</a>
           </div>
