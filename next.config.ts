@@ -1,6 +1,24 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Retired June 2026 hubs. Child paths are listed before each hub so
+  // /compare and /guides match only themselves.
+  async redirects() {
+    return [
+      { source: "/compare/dva-community-nursing-vs-private-nursing", destination: "/dva", statusCode: 301 },
+      { source: "/compare/in-home-nursing-vs-residential-aged-care", destination: "/aged-care", statusCode: 301 },
+      { source: "/compare/registered-ndis-provider-vs-non-registered", destination: "/ndis", statusCode: 301 },
+      { source: "/compare/clinician-led-vs-agency-staff", destination: "/services/nursing-care", statusCode: 301 },
+      { source: "/compare", destination: "/services", statusCode: 301 },
+      { source: "/guides/in-home-care-after-stroke", destination: "/services/post-hospital-care", statusCode: 301 },
+      { source: "/guides/in-home-care-for-dementia", destination: "/aged-care", statusCode: 301 },
+      { source: "/guides/in-home-care-for-chronic-wounds", destination: "/services/nursing-care", statusCode: 301 },
+      { source: "/guides/support-for-family-carers-and-burnout", destination: "/blog/tips-for-family-carers-avoiding-burnout", statusCode: 301 },
+      { source: "/guides", destination: "/blog", statusCode: 301 },
+      { source: "/glossary", destination: "/faq", statusCode: 301 },
+      { source: "/care-finder", destination: "/contact", statusCode: 301 },
+    ];
+  },
   // Static Netlify rules do not cover function-rendered HTML. These four
   // baseline policies do not restrict the site's script or connection sources.
   // CSP and HSTS changes require separate integration/subdomain review.

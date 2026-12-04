@@ -6,9 +6,9 @@ import { createMetadata } from "@/lib/metadata";
 const canonical = `${INTEGRATIONS.siteUrl}/services/overnight-support`;
 
 export const metadata = createMetadata({
-  title: "Overnight Support & Sleepover Care at Home | Sydney",
+  title: { absolute: "Overnight Care at Home Sydney | Gentle Care Nursing" },
   description:
-    "Peace of mind while you sleep. Professional active overnight and sleepover care for NDIS and aged care participants across Sydney.",
+    "What is overnight care? Active overnight and sleepover support at home across Sydney for NDIS and aged care participants, so the whole family can rest.",
   canonical,
 });
 

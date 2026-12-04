@@ -30,10 +30,20 @@ export const defaultMetadata: Metadata = {
  * Helper to merge page metadata with defaults.
  * Ensures openGraph and twitter get title, description, images, and canonical per page.
  */
+function resolveTitleString(title: Metadata["title"]): string {
+  if (typeof title === "string") return title;
+  if (title && typeof title === "object") {
+    if ("absolute" in title && title.absolute) return title.absolute;
+    if ("default" in title && title.default) return title.default;
+  }
+  const fallback = defaultMetadata.title;
+  if (fallback && typeof fallback === "object" && "default" in fallback) return fallback.default;
+  return SITE.name;
+}
+
 export function createMetadata(overrides: Metadata & { canonical?: string }): Metadata {
-  const title = typeof overrides.title === "string" ? overrides.title : (overrides.title as { default?: string })?.default ?? defaultMetadata.title;
   const description = overrides.description ?? defaultMetadata.description;
-  const titleStr = typeof title === "object" && title && "default" in title ? (title as { default: string }).default : String(title);
+  const titleStr = resolveTitleString(overrides.title);
   const { canonical, ...rest } = overrides;
 
   return {

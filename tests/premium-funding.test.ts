@@ -29,7 +29,7 @@ const digest = (value: string | Buffer) => createHash("sha256").update(value).di
 const unchangedFiles: Record<string, string> = {
   "src/content/services.ts": "89829e044a911bf0f8b538bd5238d686ad923dad9caa2227ef0d43226b3f4349",
   "src/lib/schema.ts": "cce1b6aa737107e836ca23c623a6e2e3e584c87a96d0fbad555140566c5f0e33",
-  "src/lib/metadata.ts": "2bda40733fc97f460d2c16491dbc5819297f1a595e877de05fa7bdfdedfad47c",
+  "src/lib/metadata.ts": "e839300baf5b99d1c661836a598db0a883c8a836745c85c042b1c8ca9f10f84a",
   "src/lib/constants.ts": "f756543ddb3395af3de35f2b7a8bf336135773b556db8a3c21e4f96267d94a0c",
   "src/app/services/premium-care.css": "f22f1581e2afa7a066192400c353f7b54044d7b969ef1165a89fcd359ed5cfa0",
   "src/components/sections/ServicePageLayout.tsx": "76242bd93331cb18c6e52bb25895b8d95b657b64969079bc79946545df6cf1d5",
