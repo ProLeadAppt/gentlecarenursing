@@ -2,7 +2,7 @@ import "../../premium-editorial.css";
 import { notFound } from "next/navigation";
 import { createMetadata } from "@/lib/metadata";
 import { INTEGRATIONS } from "@/config/integrations";
-import { getArticleSchema } from "@/lib/schema";
+import { getArticleSchema, getFaqSchema } from "@/lib/schema";
 import { BlogPostLayout } from "@/components/sections/BlogPostLayout";
 import { getAllBlogPosts, getBlogPostBySlug } from "@/content/blog";
 
@@ -20,11 +20,11 @@ export async function generateMetadata({ params }: Props) {
   if (!post) return {};
 
   return createMetadata({
-    title: post.title,
-    description: post.excerpt,
+    title: post.seoTitle ? { absolute: post.seoTitle } : post.title,
+    description: post.metaDescription ?? post.excerpt,
     canonical: `${INTEGRATIONS.siteUrl}/blog/${slug}`,
     openGraph: {
-      images: [{ url: `${INTEGRATIONS.siteUrl}/blog/${slug}/opengraph-image`, width: 1200, height: 630, alt: post.title }],
+      images: [{ url: `${INTEGRATIONS.siteUrl}/blog/${slug}/opengraph-image`, width: 1200, height: 630, alt: post.seoTitle ?? post.title }],
     },
   });
 }
@@ -53,6 +53,12 @@ export default async function BlogPostPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
+      {post.faqs?.length ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(getFaqSchema(post.faqs)) }}
+        />
+      ) : null}
       <div className="premium-article">
         <BlogPostLayout post={post} />
       </div>

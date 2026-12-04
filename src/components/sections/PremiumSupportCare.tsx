@@ -12,6 +12,7 @@ import {
 } from "@/content/services";
 import { CTA_LINKS, SITE_LAST_UPDATED } from "@/lib/constants";
 import { getServiceSchema, getFaqSchema, getMedicalProcedureSchema } from "@/lib/schema";
+import { DraftReviewNotice } from "./DraftReviewNotice";
 
 // Explicit opt-in for existing standalone service routes. Funding and regional
 // pages retain their shared layouts. Keep original data and interactions;
@@ -57,6 +58,17 @@ export function PremiumSupportCare({ service }: { service: keyof typeof pageData
 
   return (
     <div className="premium-care">
+      {service === "palliative-care" ? (
+        <DraftReviewNotice
+          items={[
+            "Title and meta description",
+            "FAQ: What is palliative care at home?",
+          ]}
+        />
+      ) : null}
+      {service === "overnight-support" ? (
+        <DraftReviewNotice items={["FAQ: What is overnight care at home?"]} />
+      ) : null}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas) }} />
       <section className="care-hero care-section" aria-labelledby={`${service}-title`}>
         <div className="care-wrap">

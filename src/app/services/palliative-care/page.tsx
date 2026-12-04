@@ -6,9 +6,9 @@ import { createMetadata } from "@/lib/metadata";
 const canonical = `${INTEGRATIONS.siteUrl}/services/palliative-care`;
 
 export const metadata = createMetadata({
-  title: "Palliative Care at Home Sydney | Comfort & Symptom Support",
+  title: { absolute: "Palliative Care at Home Sydney | Gentle Care Nursing" },
   description:
-    "In-home palliative and end-of-life nursing across Sydney with comfort, symptom management, and family support in coordination with specialist palliative teams.",
+    "What is palliative care at home? In-home palliative nursing across Sydney with comfort, symptom support and family care, alongside palliative care teams.",
   canonical,
 });
 

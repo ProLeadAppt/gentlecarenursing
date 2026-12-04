@@ -9,6 +9,7 @@ import { ServiceCtaWithModal } from "./ServiceCtaWithModal";
 import { NDIS_PAGE, DVA_PAGE, AGED_CARE_PAGE, PRIVATE_NURSING_PAGE } from "@/content/services";
 import { CTA_LINKS, SITE_LAST_UPDATED } from "@/lib/constants";
 import { getServiceSchema, getFaqSchema, getMedicalProcedureSchema } from "@/lib/schema";
+import { DraftReviewNotice } from "./DraftReviewNotice";
 
 // Explicit opt-in for existing funded and self-funded care pathways.
 // Programme and private-care wording is retained, not newly verified.
@@ -48,6 +49,15 @@ export function PremiumFundingCare({ pathway }: { pathway: keyof typeof pageData
 
   return (
     <div className="premium-care premium-funding">
+      {pathway === "dva" ? (
+        <DraftReviewNotice
+          items={[
+            "Title and meta description",
+            "Quick facts eligibility line (Veteran Card wording)",
+            "FAQs on eligibility, referral and cost",
+          ]}
+        />
+      ) : null}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas) }} />
       <section className="care-hero care-section" aria-labelledby={`${pathway}-title`}>
         <div className="care-wrap">

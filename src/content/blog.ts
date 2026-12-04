@@ -17,11 +17,24 @@ export interface BlogAuthor {
   avatarSrc?: string;
 }
 
+export interface BlogFaq {
+  id: string;
+  question: string;
+  answer: string;
+}
+
 export interface BlogPost {
   slug: string;
   title: string;
   excerpt: string;
+  /** Document title when it must not pick up the long layout suffix. */
+  seoTitle?: string;
+  /** Meta description when it should differ from the card excerpt. */
+  metaDescription?: string;
   content: string;
+  faqs?: BlogFaq[];
+  /** Shown on preview builds only, above pages that still need approval. */
+  draftReview?: readonly string[];
   category: BlogCategory;
   author: BlogAuthor;
   publishedAt: string;
@@ -106,10 +119,13 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "choosing-the-right-home-care-provider",
     title: "How to Choose the Right Home Care Provider in Sydney",
+    seoTitle: "How to Choose a Home Care Provider in Sydney | Gentle Care",
     excerpt:
-      "Not all home care providers are the same. Here's what to look for when choosing in-home nursing and care for yourself or a loved one.",
+      "How to choose a home care provider in Sydney: what to check, questions to ask, red flags to avoid and how NDIS, DVA and aged care providers differ.",
+    metaDescription:
+      "How to choose a home care provider in Sydney: what to check, questions to ask, red flags to avoid and how NDIS, DVA and aged care providers differ.",
     content: `
-      <p>Choosing a home care provider is one of the most important decisions a family can make. The quality of care directly affects your loved one's safety, independence, and wellbeing. Here's how to make the right choice.</p>
+      <p class="short-answer"><strong>Short answer:</strong> Start with funding. Check the provider is registered for your NDIS plan, DVA or aged care. Then ask who leads clinical care, whether you will see the same nurse or carer each visit, how quickly they respond, and how they handle after-hours needs. Get pricing and the service agreement in writing before you sign.</p>
 
       <h2>Quality over volume</h2>
       <p>Large providers often manage hundreds of clients with rotating staff. This can mean inconsistent care, unfamiliar faces, and limited personal attention. Look for a provider that prioritises quality over volume: one that keeps their client list manageable so every person receives dedicated support.</p>
@@ -123,6 +139,16 @@ export const BLOG_POSTS: BlogPost[] = [
         <li><strong>Reviews and references:</strong> What do other families and professionals say?</li>
       </ul>
 
+      <h2>Check the provider matches your funding</h2>
+      <h3>NDIS participants</h3>
+      <p>If your plan is NDIA-managed, you must use a registered NDIS provider. You can check any provider on the NDIS Commission's provider register. Your support coordinator can help you compare options.</p>
+      <h3>Veterans with a DVA card</h3>
+      <p>DVA community nursing is only delivered by DVA contracted community nursing providers. You need a written referral from your GP, hospital doctor, discharge planner or nurse practitioner, and eligible veterans pay nothing for clinically required care.</p>
+      <h3>Older Australians (aged care at home)</h3>
+      <p>Since November 2025, government-funded home care runs through the Support at Home program. Start with an aged care assessment through My Aged Care on 1800 200 422. Once funding is approved, you choose a provider that suits you.</p>
+      <h3>Paying privately</h3>
+      <p>You can arrange private nursing or care without government funding. Ask for a written quote and service agreement before care starts.</p>
+
       <h2>Red flags to watch for</h2>
       <p>Be cautious of providers who:</p>
       <ul>
@@ -133,6 +159,9 @@ export const BLOG_POSTS: BlogPost[] = [
         <li>Are vague about pricing or service agreements</li>
       </ul>
 
+      <h2>Common questions</h2>
+      <!--faq-accordion-->
+
       <h2>The personalised-care difference</h2>
       <p>A personalised provider like Gentle Care Nursing Services takes a different approach. We intentionally limit our client load so we can offer:</p>
       <ul>
@@ -142,7 +171,42 @@ export const BLOG_POSTS: BlogPost[] = [
         <li>Direct access to our clinical director</li>
       </ul>
       <p>When you choose personalised, relationship-based care, you're choosing a team that knows your loved one by name, not by file number.</p>
+
+      <p><strong>Related pages:</strong> <a href="/dva">DVA community nursing</a>, <a href="/aged-care">aged care at home</a>, <a href="/ndis">NDIS support</a>, <a href="/private-nursing">private nursing</a> and <a href="/referral">request a referral</a>.</p>
     `,
+    faqs: [
+      {
+        id: "choose-home-care-provider",
+        question: "How do I choose a home care provider?",
+        answer:
+          "Start with funding. Check the provider is registered for your NDIS plan, DVA or aged care. Then ask who leads clinical care, whether you will see the same nurse or carer each visit, how quickly they respond, and how they handle after-hours needs. Get pricing and the service agreement in writing before you sign.",
+      },
+      {
+        id: "questions-for-home-care-provider",
+        question: "What questions should I ask a home care provider?",
+        answer:
+          "Ask whether they are a registered NDIS provider, a DVA contracted provider or an approved aged care provider. Ask what qualifications their nurses hold, whether you will have the same nurse each visit, how soon services can start, how they handle after-hours needs, and how they keep your family and coordinator updated.",
+      },
+      {
+        id: "aged-care-vs-nursing-home",
+        question: "What is the difference between aged care at home and a nursing home?",
+        answer:
+          "Aged care at home brings support to you, so you keep living in your own home. Since November 2025, government-funded home care runs through the Support at Home program, arranged through My Aged Care. A nursing home, also called an aged care home, is where you move in and receive care around the clock.",
+      },
+      {
+        id: "home-care-red-flags",
+        question: "What are the red flags when choosing a home care provider?",
+        answer:
+          "Be cautious if a provider takes more than 48 hours to reply to your first enquiry, cannot tell you who will provide care, skips a proper needs assessment, has high staff turnover or relies heavily on agency workers, or is vague about pricing and the service agreement.",
+      },
+    ],
+    draftReview: [
+      "Title and meta description",
+      "Short answer opening",
+      "Funding section, including that NDIA-managed plans must use registered providers",
+      "Four common questions",
+      "Related page links",
+    ],
     category: "family-carers",
     author: DEFAULT_AUTHOR,
     publishedAt: "2025-10-08",
