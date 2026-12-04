@@ -24,6 +24,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: `${INTEGRATIONS.siteUrl}/review`,
   },
+  openGraph: {
+    url: `${INTEGRATIONS.siteUrl}/review`,
+  },
 };
 
 export default function ReviewPage() {
