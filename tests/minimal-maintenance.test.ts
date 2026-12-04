@@ -18,6 +18,31 @@ test("application adds only the four baseline non-CSP response policies", async 
   }
 });
 
+test("retired hubs redirect with 301 and do not swallow child paths", async () => {
+  const redirects = await nextConfig.redirects!();
+  const expected: Array<[string, string]> = [
+    ["/compare/dva-community-nursing-vs-private-nursing", "/dva"],
+    ["/compare/in-home-nursing-vs-residential-aged-care", "/aged-care"],
+    ["/compare/registered-ndis-provider-vs-non-registered", "/ndis"],
+    ["/compare/clinician-led-vs-agency-staff", "/services/nursing-care"],
+    ["/compare", "/services"],
+    ["/guides/in-home-care-after-stroke", "/services/post-hospital-care"],
+    ["/guides/in-home-care-for-dementia", "/aged-care"],
+    ["/guides/in-home-care-for-chronic-wounds", "/services/nursing-care"],
+    ["/guides/support-for-family-carers-and-burnout", "/blog/tips-for-family-carers-avoiding-burnout"],
+    ["/guides", "/blog"],
+    ["/glossary", "/faq"],
+    ["/care-finder", "/contact"],
+  ];
+  assert.deepEqual(redirects.map(rule => [rule.source, rule.destination, rule.statusCode]), expected.map(([source, destination]) => [source, destination, 301]));
+  for (const rule of redirects) {
+    assert.equal("permanent" in rule, false);
+    assert.equal(rule.source.includes("*") || rule.source.includes(":"), false);
+  }
+  const compareHub = redirects.findIndex(rule => rule.source === "/compare");
+  assert.ok(redirects.slice(0, compareHub).every(rule => rule.source.startsWith("/compare/")));
+});
+
 test("minimal application header rule does not add script, transport, cache or MIME policy", async () => {
   const headers = (await nextConfig.headers!()).flatMap(rule => rule.headers);
   for (const { key } of headers) {

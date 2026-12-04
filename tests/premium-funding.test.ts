@@ -27,9 +27,9 @@ const digest = (value: string | Buffer) => createHash("sha256").update(value).di
 
 // Immutable pre-funding baseline hashes, stored here so tests are portable.
 const unchangedFiles: Record<string, string> = {
-  "src/content/services.ts": "89829e044a911bf0f8b538bd5238d686ad923dad9caa2227ef0d43226b3f4349",
+  "src/content/services.ts": "91a63438775a176469c64893624948d3776731f8b801e19d9669ab5f093fb120",
   "src/lib/schema.ts": "cce1b6aa737107e836ca23c623a6e2e3e584c87a96d0fbad555140566c5f0e33",
-  "src/lib/metadata.ts": "2bda40733fc97f460d2c16491dbc5819297f1a595e877de05fa7bdfdedfad47c",
+  "src/lib/metadata.ts": "e839300baf5b99d1c661836a598db0a883c8a836745c85c042b1c8ca9f10f84a",
   "src/lib/constants.ts": "f756543ddb3395af3de35f2b7a8bf336135773b556db8a3c21e4f96267d94a0c",
   "src/app/services/premium-care.css": "f22f1581e2afa7a066192400c353f7b54044d7b969ef1165a89fcd359ed5cfa0",
   "src/components/sections/ServicePageLayout.tsx": "76242bd93331cb18c6e52bb25895b8d95b657b64969079bc79946545df6cf1d5",
@@ -44,7 +44,7 @@ const unchangedFiles: Record<string, string> = {
 const metadataHashes: Record<string, string> = {
   "private-nursing": "46d9e3a31cb7a307707f3606d9e4adbd49d3801fba80fbedb9b69ab8334b4443",
   "ndis": "c18801fd4d35394644cbc933c8b06fbbcfd8b17c17fd3f0ba7a72b6aedd672dd",
-  "dva": "f7a10d0766d25ff5aea6b74d2839a6cea0fdf1d6b2a042aa6b1a88df9c5d681c",
+  "dva": "3dc4ab1c70740448c7eebd6ada797494b9b92be884ecf0a805100a9e67a6ba26",
   "aged-care": "50c054892f79de5b9c15c57c946d2acfe08646fed3bce9619555d193e8c86865"
 };
 

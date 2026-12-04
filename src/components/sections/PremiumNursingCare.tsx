@@ -8,6 +8,7 @@ import { ServiceCtaWithModal } from "./ServiceCtaWithModal";
 import { NURSING_CARE_PAGE } from "@/content/services";
 import { CTA_LINKS, SITE_LAST_UPDATED } from "@/lib/constants";
 import { getServiceSchema, getFaqSchema, getMedicalProcedureSchema } from "@/lib/schema";
+import { DraftReviewNotice } from "./DraftReviewNotice";
 
 // Existing service-layout wording, retained verbatim for this isolated route.
 const steps = [
@@ -39,6 +40,7 @@ export function PremiumNursingCare() {
 
   return (
     <div className="premium-care">
+      <DraftReviewNotice items={["FAQ: How do I get a nurse at home in Sydney?"]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas) }} />
       <section className="care-hero care-section" aria-labelledby="nursing-title">
         <div className="care-wrap">

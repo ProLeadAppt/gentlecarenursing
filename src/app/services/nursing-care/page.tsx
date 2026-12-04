@@ -6,9 +6,9 @@ import { createMetadata } from "@/lib/metadata";
 const canonical = `${INTEGRATIONS.siteUrl}/services/nursing-care`;
 
 export const metadata = createMetadata({
-  title: "Clinical Nursing at Home in Sydney",
+  title: { absolute: "In-Home Nursing Care Sydney | Gentle Care Nursing" },
   description:
-    "Professional in-home nursing care delivered by experienced nurses. Wound care, medication management, and health monitoring with dignity and consistency across Sydney.",
+    "How to get a nurse at home in Sydney. Experienced nurses provide wound care, medication management and health checks at home, with dignity and consistency.",
   canonical,
 });
 

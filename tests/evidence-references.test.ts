@@ -62,7 +62,7 @@ test("existing limitations remain visible with and without references", () => {
   assert.ok(html.includes("Discuss current availability."));
 });
 
-test("all seven formerly overwritten rows retain their exact reference sets", () => {
+test("reference rows, including the DVA eligibility fact, retain their exact reference sets", () => {
   const expected: Array<[ServicePageData, string, string[]]> = [
     [serviceData.AGED_CARE_PAGE, "Funding accepted", [dva, agedCare]],
     [serviceData.HOSPITAL_AT_HOME_PAGE, "Funding accepted", [ndis, dva, agedCare]],
@@ -71,6 +71,7 @@ test("all seven formerly overwritten rows retain their exact reference sets", ()
     [serviceData.PERSONAL_CARE_PAGE, "Funding accepted", [ndis, dva, agedCare]],
     [serviceData.DAILY_LIVING_PAGE, "Funding accepted", [ndis, agedCare]],
     [serviceData.NURSING_CARE_PAGE, "Registration", [ndis, dva]],
+    [serviceData.DVA_PAGE, "Eligibility", [dva]],
   ];
   for (const [page, label, urls] of expected) {
     const item = page.evidence?.items.find(item => item.label === label);
@@ -79,12 +80,12 @@ test("all seven formerly overwritten rows retain their exact reference sets", ()
   }
 });
 
-test("service facts retain 49 reference-bearing rows and all 60 intended references without checked assertions", () => {
+test("service facts retain 50 reference-bearing rows and all 61 intended references without checked assertions", () => {
   const facts = pages.flatMap(page => page.evidence?.items ?? []);
   assert.equal(pages.length, 12);
   assert.equal(facts.length, 68);
-  assert.equal(facts.filter(item => item.references?.length).length, 49);
-  assert.equal(facts.flatMap(item => item.references ?? []).length, 60);
+  assert.equal(facts.filter(item => item.references?.length).length, 50);
+  assert.equal(facts.flatMap(item => item.references ?? []).length, 61);
   for (const item of facts) {
     assert.equal("dateChecked" in item, false);
     assert.equal("source" in item, false);

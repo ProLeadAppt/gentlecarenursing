@@ -37,3 +37,10 @@
   for = "/video/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Preview builds only. Production does not set this, so the draft notice stays off.
+[context.deploy-preview.environment]
+  NEXT_PUBLIC_DRAFT_REVIEW = "1"
+
+[context.branch-deploy.environment]
+  NEXT_PUBLIC_DRAFT_REVIEW = "1"

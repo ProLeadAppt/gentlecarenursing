@@ -11,6 +11,11 @@ import type { BlogPost } from "@/content/blog";
 import { BLOG_CATEGORIES, getRelatedPosts } from "@/content/blog";
 
 import { getBlogNextSteps } from "@/content/blog-navigation";
+import { FaqAccordion } from "@/components/sections/FaqAccordion";
+import { DraftReviewNotice } from "@/components/sections/DraftReviewNotice";
+
+const proseClassName =
+  "prose prose-lg max-w-none [&_h2]:font-[family-name:var(--font-serif)] [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-foreground [&_h2]:mt-10 [&_h2]:mb-4 [&_h3]:font-[family-name:var(--font-serif)] [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-foreground [&_h3]:mt-6 [&_h3]:mb-2 [&_p]:text-muted-foreground [&_p]:leading-relaxed [&_p]:mb-5 [&_ul]:text-muted-foreground [&_ul]:space-y-2 [&_ul]:mb-5 [&_ul]:pl-6 [&_ul]:list-disc [&_ol]:text-muted-foreground [&_ol]:space-y-2 [&_ol]:mb-5 [&_ol]:pl-6 [&_ol]:list-decimal [&_li]:leading-relaxed [&_strong]:text-foreground [&_strong]:font-semibold [&_a]:font-semibold [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-2 [&_.short-answer]:rounded-2xl [&_.short-answer]:border [&_.short-answer]:border-primary/15 [&_.short-answer]:bg-muted/60 [&_.short-answer]:px-4 [&_.short-answer]:py-4 [&_.short-answer]:text-foreground";
 
 interface BlogPostLayoutProps {
   post: BlogPost;
@@ -20,9 +25,11 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
   const cat = BLOG_CATEGORIES[post.category];
   const related = getRelatedPosts(post.slug, 3);
   const nextSteps = getBlogNextSteps(post);
+  const [beforeFaqs, afterFaqs] = post.content.split("<!--faq-accordion-->");
 
   return (
     <>
+      {post.draftReview?.length ? <DraftReviewNotice items={post.draftReview} /> : null}
       <Section size="lg">
         <Container size="md">
           <Breadcrumbs
@@ -71,15 +78,20 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
 
           {/* Prose content */}
           <div
-            className="mt-10 prose prose-lg max-w-none
-              [&_h2]:font-[family-name:var(--font-serif)] [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-foreground [&_h2]:mt-10 [&_h2]:mb-4
-              [&_p]:text-muted-foreground [&_p]:leading-relaxed [&_p]:mb-5
-              [&_ul]:text-muted-foreground [&_ul]:space-y-2 [&_ul]:mb-5 [&_ul]:pl-6 [&_ul]:list-disc
-              [&_ol]:text-muted-foreground [&_ol]:space-y-2 [&_ol]:mb-5 [&_ol]:pl-6 [&_ol]:list-decimal
-              [&_li]:leading-relaxed
-              [&_strong]:text-foreground [&_strong]:font-semibold"
-            dangerouslySetInnerHTML={{ __html: post.content }}
+            className={cn("mt-10", proseClassName)}
+            dangerouslySetInnerHTML={{ __html: beforeFaqs }}
           />
+          {post.faqs?.length ? (
+            <div className="mt-2 mb-8">
+              <FaqAccordion items={post.faqs} />
+            </div>
+          ) : null}
+          {afterFaqs ? (
+            <div
+              className={proseClassName}
+              dangerouslySetInnerHTML={{ __html: afterFaqs }}
+            />
+          ) : null}
 
           {/* Tags */}
           {post.tags.length > 0 && (

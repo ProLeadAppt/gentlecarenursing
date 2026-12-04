@@ -254,7 +254,7 @@ export const DVA_PAGE: ServicePageData = {
     intro: "Citable facts for veterans, war widows and widowers, families, GPs, and hospital discharge planners arranging DVA-funded nursing at home.",
     items: [
       { label: "Contract status", value: "DVA Contracted Community Nursing Provider, delivering services under the DVA Community Nursing programme.", icon: "registration", references: [DVA_SOURCE] },
-      { label: "Eligibility", value: "Eligible Veteran Card holders (Gold Card; White Card in some cases) with a referral from a GP or treating doctor.", icon: "credential" },
+      { label: "Eligibility", value: "Veteran Card (All Conditions) holders, and Veteran Card (Specific Conditions) holders for an accepted condition, with a written referral from a GP, hospital doctor, discharge planner or nurse practitioner.", icon: "credential", references: [DVA_SOURCE] },
       { label: "Out-of-pocket cost", value: "No out-of-pocket cost for clinically required, DVA-approved care — claims submitted directly to DVA.", icon: "funding", references: [DVA_SOURCE] },
       { label: "Service area", value: "Sydney and surrounds — visits coordinated around real driving distances and household preferences.", icon: "area", references: [INTERNAL_SOURCE] },
       { label: "Enquiries and referrals", value: "Contact us to discuss a referral. Post-hospital referrals are prioritised.", icon: "response", references: [INTERNAL_SOURCE] },
@@ -338,6 +338,24 @@ export const DVA_PAGE: ServicePageData = {
   },
 
   faqs: [
+    {
+      id: "dva-veteran-card-eligibility",
+      question: "Who is eligible for DVA community nursing?",
+      answer:
+        "You may be eligible if you have an assessed clinical need for nursing or personal care at home and hold a Veteran Card (All Conditions). Veteran Card (Specific Conditions) holders can also be eligible for an accepted condition, a DVA-accepted mental health condition, or care under NLHC or PAMT. DVA confirms Specific Conditions eligibility before care starts.",
+    },
+    {
+      id: "dva-community-nursing-referral",
+      question: "How do I get a referral for DVA community nursing?",
+      answer:
+        "Ask your GP, your treating doctor in hospital, a hospital discharge planner or a nurse practitioner for a written referral. It is sent directly to a DVA contracted provider such as Gentle Care. GP referrals last 12 months. Hospital and nurse practitioner referrals last 6 weeks, then you need a new GP referral.",
+    },
+    {
+      id: "dva-community-nursing-cost",
+      question: "Does DVA community nursing cost anything?",
+      answer:
+        "No. If you are eligible, DVA pays for clinically required care delivered by a DVA contracted community nursing provider, so there is no cost to you. If any provider asks you to pay for DVA community nursing, do not pay the account. Contact DVA on 1800 838 372 instead.",
+    },
     {
       id: "dva-eligibility",
       question: "Who is eligible for DVA-funded care?",
@@ -1194,6 +1212,12 @@ export const PALLIATIVE_CARE_PAGE: ServicePageData = {
 
   faqs: [
     {
+      id: "palliative-what-is",
+      question: "What is palliative care at home?",
+      answer:
+        "Palliative care at home supports a person living with a life-limiting illness to stay comfortable in their own home. It focuses on comfort, symptom monitoring, personal care with dignity and support for family and carers. Our nurses work alongside your GP and specialist palliative care team, and we offer flexible visit patterns.",
+    },
+    {
       id: "palliative-when-start",
       question: "When is the right time to start palliative care at home?",
       answer:
@@ -1335,6 +1359,12 @@ export const NURSING_CARE_PAGE: ServicePageData = {
   },
 
   faqs: [
+    {
+      id: "nurse-at-home-sydney",
+      question: "How do I get a nurse at home in Sydney?",
+      answer:
+        "Start by talking to your GP or hospital team, who can refer you. How care is funded depends on you: NDIS participants use their plan, eligible veterans need a written DVA referral, and older Australians apply through My Aged Care on 1800 200 422. You can also pay privately. Then contact us to arrange an assessment.",
+    },
     {
       id: "nurse-qualification",
       question: "Are your nurses Registered Nurses (RNs)?",
@@ -1878,6 +1908,12 @@ export const OVERNIGHT_SUPPORT_PAGE: ServicePageData = {
   },
 
   faqs: [
+    {
+      id: "overnight-what-is",
+      question: "What is overnight care at home?",
+      answer:
+        "Overnight care is support in your home through the night. With active overnight care, a support worker or nurse stays awake for the whole shift. With sleepover support, a support worker sleeps at your home and helps up to two times during the night. Both suit people at risk of falls or who need night-time help.",
+    },
     {
       id: "overnight-active-vs-sleepover",
       question: "What is the difference between active overnight and sleepover?",
