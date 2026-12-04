@@ -5,7 +5,7 @@ import { createMetadata } from "@/lib/metadata";
 import { INTEGRATIONS } from "@/config/integrations";
 
 export const metadata = createMetadata({
-  title: "Aged Care Sydney | In-Home Support at Home",
+  title: "Aged Care at Home Sydney",
   description:
     "In-home aged care in Sydney with nursing, personal care, companionship and post-hospital support. Discuss suitability, funding arrangements and availability.",
   canonical: `${INTEGRATIONS.siteUrl}/aged-care`,

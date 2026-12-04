@@ -5,7 +5,7 @@ import { createMetadata } from "@/lib/metadata";
 import { INTEGRATIONS } from "@/config/integrations";
 
 export const metadata = createMetadata({
-  title: "NDIS Registered Provider Sydney | In-Home Nursing & Support",
+  title: "NDIS Registered Provider Sydney",
   description:
     "Registered NDIS provider in Sydney delivering in-home nursing, personal care, community access, and complex support with person-centred care.",
   canonical: `${INTEGRATIONS.siteUrl}/ndis`,

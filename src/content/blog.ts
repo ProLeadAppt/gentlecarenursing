@@ -49,7 +49,7 @@ const DEFAULT_AUTHOR: BlogAuthor = {
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "understanding-ndis-in-home-nursing",
-    title: "NDIS In-Home Nursing: What's Covered and How to Access It",
+    title: "NDIS In-Home Nursing: What's Covered",
     excerpt:
       "A clear guide to NDIS-funded in-home nursing services: what's included, how to request it, and what to expect from your provider.",
     content: `
@@ -152,7 +152,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "what-families-should-know-about-aged-care",
-    title: "What Families Should Know About Aged Care at Home in 2025",
+    title: "Aged Care at Home: A Family Guide",
     excerpt:
       "Aged care is changing. Here's what Sydney families need to know about in-home aged care options, funding, and finding the right support.",
     content: `

@@ -21,8 +21,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!entry) return {};
 
   return createMetadata({
-    title: entry.data.title,
-    description: entry.data.snippetAnswer,
+    title: entry.metaTitle,
+    description: entry.metaDescription,
     canonical: `${INTEGRATIONS.siteUrl}/conditions/${entry.slug}`,
   });
 }

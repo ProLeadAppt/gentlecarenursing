@@ -575,14 +575,6 @@ function injectFaq(faq: ServiceRegionFaq, region: string, slug: string): Service
 
 const BRAND_SUFFIX = " | Gentle Care Nursing Services";
 
-// Funding and complex-care titles stay on the old pattern until Gemma approves
-// the shorter wording. In-home nursing and personal care use the short pattern.
-const TITLES_PENDING_GEMMA = new Set<ServiceSlug>([
-  "ndis-services",
-  "dva-community-nursing",
-  "complex-care-support",
-]);
-
 function shortLocationTitle(label: string, regionName: string): string {
   const withSydney = /sydney/i.test(regionName)
     ? `${label} ${regionName}`
@@ -599,12 +591,7 @@ function buildPage(
   // The layout appends " | Gentle Care Nursing Services". Do not add a second
   // brand here. Drop a trailing "Sydney" when the region already says Sydney,
   // or when the full title would pass 70 characters.
-  const regionPhrase = /sydney/i.test(region.region)
-    ? region.region
-    : `${region.region} Sydney`;
-  const metaTitle = TITLES_PENDING_GEMMA.has(service.slug)
-    ? `${service.shortTitle} in ${regionPhrase} | Gentle Care`
-    : shortLocationTitle(service.shortTitle, region.region);
+  const metaTitle = shortLocationTitle(service.shortTitle, region.region);
   // Keep meta description ≤160 chars for SERP display.
   const metaDescription =
     `${service.title} in ${region.region}, Sydney. Experienced, relationship-based care. Contact us to discuss your care needs.`;

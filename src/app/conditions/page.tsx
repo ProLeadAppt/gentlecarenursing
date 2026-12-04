@@ -16,7 +16,7 @@ const canonical = `${INTEGRATIONS.siteUrl}/conditions`;
 export const metadata = createMetadata({
   title: "In-Home Nursing by Condition | Sydney",
   description:
-    "Condition-specific in-home nursing and care across Sydney — MS, MND, Parkinson's, spinal cord injury, ABI, and cerebral palsy. Each page covers Sydney specialist coordination, funding, and what we deliver.",
+    "In-home nursing and care across Sydney for MS, MND, Parkinson's, spinal cord injury, ABI and cerebral palsy, with specialist coordination.",
   canonical,
 });
 
