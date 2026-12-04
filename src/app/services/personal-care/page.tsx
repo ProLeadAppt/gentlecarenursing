@@ -8,7 +8,7 @@ const canonical = `${INTEGRATIONS.siteUrl}/services/personal-care`;
 export const metadata = createMetadata({
   title: "Personal Care & Daily Support in Sydney",
   description:
-    "Gentle and respectful assistance with daily living, including bathing, dressing, and grooming. Professional personal care that prioritises your dignity and independence.",
+    "Gentle, respectful help with daily living, including bathing, dressing and grooming. Personal care that puts your dignity and independence first.",
   canonical,
 });
 

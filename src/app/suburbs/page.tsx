@@ -14,7 +14,7 @@ import { ArrowRight, MapPin } from "lucide-react";
 const canonical = `${INTEGRATIONS.siteUrl}/suburbs`;
 
 export const metadata = createMetadata({
-  title: "Sydney Suburbs We Serve | In-Home Nursing Near You",
+  title: "Sydney Suburbs We Serve",
   description:
     "Suburb-by-suburb in-home nursing across Sydney — local LGA, nearest hospitals, and the wider region for every suburb we serve. NDIS, DVA, aged care, and private nursing.",
   canonical,

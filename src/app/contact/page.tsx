@@ -14,7 +14,7 @@ import { INTEGRATIONS } from "@/config/integrations";
 export const metadata = createMetadata({
   title: "Contact Us | Call or Enquire",
   description:
-    "Get in touch with Gentle Care Nursing Services. Phone, email, or submit an enquiry.",
+    "Contact Gentle Care Nursing Services by phone or email, or send an enquiry about in-home nursing and care anywhere we work across Sydney.",
   canonical: `${INTEGRATIONS.siteUrl}/contact`,
 });
 

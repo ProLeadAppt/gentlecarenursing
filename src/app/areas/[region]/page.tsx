@@ -20,6 +20,15 @@ import { EvidencePanel } from "@/components/sections/EvidencePanel";
 
 type Props = { params: Promise<{ region: string }> };
 
+function areaMetaTitle(region: string): string {
+  const suffix = " | Gentle Care Nursing Services";
+  const withSydney = /sydney/i.test(region)
+    ? `In-Home Nursing ${region}`
+    : `In-Home Nursing ${region} Sydney`;
+  if ((withSydney + suffix).length <= 70) return withSydney;
+  return `In-Home Nursing ${region}`;
+}
+
 export async function generateStaticParams() {
   return getAllAreaSlugs().map((slug) => ({ region: slug }));
 }
@@ -29,7 +38,7 @@ export async function generateMetadata({ params }: Props) {
   const area = getAreaContentBySlug(slug);
   if (!area) return {};
   return createMetadata({
-    title: `In-Home Nursing ${area.region} | Sydney`,
+    title: areaMetaTitle(area.region),
     description: area.description,
     canonical: `${INTEGRATIONS.siteUrl}/areas/${area.slug}`,
     openGraph: {

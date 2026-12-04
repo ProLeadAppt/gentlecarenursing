@@ -5,7 +5,7 @@ import { createMetadata } from "@/lib/metadata";
 import { INTEGRATIONS } from "@/config/integrations";
 
 export const metadata = createMetadata({
-  title: "Private Nursing Sydney | In-Home Nursing & Personal Care",
+  title: "Private Nursing at Home Sydney",
   description:
     "Private nursing and personal care in Sydney. Contact Gentle Care to discuss recovery, respite or daily care, costs and availability.",
   canonical: `${INTEGRATIONS.siteUrl}/private-nursing`,

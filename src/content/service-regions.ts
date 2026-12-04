@@ -573,22 +573,41 @@ function injectFaq(faq: ServiceRegionFaq, region: string, slug: string): Service
   };
 }
 
+const BRAND_SUFFIX = " | Gentle Care Nursing Services";
+
+// Funding and complex-care titles stay on the old pattern until Gemma approves
+// the shorter wording. In-home nursing and personal care use the short pattern.
+const TITLES_PENDING_GEMMA = new Set<ServiceSlug>([
+  "ndis-services",
+  "dva-community-nursing",
+  "complex-care-support",
+]);
+
+function shortLocationTitle(label: string, regionName: string): string {
+  const withSydney = /sydney/i.test(regionName)
+    ? `${label} ${regionName}`
+    : `${label} ${regionName} Sydney`;
+  if ((withSydney + BRAND_SUFFIX).length <= 70) return withSydney;
+  return `${label} ${regionName}`;
+}
+
 function buildPage(
   service: ServiceDefinition,
   region: RegionDefinition
 ): ServiceRegionPageData {
   const path = `/services/${service.slug}/${region.slug}`;
-  // Title template kept ≤62 chars across all 30 service×region combos so it
-  // doesn't truncate in Google SERPs. Uses `shortTitle` (e.g. "Personal Care"
-  // not "Personal Care & Daily Living") and avoids double-Sydney for regions
-  // whose names already contain "Sydney" (e.g. "Sydney CBD & East").
+  // The layout appends " | Gentle Care Nursing Services". Do not add a second
+  // brand here. Drop a trailing "Sydney" when the region already says Sydney,
+  // or when the full title would pass 70 characters.
   const regionPhrase = /sydney/i.test(region.region)
     ? region.region
     : `${region.region} Sydney`;
-  const metaTitle = `${service.shortTitle} in ${regionPhrase} | Gentle Care`;
+  const metaTitle = TITLES_PENDING_GEMMA.has(service.slug)
+    ? `${service.shortTitle} in ${regionPhrase} | Gentle Care`
+    : shortLocationTitle(service.shortTitle, region.region);
   // Keep meta description ≤160 chars for SERP display.
   const metaDescription =
-    `${service.title} in ${region.region}, Sydney. experienced, relationship-based care. Contact us to discuss your care needs.`;
+    `${service.title} in ${region.region}, Sydney. Experienced, relationship-based care. Contact us to discuss your care needs.`;
   return {
     serviceSlug: service.slug,
     regionSlug: region.slug,

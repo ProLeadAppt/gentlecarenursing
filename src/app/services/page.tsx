@@ -4,7 +4,7 @@ import { INTEGRATIONS } from "@/config/integrations";
 import "./premium-care.css";
 
 export const metadata = createMetadata({
-  title: "Our Services Sydney | NDIS, DVA & Private Home Care",
+  title: "In-Home Care Services Sydney",
   description:
     "Explore in-home nursing, personal care, disability support, DVA community nursing, aged care, and private care across Sydney with Gentle Care Nursing Services.",
   canonical: `${INTEGRATIONS.siteUrl}/services`,

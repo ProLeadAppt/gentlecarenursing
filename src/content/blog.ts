@@ -199,7 +199,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "supporting-a-loved-one-after-hospital",
-    title: "Supporting a Loved One After Hospital Discharge: A Family Guide",
+    title: "Hospital Discharge: A Family Guide",
     excerpt:
       "The transition from hospital to home can be stressful. Here's how to prepare, what support is available, and how in-home nursing can help.",
     content: `
@@ -247,7 +247,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "tips-for-family-carers-avoiding-burnout",
-    title: "5 Signs of Carer Burnout: What to Do About It",
+    title: "5 Signs of Carer Burnout and What to Do",
     excerpt:
       "Family carers often put everyone else first. Here are the warning signs of burnout and practical steps to protect your own wellbeing.",
     content: `
