@@ -148,8 +148,10 @@ test("complex care preserves all four procedure schemas and treating-team qualif
   assert.deepEqual(procedures.map(item => item.name), COMPLEX_CARE_PAGE.procedures!.map(item => item.name));
   for (const procedure of procedures) {
     assert.equal(procedure.url, "https://gentlecarenursing.com.au/services/complex-care");
-    assert.equal(procedure.provider["@id"], "https://gentlecarenursing.com.au/#organization");
+    assert.equal("provider" in procedure, false);
   }
+  const service = graph.find(item => item["@type"] === "Service");
+  assert.equal(service.provider["@id"], "https://gentlecarenursing.com.au/#organization");
   assert.ok(text(html).includes("We only provide complex care that is appropriate for the home setting and always follow your treating team's instructions."));
   assert.ok(text(html).includes("depending on your situation and assessments"));
   assert.doesNotMatch(html, /class="care-evidence"/);

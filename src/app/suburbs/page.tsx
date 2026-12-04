@@ -57,16 +57,9 @@ export default function SuburbsIndexPage() {
         "Suburb-level in-home nursing and care across Sydney — listed by suburb with local hospitals, LGA, and neighbouring suburbs.",
       isPartOf: { "@type": "WebSite", url: INTEGRATIONS.siteUrl },
       hasPart: SUBURBS.map((s) => ({
-        "@type": "Place",
+        "@type": "WebPage",
         name: s.name,
         url: `${INTEGRATIONS.siteUrl}/suburbs/${s.slug}`,
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: s.name,
-          addressRegion: "NSW",
-          postalCode: s.postcode,
-          addressCountry: "AU",
-        },
       })),
     },
   ];

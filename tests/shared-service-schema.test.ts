@@ -11,15 +11,16 @@ test("service uses documented vocabulary and puts editorial metadata on its page
   assert.deepEqual(schema.provider, {"@id":`${origin}/#organization`});
   assert.ok(!("dateModified" in schema));
   assert.ok(!("reviewedBy" in schema));
-  assert.equal(schema.mainEntityOfPage["@type"], "WebPage");
-  assert.equal(schema.mainEntityOfPage.dateModified, "2026-10-01");
-  assert.equal(schema.mainEntityOfPage.reviewedBy?.name, "Test reviewer");
+  assert.equal(schema.subjectOf["@type"], "WebPage");
+  assert.equal(schema.subjectOf.dateModified, "2026-10-01");
+  assert.equal(schema.subjectOf.reviewedBy?.name, "Test reviewer");
+  assert.equal("mainEntityOfPage" in schema, false);
   assert.deepEqual(schema.areaServed, {"@type":"Place", name:"Sydney"});
 });
 test("service does not invent editorial metadata when absent", () => {
-  const page = getServiceSchema({name:"Nursing", description:"Care", url:"/services/nursing"}).mainEntityOfPage;
-  assert.ok(!("dateModified" in page));
-  assert.ok(!("reviewedBy" in page));
+  const schema = getServiceSchema({name:"Nursing", description:"Care", url:"/services/nursing"});
+  assert.equal("subjectOf" in schema, false);
+  assert.equal("mainEntityOfPage" in schema, false);
 });
 test("all service-region variants preserve content and use ContactPoint for servicePhone", () => {
   const params = getAllServiceRegionParams();

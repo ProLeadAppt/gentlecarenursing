@@ -46,6 +46,8 @@ export function createMetadata(overrides: Metadata & { canonical?: string }): Me
       title: rest.openGraph?.title ?? titleStr,
       description: rest.openGraph?.description ?? (typeof description === "string" ? description : undefined),
       images: rest.openGraph?.images ?? defaultMetadata.openGraph?.images,
+      // og:url is the canonical. Kept in this block so other metadata edits stay separate.
+      ...(canonical ? { url: canonical } : {}),
     },
     twitter: {
       ...defaultMetadata.twitter,

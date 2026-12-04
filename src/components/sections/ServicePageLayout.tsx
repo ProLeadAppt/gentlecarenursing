@@ -130,7 +130,7 @@ export function ServicePageLayout({ data }: ServicePageLayoutProps) {
   }));
 
   // Only emit MedicalProcedure schema when we have a stable page URL to
-  // bind each procedure to — `provider` and `url` both depend on it.
+  // bind each procedure to. The organisation link stays on the Service node.
   const procedureSchemas = data.procedures && data.href
     ? data.procedures.map((p) =>
         getMedicalProcedureSchema({

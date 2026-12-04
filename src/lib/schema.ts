@@ -86,22 +86,26 @@ export function getServiceSchema(service: {
     description: service.description,
     url: `${INTEGRATIONS.siteUrl}${service.url}`,
     provider: { "@id": `${INTEGRATIONS.siteUrl}/#organization` },
-    // These describe the published content, not the service itself.
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      url: `${INTEGRATIONS.siteUrl}${service.url}`,
-      ...(service.dateModified ? { dateModified: service.dateModified } : {}),
-      ...(service.reviewedBy
-        ? {
-            reviewedBy: {
-              "@type": "Person",
-              name: service.reviewedBy.name,
-              ...(service.reviewedBy.role ? { jobTitle: service.reviewedBy.role } : {}),
-              worksFor: { "@id": `${INTEGRATIONS.siteUrl}/#organization` },
-            },
-          }
-        : {}),
-    },
+    // Editorial dates describe the page, and Service does not accept mainEntityOfPage.
+    ...((service.dateModified || service.reviewedBy)
+      ? {
+          subjectOf: {
+            "@type": "WebPage",
+            url: `${INTEGRATIONS.siteUrl}${service.url}`,
+            ...(service.dateModified ? { dateModified: service.dateModified } : {}),
+            ...(service.reviewedBy
+              ? {
+                  reviewedBy: {
+                    "@type": "Person",
+                    name: service.reviewedBy.name,
+                    ...(service.reviewedBy.role ? { jobTitle: service.reviewedBy.role } : {}),
+                    worksFor: { "@id": `${INTEGRATIONS.siteUrl}/#organization` },
+                  },
+                }
+              : {}),
+          },
+        }
+      : {}),
     ...(service.areaServed ? { areaServed: service.areaServed } : {}),
   };
 }
@@ -127,7 +131,6 @@ export function getMedicalProcedureSchema(args: {
     ...(args.alternateName ? { alternateName: args.alternateName } : {}),
     ...(args.description ? { description: args.description } : {}),
     url: `${INTEGRATIONS.siteUrl}${args.pageUrl}`,
-    provider: { "@id": `${INTEGRATIONS.siteUrl}/#organization` },
   };
 }
 
@@ -360,11 +363,8 @@ export function getAreaPageSchema(region: string, path: string, description: str
     description,
     url: `${INTEGRATIONS.siteUrl}${path}`,
     ...(dateModified ? { dateModified } : {}),
-    about: {
-      "@type": "MedicalBusiness",
-      name: SITE.name,
-      areaServed: { "@type": "Place", name: region },
-    },
+    // Point at the site-wide business node instead of a partial MedicalBusiness.
+    about: { "@id": `${INTEGRATIONS.siteUrl}/#organization` },
   };
 }
 
