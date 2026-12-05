@@ -107,7 +107,7 @@ export default function HomePageContent() {
                   </div>
                   <p>{item.description}</p>
                   <Link href={item.href} className="premium-text-link">
-                    {item.href === "/dva" ? "Explore DVA community nursing" : <>Learn more<span className="sr-only"> about {item.label}</span></>}<ArrowUpRight aria-hidden="true" />
+                    {item.href === "/dva" ? "Explore DVA community nursing" : item.href === "/ndis" ? "Explore NDIS nursing and support" : item.href === "/private-nursing" ? "Explore private nursing at home" : <>Learn more<span className="sr-only"> about {item.label}</span></>}<ArrowUpRight aria-hidden="true" />
                   </Link>
                 </article>
               ))}
