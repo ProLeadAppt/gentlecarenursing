@@ -16,7 +16,7 @@ const canonical = `${INTEGRATIONS.siteUrl}/suburbs`;
 export const metadata = createMetadata({
   title: "Sydney Suburbs We Serve",
   description:
-    "Suburb-by-suburb in-home nursing across Sydney — local LGA, nearest hospitals, and the wider region for every suburb we serve. NDIS, DVA, aged care, and private nursing.",
+    "Suburb-by-suburb in-home nursing across Sydney, with the local council, nearest hospitals and region for each suburb. NDIS, DVA, aged care and private.",
   canonical,
 });
 

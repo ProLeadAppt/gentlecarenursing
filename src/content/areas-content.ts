@@ -47,7 +47,7 @@ export const AREAS_CONTENT: AreaContent[] = AREAS_SERVED.map((area) => {
     region: area.region,
     slug,
     headline: `In-home nursing and care in ${area.region}: NDIS, DVA, aged care, and private.`,
-    description: `In-home nursing and personal care in ${area.region}${sydneySuffix}. Registered NDIS provider and DVA Contracted Community Nursing Provider. Contact us to discuss your care needs.`,
+    description: `In-home nursing and personal care in ${area.region}${sydneySuffix}. Registered NDIS provider and DVA Contracted Community Nursing Provider.`,
     body: AREA_BODY_TEMPLATE.replace("{suburbs}", suburbList),
     examples: [
       `An older person in ${area.region} coming home from hospital who needs short-term nursing and personal care to feel more confident.`,

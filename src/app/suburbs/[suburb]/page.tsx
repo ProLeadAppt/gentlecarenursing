@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return createMetadata({
     title: `In-Home Nursing & Care in ${entry.name}`,
-    description: `Explore in-home nursing and care options in ${entry.name} (${entry.postcode}, ${entry.lga}). Enquire about care needs, funding and availability in the wider ${entry.region}.`,
+    description: `In-home nursing and care in ${entry.name} (${entry.postcode}, ${entry.lga}). Ask about care needs, funding and availability across ${entry.region}.`,
     canonical: `${INTEGRATIONS.siteUrl}/suburbs/${entry.slug}`,
   });
 }

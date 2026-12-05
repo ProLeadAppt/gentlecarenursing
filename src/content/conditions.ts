@@ -32,6 +32,10 @@ import type { ServicePageData } from "@/components/sections/ServicePageLayout";
 export interface ConditionEntry {
   /** URL slug — /conditions/{slug} */
   slug: string;
+  /** Document title without the layout brand suffix. Visible heading stays data.title. */
+  metaTitle: string;
+  /** Search description only. The on-page answer stays data.snippetAnswer. */
+  metaDescription: string;
   /** Page data, mirroring ServicePageData shape */
   data: ServicePageData;
 }
@@ -44,6 +48,9 @@ export const CONDITIONS: readonly ConditionEntry[] = [
   // -------------------------------------------------------------------------
   {
     slug: "multiple-sclerosis",
+    metaTitle: "MS Nursing and Care at Home in Sydney",
+    metaDescription:
+      "In-home nursing and personal care for multiple sclerosis (MS) across Sydney: medication support, mobility, fatigue and continence care.",
     data: {
       title: "In-Home Nursing & Care for Multiple Sclerosis (MS) in Sydney",
       href: "/conditions/multiple-sclerosis",
@@ -164,6 +171,9 @@ export const CONDITIONS: readonly ConditionEntry[] = [
   // -------------------------------------------------------------------------
   {
     slug: "motor-neurone-disease",
+    metaTitle: "MND Nursing and Care at Home in Sydney",
+    metaDescription:
+      "In-home nursing for motor neurone disease (MND) across Sydney: PEG feeding, tracheostomy support, ventilation management and symptom relief.",
     data: {
       title: "In-Home Nursing & Care for Motor Neurone Disease (MND) in Sydney",
       href: "/conditions/motor-neurone-disease",
@@ -284,6 +294,9 @@ export const CONDITIONS: readonly ConditionEntry[] = [
   // -------------------------------------------------------------------------
   {
     slug: "parkinsons-disease",
+    metaTitle: "Parkinson's Nursing and Care at Home",
+    metaDescription:
+      "In-home nursing for Parkinson's disease across Sydney: careful medication timing, falls prevention, swallowing safety and symptom support.",
     data: {
       title: "In-Home Nursing & Care for Parkinson's Disease in Sydney",
       href: "/conditions/parkinsons-disease",
@@ -404,6 +417,9 @@ export const CONDITIONS: readonly ConditionEntry[] = [
   // -------------------------------------------------------------------------
   {
     slug: "spinal-cord-injury",
+    metaTitle: "Spinal Cord Injury Nursing at Home",
+    metaDescription:
+      "In-home nursing for spinal cord injury (SCI) across Sydney: bowel and bladder care, pressure injury prevention and respiratory support.",
     data: {
       title: "In-Home Nursing & Care for Spinal Cord Injury in Sydney",
       href: "/conditions/spinal-cord-injury",
@@ -524,6 +540,9 @@ export const CONDITIONS: readonly ConditionEntry[] = [
   // -------------------------------------------------------------------------
   {
     slug: "acquired-brain-injury",
+    metaTitle: "ABI Nursing and Care at Home in Sydney",
+    metaDescription:
+      "In-home nursing for acquired brain injury (ABI) across Sydney: medication management, falls prevention, swallowing safety and family education.",
     data: {
       title: "In-Home Nursing & Care for Acquired Brain Injury (ABI) in Sydney",
       href: "/conditions/acquired-brain-injury",
@@ -644,6 +663,9 @@ export const CONDITIONS: readonly ConditionEntry[] = [
   // -------------------------------------------------------------------------
   {
     slug: "cerebral-palsy",
+    metaTitle: "Cerebral Palsy Nursing and Care at Home",
+    metaDescription:
+      "In-home nursing for cerebral palsy across Sydney, from school-age routines to adult independent living, including PEG feeding and pressure care.",
     data: {
       title: "In-Home Nursing & Care for Cerebral Palsy in Sydney",
       href: "/conditions/cerebral-palsy",
