@@ -11,6 +11,7 @@ test("service uses documented vocabulary and puts editorial metadata on its page
   assert.deepEqual(schema.provider, {"@id":`${origin}/#organization`});
   assert.ok(!("dateModified" in schema));
   assert.ok(!("reviewedBy" in schema));
+  assert.ok(schema.subjectOf, "editorial metadata must provide subjectOf");
   assert.equal(schema.subjectOf["@type"], "WebPage");
   assert.equal(schema.subjectOf.dateModified, "2026-10-01");
   assert.equal(schema.subjectOf.reviewedBy?.name, "Test reviewer");
