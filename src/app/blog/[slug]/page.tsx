@@ -14,13 +14,21 @@ export function generateStaticParams() {
   return getAllBlogPosts().map((post) => ({ slug: post.slug }));
 }
 
+const META_TITLES: Record<string, string> = {
+  "understanding-ndis-in-home-nursing": "NDIS In-Home Nursing Guide",
+  "choosing-the-right-home-care-provider": "Choosing Home Care in Sydney",
+  "what-families-should-know-about-aged-care": "Aged Care at Home Guide",
+  "supporting-a-loved-one-after-hospital": "Hospital Discharge Guide",
+  "tips-for-family-carers-avoiding-burnout": "Signs of Carer Burnout",
+};
+
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const post = getBlogPostBySlug(slug);
   if (!post) return {};
 
   return createMetadata({
-    title: post.title,
+    title: META_TITLES[slug] ?? post.title,
     description: post.excerpt,
     canonical: `${INTEGRATIONS.siteUrl}/blog/${slug}`,
     openGraph: {

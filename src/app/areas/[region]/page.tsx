@@ -20,13 +20,21 @@ import { EvidencePanel } from "@/components/sections/EvidencePanel";
 
 type Props = { params: Promise<{ region: string }> };
 
+const AREA_TITLES: Record<string, string> = {
+  "Northern Beaches": "Home Nursing Northern Beaches",
+  "North Shore": "Nursing North Shore Sydney",
+  "Inner West": "Nursing Inner West Sydney",
+  "Sydney CBD & East": "Nursing Sydney CBD & East",
+  "Western Sydney": "Nursing Western Sydney",
+};
+
 function areaMetaTitle(region: string): string {
-  const suffix = " | Gentle Care Nursing Services";
-  const withSydney = /sydney/i.test(region)
-    ? `In-Home Nursing ${region}`
-    : `In-Home Nursing ${region} Sydney`;
-  if ((withSydney + suffix).length <= 70) return withSydney;
-  return `In-Home Nursing ${region}`;
+  return AREA_TITLES[region] ?? `In-Home Nursing ${region}`;
+}
+
+function areaMetaDescription(region: string): string {
+  const sydneySuffix = /sydney/i.test(region) ? "" : ", Sydney";
+  return `In-home nursing and personal care in ${region}${sydneySuffix}. Registered NDIS provider and DVA Contracted Community Nursing Provider.`;
 }
 
 export async function generateStaticParams() {
@@ -39,7 +47,7 @@ export async function generateMetadata({ params }: Props) {
   if (!area) return {};
   return createMetadata({
     title: areaMetaTitle(area.region),
-    description: area.description,
+    description: areaMetaDescription(area.region),
     canonical: `${INTEGRATIONS.siteUrl}/areas/${area.slug}`,
     openGraph: {
       images: [{ url: `${INTEGRATIONS.siteUrl}/areas/${area.slug}/opengraph-image`, width: 1200, height: 630, alt: `In-home nursing in ${area.region} | Gentle Care Nursing Services` }],

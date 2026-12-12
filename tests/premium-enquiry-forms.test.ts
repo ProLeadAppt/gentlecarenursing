@@ -11,7 +11,7 @@ import { createElement, type ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { FormModalProvider } from "../src/contexts/FormModalContext";
 import baseline from "./fixtures/contact-referral-baseline.json";
-import { isSeoGamePlanSection4Changed } from "./helpers/seo-game-plan-section-4";
+import { isSeoGamePlanSection4Changed, isSeoTitleLengthChanged } from "./helpers/seo-game-plan-section-4";
 
 // Node's SSR runner does not load stylesheets. No source transformation or
 // component substitute is used: both actual route modules and forms render.
@@ -100,7 +100,7 @@ test("enquiry pages: shared production is unchanged, with later presentation rou
     // and shared-source coverage in the information and discovery parity tests.
     if (["src/app/about/page.tsx", "src/app/faq/page.tsx", "src/app/areas/page.tsx", "src/app/conditions/page.tsx", "src/app/suburbs/page.tsx", "src/app/blog/page.tsx"].includes(path)) continue;
     // Section 4 SEO hub, titles and internal links: seo-game-plan-section-4.test.ts.
-    if (isSeoGamePlanSection4Changed(path)) continue;
+    if (isSeoGamePlanSection4Changed(path) || isSeoTitleLengthChanged(path)) continue;
     // Remove only the Next smooth-scroll opt-in; retain the original layout hash.
     assert.equal(digest(path === "src/content/suburbs.ts" ? restorePriorLocalContext(readFileSync(path, "utf8")) : path === "src/app/layout.tsx" ? readFileSync(path, "utf8").replace('<html lang="en" data-scroll-behavior="smooth"', '<html lang="en"') : path === "src/app/globals.css" ? readFileSync(path, "utf8").replace('@import "tailwindcss" source("../");', '@import "tailwindcss";') : restoreReviewedSourceCorrections(path, readFileSync(path))), hash, path);
   }

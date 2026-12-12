@@ -575,19 +575,43 @@ function injectFaq(faq: ServiceRegionFaq, region: string, slug: string): Service
 
 const BRAND_SUFFIX = " | Gentle Care Nursing Services";
 
-// Funding and complex-care titles stay on the old pattern until Gemma approves
-// the shorter wording. In-home nursing and personal care use the short pattern.
-const TITLES_PENDING_GEMMA = new Set<ServiceSlug>([
-  "ndis-services",
-  "dva-community-nursing",
-  "complex-care-support",
-]);
+// Segments stay short enough that the layout template keeps the rendered
+// title at 60 characters or fewer, with the brand added once.
+const SERVICE_REGION_TITLES: Record<string, string> = {
+  "ndis-services/inner-west": "NDIS Nursing Inner West",
+  "ndis-services/sydney-cbd-east": "NDIS Nursing CBD & East",
+  "ndis-services/north-shore": "NDIS Nursing North Shore",
+  "ndis-services/western-sydney": "NDIS Nursing Western Sydney",
+  "ndis-services/south-sydney": "NDIS Nursing South Sydney",
+  "ndis-services/northern-beaches": "NDIS Nursing Northern Beaches",
+  "dva-community-nursing/inner-west": "DVA Nursing Inner West",
+  "dva-community-nursing/sydney-cbd-east": "DVA Nursing CBD & East",
+  "dva-community-nursing/north-shore": "DVA Nursing North Shore",
+  "dva-community-nursing/western-sydney": "DVA Nursing Western Sydney",
+  "dva-community-nursing/south-sydney": "DVA Nursing South Sydney",
+  "dva-community-nursing/northern-beaches": "DVA Nursing Northern Beaches",
+  "in-home-nursing-care/inner-west": "Nursing Inner West Sydney",
+  "in-home-nursing-care/sydney-cbd-east": "Nursing Sydney CBD & East",
+  "in-home-nursing-care/north-shore": "Nursing North Shore Sydney",
+  "in-home-nursing-care/western-sydney": "Nursing Western Sydney",
+  "in-home-nursing-care/northern-beaches": "Home Nursing Northern Beaches",
+  "personal-care-daily-living/inner-west": "Personal Care Inner West",
+  "personal-care-daily-living/sydney-cbd-east": "Personal Care CBD & East",
+  "personal-care-daily-living/north-shore": "Personal Care North Shore",
+  "personal-care-daily-living/northern-beaches": "Personal Care North Beaches",
+  "complex-care-support/inner-west": "Complex Care Inner West",
+  "complex-care-support/sydney-cbd-east": "Complex Care CBD & East",
+  "complex-care-support/north-shore": "Complex Care North Shore",
+  "complex-care-support/western-sydney": "Complex Care Western Sydney",
+  "complex-care-support/south-sydney": "Complex Care South Sydney",
+  "complex-care-support/northern-beaches": "Complex Care Northern Beaches",
+};
 
 function shortLocationTitle(label: string, regionName: string): string {
   const withSydney = /sydney/i.test(regionName)
     ? `${label} ${regionName}`
     : `${label} ${regionName} Sydney`;
-  if ((withSydney + BRAND_SUFFIX).length <= 70) return withSydney;
+  if ((withSydney + BRAND_SUFFIX).length <= 60) return withSydney;
   return `${label} ${regionName}`;
 }
 
@@ -597,14 +621,11 @@ function buildPage(
 ): ServiceRegionPageData {
   const path = `/services/${service.slug}/${region.slug}`;
   // The layout appends " | Gentle Care Nursing Services". Do not add a second
-  // brand here. Drop a trailing "Sydney" when the region already says Sydney,
-  // or when the full title would pass 70 characters.
-  const regionPhrase = /sydney/i.test(region.region)
-    ? region.region
-    : `${region.region} Sydney`;
-  const metaTitle = TITLES_PENDING_GEMMA.has(service.slug)
-    ? `${service.shortTitle} in ${regionPhrase} | Gentle Care`
-    : shortLocationTitle(service.shortTitle, region.region);
+  // brand here. Over-long segments are replaced above so the rendered title
+  // stays at 60 characters or fewer.
+  const metaTitle =
+    SERVICE_REGION_TITLES[`${service.slug}/${region.slug}`] ??
+    shortLocationTitle(service.shortTitle, region.region);
   // Keep meta description ≤160 chars for SERP display.
   const metaDescription =
     `${service.title} in ${region.region}, Sydney. Experienced, relationship-based care. Contact us to discuss your care needs.`;

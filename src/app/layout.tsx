@@ -22,12 +22,15 @@ export const metadata: Metadata = {
   // This is the canonical brand suffix Google and AI engines use to
   // disambiguate the entity. Don't shorten to "Gentle Care" — that loses
   // the "Nursing Services" entity-defining keyword pair sitewide.
+  // Child pages pass a short segment. This template adds the brand once.
+  // Do not put "| Gentle Care" in a segment, or the brand is repeated.
+  // Pages that already name the brand set title.absolute instead.
   title: {
     default: "Gentle Care Nursing Services | In-Home Nursing & Care",
     template: "%s | Gentle Care Nursing Services",
   },
   description:
-    "Personalised in-home nursing and care services. Registered NDIS provider and DVA Contracted Community Nursing Provider. Trusted by families, support coordinators, and healthcare professionals.",
+    "Personalised in-home nursing and care across Sydney. Registered NDIS provider and DVA Contracted Community Nursing Provider.",
   authors: [{ name: "Gentle Care Nursing Services" }],
   openGraph: {
     type: "website",

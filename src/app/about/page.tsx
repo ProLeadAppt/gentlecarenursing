@@ -42,9 +42,9 @@ const founderSchema = getPersonSchema({
 });
 
 export const metadata = createMetadata({
-  title: "About Us | Sydney In-Home Care",
+  title: "About Us Sydney Home Care",
   description:
-    "About Gentle Care: a personalised in-home care provider focused on quality, consistency and genuine relationships. Registered NDIS and DVA Contracted provider.",
+    "About Gentle Care: a personalised in-home care provider in Sydney, focused on quality, consistency and genuine relationships.",
   canonical: `${INTEGRATIONS.siteUrl}/about`,
 });
 
