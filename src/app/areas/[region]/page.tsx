@@ -251,6 +251,43 @@ export default async function AreaRegionPage({ params }: Props) {
         </Container>
       </Section>
 
+      {/* seo-game-plan-section-4:start */}
+      <section id="seo-pathway-links" className="locality-pathways border-y border-border/40 bg-white py-16">
+        <Container size="lg">
+          <Heading level="h2" className="text-2xl font-bold sm:text-3xl">
+            Community nursing and funding in {area.region}
+          </Heading>
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground">
+            These guides explain community nursing and the funding paths used across Sydney. Eligibility still sits with the program.
+          </p>
+          <nav aria-label={`Community nursing and funding for ${area.region}`} className="mt-6">
+            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <li>
+                <Link href="/community-nursing" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">
+                  Community nursing in Sydney
+                </Link>
+              </li>
+              <li>
+                <Link href="/ndis" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">
+                  NDIS nursing services
+                </Link>
+              </li>
+              <li>
+                <Link href="/dva" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">
+                  DVA community nursing
+                </Link>
+              </li>
+              <li>
+                <Link href="/private-nursing" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">
+                  Private nursing at home
+                </Link>
+              </li>
+            </ul>
+          </nav>
+        </Container>
+      </section>
+      {/* seo-game-plan-section-4:end */}
+
       {/* Trust Quote Section */}
       <Section className="locality-cta bg-white">
         <Container size="sm">

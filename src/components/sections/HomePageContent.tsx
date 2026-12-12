@@ -95,6 +95,7 @@ export default function HomePageContent() {
               <div className="premium-assist">
                 <p>Not sure which page fits your situation?</p>
                 <Link className="premium-text-link" href="/services">Services hub<ArrowRight aria-hidden="true" /></Link>
+                <Link className="premium-text-link" href="/community-nursing">Community nursing in Sydney<ArrowUpRight aria-hidden="true" /></Link>
                 <Link className="premium-text-link" href="/blog/choosing-the-right-home-care-provider">How to choose a provider<ArrowUpRight aria-hidden="true" /></Link>
               </div>
             </div>
@@ -117,6 +118,7 @@ export default function HomePageContent() {
             <p>Personalised in-home nursing and support across Sydney</p>
             <div>
               <Link className="premium-text-link" href="/areas">Areas we serve<ArrowUpRight aria-hidden="true" /></Link>
+              <Link className="premium-text-link" href="/suburbs/strathfield">Community nursing in Strathfield<ArrowUpRight aria-hidden="true" /></Link>
               <Link className="premium-text-link" href="/faq">FAQ<ArrowUpRight aria-hidden="true" /></Link>
             </div>
           </div>

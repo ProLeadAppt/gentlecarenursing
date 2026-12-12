@@ -226,6 +226,28 @@ export default async function SuburbPage({ params }: Props) {
         </Container>
       </Section>
 
+      {/* seo-game-plan-section-4:start */}
+      {entry.slug === "strathfield" ? (
+        <Section id="seo-pathway-links" size="md" variant="muted" className="locality-pathways">
+          <Container size="md">
+            <Heading
+              level="h2"
+              as="h2"
+              className="text-2xl sm:text-3xl font-bold font-[family-name:var(--font-serif)] mb-6"
+            >
+              Community nursing in Strathfield
+            </Heading>
+            <p className="max-w-3xl text-base leading-relaxed text-muted-foreground">
+              <Link href="/community-nursing" className="font-semibold text-primary underline underline-offset-4">
+                Community nursing in Strathfield
+              </Link>
+              {" "}is nursing at home for people in Strathfield. It may be arranged through NDIS, DVA, aged care, or private payment, depending on eligibility and availability.
+            </p>
+          </Container>
+        </Section>
+      ) : null}
+      {/* seo-game-plan-section-4:end */}
+
       <Section size="md" variant="default" className="locality-cta">
         <Container size="md" className="text-center">
           <Heading
