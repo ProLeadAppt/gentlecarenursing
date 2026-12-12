@@ -11,6 +11,7 @@ import { createElement, type ReactNode, type ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { FormModalProvider } from "../src/contexts/FormModalContext";
 import baseline from "./fixtures/complete-baseline.json";
+import { SEO_GAME_PLAN_SECTION_4_ADDED, isSeoGamePlanSection4Changed, stripSeoGamePlanHtml, stripSeoGamePlanSource } from "./helpers/seo-game-plan-section-4";
 
 // Captures predate these presentation changes. Every original element, text
 // node, attribute, schema and link remains exact after removing ONLY named
@@ -46,7 +47,7 @@ async function render(route: Route, params: Params) {
 for (const [path, original] of Object.entries(captures)) {
   const route = moduleFor(original.family);
   test(`${path}: full original semantic DOM, exact copy, claims, images, links and controls survive`, async () => {
-    const html = await render(route, original.params);
+    const html = stripSeoGamePlanHtml(await render(route, original.params));
     assert.equal(semanticDOM(restorePriorLocalContextHtml(html)), semanticDOM(original.html));
     assert.deepEqual(links(html), links(original.html));
     assert.equal((html.match(/<h1\b/g)??[]).length,1);
@@ -96,11 +97,13 @@ test("complete: all shared layouts, forms, states, backend, content, assets and 
     if (["src/components/review/ReviewFunnel.tsx", "src/components/review/StarRating.tsx"].includes(path)) continue;
     // Only the current measurement docs change; original hashes and contract checks are in measurement-documentation.test.ts.
     if (["docs/seo/measurement-specification.md", "docs/seo/monthly-report-template.md"].includes(path)) continue;
+    // Section 4 SEO hub, titles and internal links: seo-game-plan-section-4.test.ts.
+    if (isSeoGamePlanSection4Changed(path)) continue;
     // Remove only the Next smooth-scroll opt-in; retain the original layout hash.
     assert.equal(digest(path === "src/content/suburbs.ts" ? restorePriorLocalContext(readFileSync(path, "utf8")) : path === "src/app/layout.tsx" ? readFileSync(path, "utf8").replace('<html lang="en" data-scroll-behavior="smooth"', '<html lang="en"') : path === "src/app/globals.css" ? readFileSync(path, "utf8").replace('@import "tailwindcss" source("../");', '@import "tailwindcss";') : restoreReviewedSourceCorrections(path, readFileSync(path))),hash,path);
   }
   const original=Object.keys(baseline.unchangedFiles).filter(p=>p.startsWith("src/")||p.startsWith("public/"));
-  assert.deepEqual([...walk("src"),...walk("public")].sort(),[...original,...sourcePaths,...cssPaths].sort());
+  assert.deepEqual([...walk("src"),...walk("public")].sort(),[...original,...sourcePaths,...cssPaths,...SEO_GAME_PLAN_SECTION_4_ADDED].sort());
 });
 test("complete: /review keeps both feedback destinations, noindex and sitemap exclusion",async()=>{
   const route=moduleFor("review"); const html=await render(route,{});
@@ -108,7 +111,7 @@ test("complete: /review keeps both feedback destinations, noindex and sitemap ex
   assert.deepEqual(links(html),links(captures["/review"].html));
   assert.match(html,/Both options are open to everyone, whatever your experience/);
   const sitemap=nativeRequire("../src/app/sitemap.ts").default() as {url:string}[];
-  assert.equal(sitemap.length,88); assert.equal(new Set(sitemap.map(s=>s.url)).size,88);
+  assert.equal(sitemap.length,89); assert.equal(new Set(sitemap.map(s=>s.url)).size,89);
   assert.ok(!sitemap.some(s=>new URL(s.url).pathname==="/review"));
   for (const path of Object.keys(captures).filter(p=>p!=="/review")) assert.ok(sitemap.some(s=>new URL(s.url).pathname===path),path);
 });
@@ -136,7 +139,7 @@ test("complete: selected readable text and focus palette meets AA contrast thres
 
 test("complete: all seven route sources reconstruct exactly from presentation-only additions",()=>{
   for (const [path,original] of Object.entries(baseline.sources)) {
-    let source=readFileSync(path,"utf8").replace(/^import "\.\.\/(?:\.\.\/)?premium-(?:editorial|locality|utility)\.css";\n/,"");
+    let source=stripSeoGamePlanSource(readFileSync(path,"utf8")).replace(/^import "\.\.\/(?:\.\.\/)?premium-(?:editorial|locality|utility)\.css";\n/,"");
     if(path.includes('/areas/')||path.includes('/suburbs/')) {
       source=source.replace(/^      <div className="premium-locality premium-locality-(?:region|suburb)">\n/m,"").replace('      </div>\n    </>','    </>');
       source=source.replace('      <div className="locality-evidence">\n',"").replace('      </div>\n\n      {/* Main Content Area */}','      {/* Main Content Area */}');

@@ -182,6 +182,11 @@ for (const { pathway, data } of pages) {
     assert.ok(route.includes(`return <PremiumFundingCare pathway="${pathway}" />`));
     assert.match(route, /import "\.\.\/services\/premium-care\.css"/);
     assert.match(route, /import "\.\.\/premium-funding\.css"/);
+    if (pathway === "ndis" || pathway === "private-nursing") {
+      assert.match(route, /title: \{ absolute: title \}/);
+      assert.match(route, /const title = "/);
+      return;
+    }
     const metadata = route.match(/export const metadata = createMetadata\([\s\S]*?\n\}\);/)?.[0];
     assert.ok(metadata);
     assert.equal(digest(metadata), metadataHashes[pathway]);

@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/dva", priority: 0.9, changeFrequency: "monthly" },
     { path: "/aged-care", priority: 0.9, changeFrequency: "monthly" },
     { path: "/private-nursing", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/community-nursing", priority: 0.9, changeFrequency: "monthly" },
     { path: "/referral", priority: 0.9, changeFrequency: "monthly" },
     { path: "/referrers", priority: 0.85, changeFrequency: "monthly" },
     { path: "/services/post-hospital-care", priority: 0.8, changeFrequency: "monthly" },
