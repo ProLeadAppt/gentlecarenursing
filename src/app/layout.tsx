@@ -11,6 +11,7 @@ import { FormModal } from "@/components/ui/FormModal";
 import { getLocalBusinessSchema, getWebsiteSchema } from "@/lib/schema";
 import { ServiceWorkerRegister } from "@/components/pwa/ServiceWorkerRegister";
 import { FloatingContact } from "@/components/ui/FloatingContact";
+import { AhrefsWebAnalytics } from "@/components/analytics/AhrefsWebAnalytics";
 import { INTEGRATIONS } from "@/config/integrations";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://gentlecarenursing.com.au";
@@ -100,6 +101,7 @@ export default function RootLayout({
             </Script>
           </>
         ) : null}
+        <AhrefsWebAnalytics />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

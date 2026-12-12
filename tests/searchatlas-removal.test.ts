@@ -64,11 +64,11 @@ test("native metadata and root JSON-LD retain their owners", () => {
 test("static-response CSP removes only the obsolete SearchAtlas script/connect permissions", () => {
   assert.deepEqual(directives, {
     "default-src": ["'self'"],
-    "script-src": ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https://www.googletagmanager.com", "https://www.google-analytics.com", "https://www.clarity.ms"],
+    "script-src": ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https://www.googletagmanager.com", "https://www.google-analytics.com", "https://www.clarity.ms", "https://analytics.ahrefs.com"],
     "img-src": ["'self'", "data:", "https:"],
     "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
     "font-src": ["'self'", "https://fonts.gstatic.com"],
-    "connect-src": ["'self'", "https://www.google-analytics.com", "https://region1.google-analytics.com", "https://www.clarity.ms", "https://*.clarity.ms"],
+    "connect-src": ["'self'", "https://www.google-analytics.com", "https://region1.google-analytics.com", "https://www.clarity.ms", "https://*.clarity.ms", "https://analytics.ahrefs.com"],
   });
   assert.doesNotMatch(netlify, /searchatlas/i);
 });
