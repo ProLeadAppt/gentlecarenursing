@@ -6,7 +6,7 @@ import { createMetadata } from "@/lib/metadata";
 const canonical = `${INTEGRATIONS.siteUrl}/services/personal-care`;
 
 export const metadata = createMetadata({
-  title: "Personal Care & Daily Support in Sydney",
+  title: "Personal Care at Home Sydney",
   description:
     "Gentle, respectful help with daily living, including bathing, dressing and grooming. Personal care that puts your dignity and independence first.",
   canonical,

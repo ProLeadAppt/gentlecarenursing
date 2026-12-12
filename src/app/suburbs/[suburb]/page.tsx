@@ -18,6 +18,12 @@ import { ArrowRight, MapPin, Hospital, Building2 } from "lucide-react";
 
 type Props = { params: Promise<{ suburb: string }> };
 
+function suburbMetaDescription(entry: { name: string; postcode: string; lga: string; region: string }): string {
+  const current = `Explore in-home nursing and care options in ${entry.name} (${entry.postcode}, ${entry.lga}). Enquire about care needs, funding and availability in the wider ${entry.region}.`;
+  if (current.length <= 155) return current;
+  return `In-home nursing and care in ${entry.name} (${entry.postcode}, ${entry.lga}). Ask about NDIS, DVA, aged care or private support in ${entry.region}.`;
+}
+
 export async function generateStaticParams() {
   return getAllSuburbSlugs().map((suburb) => ({ suburb }));
 }
@@ -28,8 +34,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!entry) return {};
 
   return createMetadata({
-    title: `In-Home Nursing & Care in ${entry.name}`,
-    description: `Explore in-home nursing and care options in ${entry.name} (${entry.postcode}, ${entry.lga}). Enquire about care needs, funding and availability in the wider ${entry.region}.`,
+    title: `In-Home Nursing ${entry.name}`,
+    description: suburbMetaDescription(entry),
     canonical: `${INTEGRATIONS.siteUrl}/suburbs/${entry.slug}`,
   });
 }

@@ -44,8 +44,8 @@ const unchangedFiles: Record<string, string> = {
 const metadataHashes: Record<string, string> = {
   "private-nursing": "9eee0305c67c36a8ff028bd5a0371e81365c556d43f607d31b50435569e140d8",
   "ndis": "c18801fd4d35394644cbc933c8b06fbbcfd8b17c17fd3f0ba7a72b6aedd672dd",
-  "dva": "f7a10d0766d25ff5aea6b74d2839a6cea0fdf1d6b2a042aa6b1a88df9c5d681c",
-  "aged-care": "50c054892f79de5b9c15c57c946d2acfe08646fed3bce9619555d193e8c86865"
+  "dva": "4e3f6e19ee98522c84785e831bff975e0e1b103800f533d7e707e64f62948be4",
+  "aged-care": "ba8eecb539d534387967204e8c5cc6093466548bc2676c43635c80c644f3d7a7"
 };
 
 test("funding presentation leaves shared data, schemas, analytics, modal/FAQ code and base CSS unchanged", () => {

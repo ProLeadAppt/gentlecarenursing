@@ -7,7 +7,7 @@ import { createMetadata } from "@/lib/metadata";
 
 const title = "Nursing Care at Home Sydney | Clinical Nursing | Gentle Care";
 const description =
-  "Professional in-home nursing care delivered by experienced nurses. Wound care, medication management, and health monitoring with dignity and consistency across Sydney.";
+  "In-home nursing in Sydney from experienced nurses. Wound care, medication support and health monitoring, with dignity and consistency.";
 const canonical = `${INTEGRATIONS.siteUrl}/services/nursing-care`;
 
 export const metadata = {

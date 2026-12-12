@@ -6,9 +6,9 @@ import { createMetadata } from "@/lib/metadata";
 const canonical = `${INTEGRATIONS.siteUrl}/services/complex-care`;
 
 export const metadata = createMetadata({
-  title: "Complex Clinical Care at Home in Sydney",
+  title: "Complex Care at Home Sydney",
   description:
-    "Tracheostomy care, PEG feeding, catheter management, and complex wound care delivered in the home across Sydney by experienced nurses, alongside treating hospital teams.",
+    "Tracheostomy care, PEG feeding, catheter management and complex wound care at home in Sydney, with experienced nurses and treating teams.",
   canonical,
 });
 

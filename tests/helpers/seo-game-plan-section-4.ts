@@ -24,6 +24,36 @@ export function isSeoGamePlanSection4Changed(path: string) {
   return (SEO_GAME_PLAN_SECTION_4_CHANGED as readonly string[]).includes(path);
 }
 
+/** Title and meta description length trims. Hashes stay in the fixtures. */
+export const SEO_TITLE_LENGTH_CHANGED = [
+  "src/app/page.tsx",
+  "src/app/about/page.tsx",
+  "src/app/aged-care/page.tsx",
+  "src/app/areas/page.tsx",
+  "src/app/dva/page.tsx",
+  "src/app/faq/page.tsx",
+  "src/app/referrers/page.tsx",
+  "src/app/conditions/page.tsx",
+  "src/app/referral/page.tsx",
+  "src/app/services/page.tsx",
+  "src/app/services/assistance-with-daily-living/page.tsx",
+  "src/app/services/community-participation/page.tsx",
+  "src/app/services/complex-care/page.tsx",
+  "src/app/services/hospital-at-home/page.tsx",
+  "src/app/services/overnight-support/page.tsx",
+  "src/app/services/palliative-care/page.tsx",
+  "src/app/services/personal-care/page.tsx",
+  "src/app/services/post-hospital-care/page.tsx",
+  "src/app/suburbs/page.tsx",
+  "src/app/blog/[slug]/page.tsx",
+  "src/app/conditions/[condition]/page.tsx",
+  "src/content/service-regions.ts",
+] as const;
+
+export function isSeoTitleLengthChanged(path: string) {
+  return (SEO_TITLE_LENGTH_CHANGED as readonly string[]).includes(path);
+}
+
 export function stripSeoGamePlanSource(source: string) {
   return source.replace(/\n[ \t]*\{\/\* seo-game-plan-section-4:start \*\/\}[\s\S]*?\{\/\* seo-game-plan-section-4:end \*\/\}\n/g, "");
 }

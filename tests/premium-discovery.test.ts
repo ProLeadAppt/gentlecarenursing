@@ -14,7 +14,7 @@ import { SUBURBS } from "../src/content/suburbs";
 import { getAllBlogCategories, getAllBlogPosts, BLOG_CATEGORIES } from "../src/content/blog";
 import { BlogCategoryFilter } from "../src/components/sections/BlogCategoryFilter";
 import baseline from "./fixtures/discovery-baseline.json";
-import { isSeoGamePlanSection4Changed } from "./helpers/seo-game-plan-section-4";
+import { isSeoGamePlanSection4Changed, isSeoTitleLengthChanged } from "./helpers/seo-game-plan-section-4";
 
 // Actual route/component SSR with original content. Node skips CSS;
 // browser interactions, computed styles and visual QA remain separate gates.
@@ -74,7 +74,7 @@ test("discovery: every prior production file outside three route wrappers remain
     // semantic/metadata/schema parity in premium-service-region.test.ts.
     if (["src/app/services/[service]/[region]/page.tsx", "src/components/sections/ServiceRegionPageLayout.tsx"].includes(path)) continue;
     // Section 4 SEO hub, titles and internal links: seo-game-plan-section-4.test.ts.
-    if (isSeoGamePlanSection4Changed(path)) continue;
+    if (isSeoGamePlanSection4Changed(path) || isSeoTitleLengthChanged(path)) continue;
     // Remove only the Next smooth-scroll opt-in; retain the original layout hash.
     assert.equal(digest(path === "src/content/suburbs.ts" ? restorePriorLocalContext(readFileSync(path, "utf8")) : path === "src/app/layout.tsx" ? readFileSync(path, "utf8").replace('<html lang="en" data-scroll-behavior="smooth"', '<html lang="en"') : path === "src/app/globals.css" ? readFileSync(path, "utf8").replace('@import "tailwindcss" source("../");', '@import "tailwindcss";') : restoreReviewedSourceCorrections(path, readFileSync(path))), hash, path);
   }

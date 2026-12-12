@@ -6,7 +6,7 @@ import "./premium-care.css";
 export const metadata = createMetadata({
   title: "In-Home Care Services Sydney",
   description:
-    "Explore in-home nursing, personal care, disability support, DVA community nursing, aged care, and private care across Sydney with Gentle Care Nursing Services.",
+    "Explore in-home nursing, personal care, DVA community nursing, aged care and private care across Sydney with Gentle Care Nursing Services.",
   canonical: `${INTEGRATIONS.siteUrl}/services`,
   openGraph: {
     images: [{ url: "/images/og/services.png", width: 1200, height: 630, alt: "In-Home Services | Gentle Care Nursing Services" }],

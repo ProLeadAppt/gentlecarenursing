@@ -4,16 +4,23 @@ import { createMetadata } from "@/lib/metadata";
 import { INTEGRATIONS } from "@/config/integrations";
 import HomePageContent from "@/components/sections/HomePageContent";
 
-// Copy updated 2026-06-10 per Gemma's brief — clear, simple, no fluff.
-export const metadata: Metadata = createMetadata({
-  title: "Gentle Care Nursing Services | In-Home Nursing Sydney",
-  description:
-    "Gentle Care Nursing Services provides personalised in-home nursing and support across Sydney. We support NDIS participants, DVA clients, Aged Care clients, and private clients with care that is respectful, reliable, and tailored to each person's needs.",
-  canonical: `${INTEGRATIONS.siteUrl}/`,
-  openGraph: {
-    images: [{ url: "/images/og/home.png", width: 1200, height: 630, alt: "Gentle Care Nursing Services: personalised in-home nursing & care across Sydney" }],
-  },
-});
+// The title already names the brand, so it is absolute. The layout template
+// would otherwise add a second "| Gentle Care Nursing Services".
+const title = "Gentle Care Nursing Services | In-Home Nursing Sydney";
+const description =
+  "Gentle Care Nursing Services provides in-home nursing and care across Sydney for NDIS, DVA, aged care and private clients.";
+
+export const metadata: Metadata = {
+  ...createMetadata({
+    title,
+    description,
+    canonical: `${INTEGRATIONS.siteUrl}/`,
+    openGraph: {
+      images: [{ url: "/images/og/home.png", width: 1200, height: 630, alt: "Gentle Care Nursing Services: personalised in-home nursing & care across Sydney" }],
+    },
+  }),
+  title: { absolute: title },
+};
 
 export default function HomePage() {
   return <HomePageContent />;
