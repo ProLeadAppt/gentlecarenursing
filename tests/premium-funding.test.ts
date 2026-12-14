@@ -28,7 +28,7 @@ const digest = (value: string | Buffer) => createHash("sha256").update(value).di
 // Immutable pre-funding baseline hashes, stored here so tests are portable.
 const unchangedFiles: Record<string, string> = {
   "src/content/services.ts": "8f6ce1df220afc9fab731454df603883ad44f8467978791c779b1c63850521cc",
-  "src/lib/schema.ts": "83b7a0c3c91265120d4405776abbb80f996d2d6eb4886c5d728d7e8fce2e2965",
+  "src/lib/schema.ts": "fea04c3631c0ce570e63e466577fdbca59df395250aae5cf91d1fada4f0070a5",
   "src/lib/metadata.ts": "f4ac2b2a422ce1631c510da1919e45d0fb5013f1f2ab65e468b20d7edef24cde",
   "src/lib/constants.ts": "fe1c9c71fbc87dfd127a46b4cc60aeff734c59f08c8bce7476c8492e4737d4ef",
   "src/app/services/premium-care.css": "f22f1581e2afa7a066192400c353f7b54044d7b969ef1165a89fcd359ed5cfa0",

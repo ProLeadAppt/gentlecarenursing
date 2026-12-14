@@ -653,7 +653,8 @@ function buildPage(
     path,
     metaTitle,
     metaDescription,
-    h1: `${service.title} Across ${region.region} Sydney`,
+    // Western Sydney and South Sydney already end in Sydney. Do not add it again.
+    h1: `${service.title} Across ${region.region}${region.region.endsWith("Sydney") ? "" : " Sydney"}`,
     hero: HERO_TEMPLATES[service.slug](region.region),
     serviceOverview: injectRegion(service.serviceOverview, region.region),
     regionalContext: injectService(region.regionalContext, service.shortTitle),

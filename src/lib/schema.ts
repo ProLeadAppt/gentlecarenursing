@@ -405,7 +405,7 @@ export function getArticleSchema(post: {
 }) {
   return {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
+    "@type": ["BlogPosting", "Article"],
     headline: post.title,
     description: post.excerpt,
     datePublished: post.publishedAt,

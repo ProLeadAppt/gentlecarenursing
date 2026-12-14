@@ -28,8 +28,7 @@ export default function ContactPage() {
             Contact Us
           </Heading>
           <p className="mx-auto mt-6 max-w-2xl text-center text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            Have a question, need information, or want to discuss care options?
-            We&apos;re here to help.
+            Gentle Care Nursing Services provides in-home nursing and personal care across Sydney for NDIS, DVA, aged care and private clients. Call 1300 004 267 or email info@gentlecarenursing.com.au.
           </p>
         </Container>
       </Section>

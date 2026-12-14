@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import type { BlogPost } from "@/content/blog";
 import { BLOG_CATEGORIES, getRelatedPosts } from "@/content/blog";
 
-import { getBlogNextSteps } from "@/content/blog-navigation";
+import { getBlogNextSteps, getBlogPlaceLinks } from "@/content/blog-navigation";
 
 interface BlogPostLayoutProps {
   post: BlogPost;
@@ -20,6 +20,7 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
   const cat = BLOG_CATEGORIES[post.category];
   const related = getRelatedPosts(post.slug, 3);
   const nextSteps = getBlogNextSteps(post);
+  const placeLinks = getBlogPlaceLinks(post);
 
   return (
     <>
@@ -143,6 +144,26 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
           </div>
         </Container>
       </Section>
+
+      <section id="seo-pathway-links" className="border-t border-border/40 bg-white py-16">
+        <Container>
+          <h2 className="font-[family-name:var(--font-serif)] text-2xl sm:text-3xl font-bold text-foreground text-center mb-4">
+            Places this guide connects to
+          </h2>
+          <p className="text-center text-muted-foreground font-medium max-w-2xl mx-auto mb-8">
+            These region and suburb pages use the same care. Open the place where support is needed.
+          </p>
+          <ul className="mx-auto flex max-w-3xl flex-wrap justify-center gap-3">
+            {placeLinks.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="inline-flex rounded-full border border-border px-4 py-2 text-sm font-semibold text-primary underline underline-offset-4">
+                  {item.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
 
       {/* CTA */}
       <CtaSection

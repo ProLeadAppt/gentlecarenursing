@@ -21,11 +21,12 @@ import { EvidencePanel } from "@/components/sections/EvidencePanel";
 type Props = { params: Promise<{ region: string }> };
 
 const AREA_TITLES: Record<string, string> = {
-  "Northern Beaches": "Home Nursing Northern Beaches",
-  "North Shore": "Nursing North Shore Sydney",
-  "Inner West": "Nursing Inner West Sydney",
-  "Sydney CBD & East": "Nursing Sydney CBD & East",
-  "Western Sydney": "Nursing Western Sydney",
+  "Northern Beaches": "Northern Beaches Areas",
+  "North Shore": "North Shore Care Areas",
+  "Inner West": "Inner West Care Areas",
+  "Sydney CBD & East": "CBD and East Care Areas",
+  "Western Sydney": "Western Sydney Care Areas",
+  "South Sydney": "South Sydney Care Areas",
 };
 
 function areaMetaTitle(region: string): string {
@@ -268,6 +269,49 @@ export default async function AreaRegionPage({ params }: Props) {
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground">
             These guides explain community nursing and the funding paths used across Sydney. Eligibility still sits with the program.
           </p>
+          <nav aria-label={`Suburb pages in ${area.region}`} className="mt-6">
+            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {area.slug === "inner-west" ? (
+                <>
+                  <li><Link href="/suburbs/strathfield" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Strathfield</Link></li>
+                  <li><Link href="/suburbs/concord" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Concord</Link></li>
+                  <li><Link href="/suburbs/burwood" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Burwood</Link></li>
+                </>
+              ) : null}
+              {area.slug === "sydney-cbd-east" ? (
+                <>
+                  <li><Link href="/suburbs/sydney-cbd" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Sydney CBD</Link></li>
+                  <li><Link href="/suburbs/bondi" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Bondi</Link></li>
+                  <li><Link href="/suburbs/randwick" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Randwick</Link></li>
+                </>
+              ) : null}
+              {area.slug === "north-shore" ? (
+                <>
+                  <li><Link href="/suburbs/chatswood" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Chatswood</Link></li>
+                  <li><Link href="/suburbs/mosman" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Mosman</Link></li>
+                </>
+              ) : null}
+              {area.slug === "western-sydney" ? (
+                <>
+                  <li><Link href="/suburbs/parramatta" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Parramatta</Link></li>
+                  <li><Link href="/suburbs/liverpool" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Liverpool</Link></li>
+                </>
+              ) : null}
+              {area.slug === "south-sydney" ? (
+                <>
+                  <li><Link href="/suburbs/hurstville" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Hurstville</Link></li>
+                  <li><Link href="/suburbs/sutherland" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Sutherland</Link></li>
+                  <li><Link href="/suburbs/cronulla" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Cronulla</Link></li>
+                </>
+              ) : null}
+              {area.slug === "northern-beaches" ? (
+                <>
+                  <li><Link href="/suburbs/manly" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Manly</Link></li>
+                  <li><Link href="/suburbs/dee-why" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Dee Why</Link></li>
+                </>
+              ) : null}
+            </ul>
+          </nav>
           <nav aria-label={`Community nursing and funding for ${area.region}`} className="mt-6">
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <li>

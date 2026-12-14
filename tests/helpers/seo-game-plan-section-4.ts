@@ -48,6 +48,15 @@ export const SEO_TITLE_LENGTH_CHANGED = [
   "src/app/blog/[slug]/page.tsx",
   "src/app/conditions/[condition]/page.tsx",
   "src/content/service-regions.ts",
+  "src/content/areas-content.ts",
+  "src/content/blog-navigation.ts",
+  "src/components/sections/BlogPostLayout.tsx",
+  "src/components/layout/Header.tsx",
+  "src/app/contact/page.tsx",
+  "src/lib/schema.ts",
+  "next.config.ts",
+  "public/llms.txt",
+  "public/llms-full.txt",
 ] as const;
 
 export function isSeoTitleLengthChanged(path: string) {

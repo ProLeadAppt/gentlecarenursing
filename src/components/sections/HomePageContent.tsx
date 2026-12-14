@@ -42,6 +42,9 @@ export default function HomePageContent() {
               <span className="premium-accent">{HOMEPAGE_HERO.headlineSegments[1]}</span>
             </h1>
             <p className="premium-hero-subtitle">{HOMEPAGE_HERO.subheadline}</p>
+            <p className="premium-hero-subtitle">
+              Gentle Care Nursing Services provides in-home nursing and personal care across Sydney for NDIS participants, eligible veterans, older people and private clients. Phone 1300 004 267 or email info@gentlecarenursing.com.au.
+            </p>
             <div className="premium-hero-actions">
               <a href={REQUEST_CARE_CTA.href} className="premium-button" data-analytics-action="request_care" data-analytics-location="hero">
                 {REQUEST_CARE_CTA.label}<ArrowUpRight aria-hidden="true" />
