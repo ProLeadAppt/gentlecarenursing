@@ -9,6 +9,7 @@ import { createMetadata } from "@/lib/metadata";
 import { INTEGRATIONS } from "@/config/integrations";
 import { getBreadcrumbListSchema } from "@/lib/schema";
 import {
+  SUBURBS,
   getAllSuburbSlugs,
   getSuburbBySlug,
 } from "@/content/suburbs";
@@ -233,25 +234,46 @@ export default async function SuburbPage({ params }: Props) {
       </Section>
 
       {/* seo-game-plan-section-4:start */}
-      {entry.slug === "strathfield" ? (
-        <Section id="seo-pathway-links" size="md" variant="muted" className="locality-pathways">
-          <Container size="md">
+      <section id="seo-pathway-links" className="border-y border-border/40 bg-white py-16">
+        <Container size="md">
+          {entry.slug === "strathfield" ? (
+            <>
+              <Heading
+                level="h2"
+                as="h2"
+                className="text-2xl sm:text-3xl font-bold font-[family-name:var(--font-serif)] mb-6"
+              >
+                Community nursing in Strathfield
+              </Heading>
+              <p className="max-w-3xl text-base leading-relaxed text-muted-foreground">
+                <Link href="/community-nursing" className="font-semibold text-primary underline underline-offset-4">
+                  Community nursing in Strathfield
+                </Link>
+                {" "}is nursing at home for people in Strathfield. It may be arranged through NDIS, DVA, aged care, or private payment, depending on eligibility and availability.
+              </p>
+            </>
+          ) : (
             <Heading
               level="h2"
               as="h2"
               className="text-2xl sm:text-3xl font-bold font-[family-name:var(--font-serif)] mb-6"
             >
-              Community nursing in Strathfield
+              Nearby suburb pages
             </Heading>
-            <p className="max-w-3xl text-base leading-relaxed text-muted-foreground">
-              <Link href="/community-nursing" className="font-semibold text-primary underline underline-offset-4">
-                Community nursing in Strathfield
-              </Link>
-              {" "}is nursing at home for people in Strathfield. It may be arranged through NDIS, DVA, aged care, or private payment, depending on eligibility and availability.
-            </p>
-          </Container>
-        </Section>
-      ) : null}
+          )}
+          <nav aria-label={`Other suburb pages near ${entry.name}`} className="mt-6">
+            <ul className="flex flex-wrap gap-3">
+              {SUBURBS.filter((suburb) => suburb.region === entry.region && suburb.slug !== entry.slug).map((suburb) => (
+                <li key={suburb.slug}>
+                  <Link href={`/suburbs/${suburb.slug}`} className="inline-flex rounded-full border border-border px-4 py-2 text-sm font-semibold text-primary underline underline-offset-4">
+                    {suburb.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </Container>
+      </section>
       {/* seo-game-plan-section-4:end */}
 
       <Section size="md" variant="default" className="locality-cta">

@@ -32,7 +32,13 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
-# Hero / background video assets are immutable — long-cache aggressively.
+# Static images, including the homepage hero file, stay cacheable.
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Hero / background video assets are immutable. Long-cache them.
 [[headers]]
   for = "/video/*"
   [headers.values]

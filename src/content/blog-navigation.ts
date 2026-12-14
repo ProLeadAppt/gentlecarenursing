@@ -27,3 +27,40 @@ const RELATED_SERVICE_LINKS: Record<BlogPost["category"], { title: string; href:
 export function getBlogNextSteps(post: Pick<BlogPost, "slug" | "category">) {
   return RELATED_SERVICE_LINKS[post.category].filter(item => item.href !== `/blog/${post.slug}`);
 }
+
+const PLACE_LINKS: Record<BlogPost["category"], { title: string; href: string }[]> = {
+  ndis: [
+    { title: "Inner West", href: "/areas/inner-west" },
+    { title: "Strathfield", href: "/suburbs/strathfield" },
+    { title: "Burwood", href: "/suburbs/burwood" },
+    { title: "Parramatta", href: "/suburbs/parramatta" },
+  ],
+  "aged-care": [
+    { title: "North Shore", href: "/areas/north-shore" },
+    { title: "Mosman", href: "/suburbs/mosman" },
+    { title: "Chatswood", href: "/suburbs/chatswood" },
+    { title: "Cronulla", href: "/suburbs/cronulla" },
+  ],
+  clinical: [
+    { title: "Sydney CBD and East", href: "/areas/sydney-cbd-east" },
+    { title: "Randwick", href: "/suburbs/randwick" },
+    { title: "Bondi", href: "/suburbs/bondi" },
+    { title: "Sydney CBD", href: "/suburbs/sydney-cbd" },
+  ],
+  "family-carers": [
+    { title: "Western Sydney", href: "/areas/western-sydney" },
+    { title: "South Sydney", href: "/areas/south-sydney" },
+    { title: "Liverpool", href: "/suburbs/liverpool" },
+    { title: "Hurstville", href: "/suburbs/hurstville" },
+    { title: "Northern Beaches", href: "/areas/northern-beaches" },
+    { title: "Manly", href: "/suburbs/manly" },
+    { title: "Dee Why", href: "/suburbs/dee-why" },
+    { title: "Sutherland", href: "/suburbs/sutherland" },
+    { title: "Concord", href: "/suburbs/concord" },
+  ],
+};
+
+/** Region and suburb pages related to the article topic. */
+export function getBlogPlaceLinks(post: Pick<BlogPost, "category">) {
+  return PLACE_LINKS[post.category];
+}

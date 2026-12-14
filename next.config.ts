@@ -35,9 +35,11 @@ const nextConfig: NextConfig = {
   },
   images: {
     // AVIF first so modern browsers get the smaller format; WebP fallback
-    // covers everything else. Hero photos drop ~25–35% in size with AVIF,
-    // which is the biggest single LCP win available on mobile.
+    // covers everything else. Hero photos drop in size with AVIF.
+    // The homepage hero file stays the locked lossless original. Next
+    // resizes it per device. A long cache keeps that resized file warm.
     formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 60 * 60 * 24 * 31,
   },
 };
 
