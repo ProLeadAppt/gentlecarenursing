@@ -75,6 +75,14 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <Heading level="h3" as="h3" className="text-base">
+                    Office hours
+                  </Heading>
+                  <p className="mt-1 text-muted-foreground">
+                    North Strathfield office, {SITE.officeHours}. Call {SITE.phone} to enquire.
+                  </p>
+                </div>
+                <div>
+                  <Heading level="h3" as="h3" className="text-base">
                     Enquiries
                   </Heading>
                   <p className="mt-1 text-muted-foreground">

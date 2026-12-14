@@ -607,6 +607,23 @@ const SERVICE_REGION_TITLES: Record<string, string> = {
   "complex-care-support/northern-beaches": "Complex Care Northern Beaches",
 };
 
+const SERVICE_REGION_DESCRIPTIONS: Record<ServiceSlug, string> = {
+  "in-home-nursing-care":
+    "In-home nursing care across {region}, delivered by experienced nurses with calm, clear communication. Call 1300 004 267 to enquire.",
+  "dva-community-nursing":
+    "DVA Community Nursing across {region} for eligible Veteran Card holders. Call 1300 004 267 to discuss a referral.",
+  "ndis-services":
+    "Registered NDIS in-home nursing and personal support across {region}. Talk with our team on 1300 004 267 to discuss your NDIS plan.",
+  "complex-care-support":
+    "In-home complex care and high-intensity nursing support across {region}. Contact Gentle Care on 1300 004 267 to discuss your needs.",
+  "personal-care-daily-living":
+    "In-home personal care and daily living support across {region}, tailored to your routine. Call 1300 004 267 to enquire.",
+};
+
+function regionMetaDescription(serviceSlug: ServiceSlug, regionName: string): string {
+  return SERVICE_REGION_DESCRIPTIONS[serviceSlug].replaceAll("{region}", regionName);
+}
+
 function shortLocationTitle(label: string, regionName: string): string {
   const withSydney = /sydney/i.test(regionName)
     ? `${label} ${regionName}`
@@ -626,9 +643,8 @@ function buildPage(
   const metaTitle =
     SERVICE_REGION_TITLES[`${service.slug}/${region.slug}`] ??
     shortLocationTitle(service.shortTitle, region.region);
-  // Keep meta description ≤160 chars for SERP display.
-  const metaDescription =
-    `${service.title} in ${region.region}, Sydney. Experienced, relationship-based care. Contact us to discuss your care needs.`;
+  // Region name only, so "Sydney CBD & East" is not followed by another ", Sydney".
+  const metaDescription = regionMetaDescription(service.slug, region.region);
   return {
     serviceSlug: service.slug,
     regionSlug: region.slug,

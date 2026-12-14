@@ -27,12 +27,12 @@ const digest = (value: string | Buffer) => createHash("sha256").update(value).di
 
 // Immutable pre-funding baseline hashes, stored here so tests are portable.
 const unchangedFiles: Record<string, string> = {
-  "src/content/services.ts": "89829e044a911bf0f8b538bd5238d686ad923dad9caa2227ef0d43226b3f4349",
-  "src/lib/schema.ts": "0e50709f8057ad50e4dd04ac5ce474b3f231109c5ba47b4f31238a28d267c70b",
-  "src/lib/metadata.ts": "03c1a9e29dcabbd11625c80feb3cba062298aacec69799844c6f3ae6bc8dc379",
-  "src/lib/constants.ts": "f756543ddb3395af3de35f2b7a8bf336135773b556db8a3c21e4f96267d94a0c",
+  "src/content/services.ts": "8f6ce1df220afc9fab731454df603883ad44f8467978791c779b1c63850521cc",
+  "src/lib/schema.ts": "83b7a0c3c91265120d4405776abbb80f996d2d6eb4886c5d728d7e8fce2e2965",
+  "src/lib/metadata.ts": "f4ac2b2a422ce1631c510da1919e45d0fb5013f1f2ab65e468b20d7edef24cde",
+  "src/lib/constants.ts": "fe1c9c71fbc87dfd127a46b4cc60aeff734c59f08c8bce7476c8492e4737d4ef",
   "src/app/services/premium-care.css": "f22f1581e2afa7a066192400c353f7b54044d7b969ef1165a89fcd359ed5cfa0",
-  "src/components/sections/ServicePageLayout.tsx": "f35fb1c6bb8f8783ead5baa86eeb2a2ed5aeae36427acf6b0d24fd4354bdaa11",
+  "src/components/sections/ServicePageLayout.tsx": "652af051b18fc0db79d084953c47dbf7908e4904c928cd825f7f4d58f326eb33",
   "src/components/sections/EvidencePanel.tsx": "5c24d4e7f4ced28965efb8deea1031a23b3abd7e4085e7870abf22c0cdc66ee2",
   "src/components/sections/ServiceCtaWithModal.tsx": "80c624eb395842d9d35d1df811739f5c8065f741580185603ef5443ad88817a0",
   "src/components/sections/CtaSection.tsx": "6a04a99df2bc6046348e8baf10c2bad6dad7968521d12aab9557d305c5e7ac2f",

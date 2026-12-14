@@ -15,6 +15,7 @@
  * Display rules:
  *   - SITE.name           -> exact business name shown on GBP
  *   - SITE.address        -> single-line postal form for body text and schema
+ *   - SITE.streetAddress  -> street line shared with schema PostalAddress
  *   - SITE.phone          -> human-readable display, local format for site copy
  *   - SITE.phoneHref      -> tel: link in E.164 (international), so all
  *                            carriers route correctly (no spaces in tel:)
@@ -25,7 +26,14 @@ export const SITE = {
   phone: "1300 004 267",
   phoneHref: "tel:" + "+61" + "1300" + "004" + "267",
   email: "info@gentlecarenursing.com.au",
+  streetAddress: "Level 1/5 George St",
+  addressLocality: "North Strathfield",
+  addressRegion: "NSW",
+  postalCode: "2137",
+  addressCountry: "AU",
   address: "Level 1/5 George St, North Strathfield NSW 2137, Australia",
+  /** North Strathfield office hours. Already in the site schema as 08:00 to 17:00, Monday to Friday. */
+  officeHours: "Mon to Fri 8am to 5pm",
   /** Google Business Profile URL — used in the review-funnel redirect.
    *  Single source of truth so all three spots stay in sync. */
   gbpReviewUrl:
