@@ -46,7 +46,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const entries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
-    url: `${BASE_URL}${route.path}`,
+    // Home canonical is the origin with no slash. Next drops a trailing slash
+    // on the root URL, so the sitemap loc must match that string.
+    url: route.path === "/" ? BASE_URL : `${BASE_URL}${route.path}`,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));

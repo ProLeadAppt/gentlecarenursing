@@ -28,7 +28,8 @@ export function PremiumServicesHub() {
             <div>
               <p className="care-eyebrow">What We Do</p>
               <h1 id="services-title">Personalised Care <span>at Home</span></h1>
-              <p className="care-lead">Gentle Care provides personalised in-home care and support, focused on consistency, dignity, and giving every person the attention they deserve.</p>
+              {/* DRAFT for Gemma. Answer-first opening for "clinical nursing services". */}
+              <p className="care-lead" data-copy-status="draft-for-gemma">Clinical nursing services are nursing tasks a nurse does in your home. Gentle Care Nursing Services provides these services across Sydney. They can include wound care, medication support and health monitoring.</p>
             </div>
             <nav className="care-page-guide" aria-label="On this page">
               <p className="care-eyebrow">Our Services</p>

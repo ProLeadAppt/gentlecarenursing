@@ -14,7 +14,8 @@ export const metadata: Metadata = {
   ...createMetadata({
     title,
     description,
-    canonical: `${INTEGRATIONS.siteUrl}/`,
+    // No trailing slash. Next emits the root canonical as the origin, and the sitemap uses the same string.
+    canonical: INTEGRATIONS.siteUrl,
     openGraph: {
       images: [{ url: "/images/og/home.png", width: 1200, height: 630, alt: "Gentle Care Nursing Services: personalised in-home nursing & care across Sydney" }],
     },
