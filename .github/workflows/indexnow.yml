@@ -1,0 +1,130 @@
+name: IndexNow
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    name: Submit sitemap to IndexNow
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Wait for Netlify, then submit the live sitemap
+        env:
+          INDEXNOW_HOST: gentlecarenursing.com.au
+          INDEXNOW_KEY: a4782de794b431d12b93f3e711f30ca2
+        run: |
+          python3 << 'PY'
+          import json
+          import os
+          import re
+          import time
+          import urllib.error
+          import urllib.request
+
+          host = os.environ["INDEXNOW_HOST"]
+          key = os.environ["INDEXNOW_KEY"]
+          key_url = f"https://{host}/{key}.txt"
+          sitemap_url = f"https://{host}/sitemap.xml"
+          endpoint = "https://api.indexnow.org/indexnow"
+          transient_statuses = {429, 500, 502, 503, 504}
+
+          def fetch(url, data=None, headers=None, timeout=30):
+              request = urllib.request.Request(url, data=data, headers=headers or {"User-Agent": "gentlecare-indexnow"})
+              try:
+                  with urllib.request.urlopen(request, timeout=timeout) as response:
+                      return response.status, response.read()
+              except urllib.error.HTTPError as exc:
+                  return exc.code, exc.read()
+
+          def locations(xml):
+              return [re.sub(r"&amp;", "&", item.strip()) for item in re.findall(r"<loc>([^<]+)</loc>", xml)]
+
+          print("Waiting 90s for the Netlify deploy to publish.")
+          time.sleep(90)
+
+          key_ok = False
+          for attempt in range(1, 5):
+              try:
+                  status, body = fetch(key_url)
+              except Exception as exc:
+                  status, body = None, str(exc).encode()
+              text = body.decode("utf-8", "replace").strip()
+              print(f"Key file check {attempt}: HTTP {status}")
+              if status == 200 and text == key:
+                  key_ok = True
+                  break
+              if attempt < 4:
+                  time.sleep(30)
+          if not key_ok:
+              raise SystemExit(f"IndexNow key file was not available at {key_url}")
+
+          try:
+              status, body = fetch(sitemap_url, timeout=60)
+          except Exception as exc:
+              raise SystemExit(f"Sitemap request failed: {exc}") from exc
+          if status != 200:
+              raise SystemExit(f"Sitemap returned HTTP {status}")
+          sitemap_xml = body.decode("utf-8", "replace")
+          sitemap_urls = [sitemap_url]
+          if "<sitemapindex" in sitemap_xml:
+              sitemap_urls = [item for item in locations(sitemap_xml) if item.startswith(f"https://{host}")]
+          found = []
+          for item_url in sitemap_urls:
+              if item_url == sitemap_url:
+                  xml = sitemap_xml
+              else:
+                  try:
+                      item_status, item_body = fetch(item_url, timeout=60)
+                  except Exception as exc:
+                      raise SystemExit(f"Sitemap request failed for {item_url}: {exc}") from exc
+                  if item_status != 200:
+                      raise SystemExit(f"{item_url} returned HTTP {item_status}")
+                  xml = item_body.decode("utf-8", "replace")
+              found.extend(item for item in locations(xml) if item.startswith(f"https://{host}/") or item == f"https://{host}")
+          urls = list(dict.fromkeys(found))
+          print(f"Found {len(urls)} sitemap URLs.")
+          if not urls:
+              raise SystemExit("Sitemap did not contain any URLs for this host.")
+
+          submitted = 0
+          for start in range(0, len(urls), 10000):
+              batch = urls[start:start + 10000]
+              payload = json.dumps({
+                  "host": host,
+                  "key": key,
+                  "keyLocation": key_url,
+                  "urlList": batch,
+              }).encode()
+              try:
+                  status, body = fetch(
+                      endpoint,
+                      data=payload,
+                      headers={"Content-Type": "application/json; charset=utf-8", "User-Agent": "gentlecare-indexnow"},
+                      timeout=60,
+                  )
+              except Exception as exc:
+                  print(f"Transient IndexNow error: {exc}")
+                  raise SystemExit(0)
+              preview = body.decode("utf-8", "replace")[:300]
+              print(f"IndexNow HTTP {status} for {len(batch)} URLs. {preview}")
+              if status in (200, 202):
+                  submitted += len(batch)
+                  continue
+              if status in transient_statuses:
+                  print("Transient IndexNow error; the site deploy is left in place.")
+                  raise SystemExit(0)
+              print("IndexNow rejected the batch. Not failing the deploy.")
+              raise SystemExit(0)
+          print(f"Submitted {submitted} URLs to IndexNow.")
+          PY
