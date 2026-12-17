@@ -67,7 +67,6 @@ export default function HomePageContent() {
               sizes={HOMEPAGE_HERO.heroImageSizes}
               priority
               fetchPriority="high"
-              decoding="sync"
               className="premium-hero-image"
             />
             <figcaption>Care for the people you love</figcaption>

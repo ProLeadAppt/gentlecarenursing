@@ -23,7 +23,6 @@ test("home sitemap loc matches the rendered root canonical", () => {
   assert.match(readFileSync("src/app/page.tsx", "utf8"), /canonical: INTEGRATIONS\.siteUrl,/);
 });
 
-test("homepage hero decodes with the image request and suburbs stays static", () => {
-  assert.match(readFileSync("src/components/sections/HomePageContent.tsx", "utf8"), /decoding="sync"/);
+test("suburbs index stays in the static build", () => {
   assert.match(readFileSync("src/app/suburbs/page.tsx", "utf8"), /export const dynamic = "force-static"/);
 });
