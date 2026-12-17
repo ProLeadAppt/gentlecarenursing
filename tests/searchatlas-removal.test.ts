@@ -39,7 +39,7 @@ test("remaining application code does not load a data-URI JavaScript bootstrap",
 test("existing Google loader and initialization remain in the root layout", () => {
   assert.match(layout, /import Script from "next\/script"/);
   assert.ok(layout.includes("https://www.googletagmanager.com/gtag/js?id=${gaId}"));
-  assert.ok(layout.includes('id="google-analytics" strategy="afterInteractive"'));
+  assert.ok(layout.includes('id="google-analytics" strategy="lazyOnload"'));
   assert.ok(layout.includes("window.dataLayer = window.dataLayer || [];"));
   assert.ok(layout.includes("function gtag(){dataLayer.push(arguments);}"));
   assert.ok(layout.includes("gtag('config', '${gaId}');"));

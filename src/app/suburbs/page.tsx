@@ -13,6 +13,10 @@ import { ArrowRight, MapPin } from "lucide-react";
 
 const canonical = `${INTEGRATIONS.siteUrl}/suburbs`;
 
+// Keep this index in the build output. A cold render of /suburbs took about 3s
+// for a crawler when the edge did not have a stored copy.
+export const dynamic = "force-static";
+
 export const metadata = createMetadata({
   title: "Sydney Suburbs We Serve",
   description:

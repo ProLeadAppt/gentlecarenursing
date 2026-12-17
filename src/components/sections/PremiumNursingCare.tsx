@@ -47,7 +47,7 @@ export function PremiumNursingCare() {
             <div>
               <p className="care-eyebrow">Personalised Clinical Care</p>
               <h1 id="nursing-title">{data.title}</h1>
-              <p className="care-lead">{data.intro}</p>
+              <p className="care-lead" data-copy-status="draft-for-gemma">{data.intro}</p>
               <div className="care-actions">
                 <FormModalTrigger formType="contact" size="xl" variant="primary" className="care-button">{CTA_LINKS.requestCare.label}<ArrowRight aria-hidden="true" /></FormModalTrigger>
                 <FormModalTrigger formType="contact" size="xl" variant="outline" className="care-button care-button-secondary">{CTA_LINKS.contact.label}</FormModalTrigger>
