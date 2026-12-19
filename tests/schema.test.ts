@@ -2,8 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   getLocalBusinessSchema,
+  getOrganizationSchema,
   getServiceRegionSchemas,
 } from "../src/lib/schema";
+import { SITE } from "../src/lib/constants";
 
 const canonicalEntityId = "https://gentlecarenursing.com.au/#organization";
 
@@ -13,6 +15,14 @@ test("local business schema is the single canonical organization entity", () => 
   assert.deepEqual(schema["@type"], ["Organization", "MedicalBusiness"]);
   assert.equal(schema["@id"], canonicalEntityId);
   assert.equal(schema.logo, "https://gentlecarenursing.com.au/images/logo.png");
+});
+
+test("sameAs uses official social profiles and omits the Google review short link", () => {
+  for (const schema of [getLocalBusinessSchema(), getOrganizationSchema()]) {
+    assert.deepEqual(schema.sameAs, [SITE.social.facebook, SITE.social.instagram]);
+    assert.equal(schema.sameAs?.some((url) => /review$/i.test(url)), false);
+    assert.equal((schema.sameAs as string[] | undefined)?.includes(SITE.gbpReviewUrl), false);
+  }
 });
 
 test("GeoCoordinates contains coordinate values rather than postal address fields", () => {

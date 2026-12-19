@@ -132,6 +132,10 @@
 .premium-home .premium-benefits li { display: flex; align-items: flex-start; gap: 1.125rem; border-bottom: 1px solid var(--premium-rule); padding-block: 1.0625rem; }
 .premium-home .premium-benefits li:first-child { padding-top: 0; }
 .premium-home .premium-benefits li > span:first-child { font-size: 1.5625rem; line-height: 1; color: var(--premium-sage-ink); flex: none; }
+.premium-home .premium-faq-list { margin-top: 1.5rem; }
+.premium-home .premium-faq-item { border-top: 1px solid var(--premium-rule); padding-block: 1.25rem; }
+.premium-home .premium-faq-item h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+.premium-home .premium-faq-item p { margin-top: .625rem; max-width: 68ch; color: var(--premium-muted); font-size: 1.0625rem; }
 .premium-home .premium-enquiry { background: var(--premium-deep); color: var(--premium-cream); scroll-margin-top: 8rem; }
 .premium-home .premium-enquiry .premium-eyebrow { color: #e4bdb3; }
 .premium-home .premium-contact-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: start; }

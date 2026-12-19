@@ -4,15 +4,21 @@ import { getAllBlogPosts } from "@/content/blog";
 import { SERVICE_REGION_PAGES } from "@/content/service-regions";
 import { SUBURBS } from "@/content/suburbs";
 import { CONDITIONS } from "@/content/conditions";
+import {
+  AREA_LASTMOD,
+  CONDITION_LASTMOD,
+  SERVICE_REGION_LASTMOD,
+  SITEMAP_LASTMOD,
+  SUBURB_LASTMOD,
+  sitemapDate,
+} from "@/lib/sitemap-dates";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://gentlecarenursing.com.au";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Omit static-page lastmod until individual content changes have verified dates.
-
   // 2026-06-10: removed /compare, /compare/*, /guides, /guides/*, /glossary,
-  // /care-finder from sitemap — those pages were deleted per Gemma's brief.
-  const staticRoutes: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
+  // /care-finder from sitemap. Those pages were deleted per Gemma's brief.
+  const staticRoutes: { path: keyof typeof SITEMAP_LASTMOD; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
     { path: "/", priority: 1.0, changeFrequency: "weekly" },
     { path: "/about", priority: 0.8, changeFrequency: "monthly" },
     { path: "/services", priority: 0.9, changeFrequency: "monthly" },
@@ -47,6 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const entries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
     url: `${BASE_URL}${route.path}`,
+    lastModified: sitemapDate(SITEMAP_LASTMOD[route.path]),
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
@@ -54,6 +61,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const slug of getAllAreaSlugs()) {
     entries.push({
       url: `${BASE_URL}/areas/${slug}`,
+      lastModified: sitemapDate(AREA_LASTMOD),
       changeFrequency: "monthly",
       priority: 0.8,
     });
@@ -62,6 +70,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const s of SUBURBS) {
     entries.push({
       url: `${BASE_URL}/suburbs/${s.slug}`,
+      lastModified: sitemapDate(SUBURB_LASTMOD),
       changeFrequency: "monthly",
       priority: 0.7,
     });
@@ -70,6 +79,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const page of SERVICE_REGION_PAGES) {
     entries.push({
       url: `${BASE_URL}${page.path}`,
+      lastModified: sitemapDate(SERVICE_REGION_LASTMOD),
       changeFrequency: "monthly",
       priority: 0.85,
     });
@@ -78,6 +88,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const c of CONDITIONS) {
     entries.push({
       url: `${BASE_URL}/conditions/${c.slug}`,
+      lastModified: sitemapDate(CONDITION_LASTMOD),
       changeFrequency: "monthly",
       priority: 0.8,
     });
@@ -85,6 +96,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   entries.push({
     url: `${BASE_URL}/blog`,
+    lastModified: sitemapDate(SITEMAP_LASTMOD["/blog"]),
     changeFrequency: "weekly",
     priority: 0.8,
   });

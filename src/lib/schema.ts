@@ -32,11 +32,13 @@ function officeHoursSpecification() {
   };
 }
 
+/** Official profile URLs only. Review-funnel short links are not sameAs identities. */
+function officialSameAs() {
+  return Object.values(SITE.social).filter(Boolean) as string[];
+}
+
 export function getLocalBusinessSchema() {
-  const sameAs = [
-    ...Object.values(SITE.social).filter(Boolean),
-    ...(SITE.gbpReviewUrl ? [SITE.gbpReviewUrl] : []),
-  ] as string[];
+  const sameAs = officialSameAs();
 
   const areaServed = [
     { "@type": "City" as const, name: "Sydney", containedInPlace: { "@type": "State", name: "New South Wales" } },
@@ -181,10 +183,7 @@ export function getWebsiteSchema() {
  * because both intentionally identify the same canonical organization node.
  */
 export function getOrganizationSchema() {
-  const sameAs = [
-    ...Object.values(SITE.social).filter(Boolean),
-    ...(SITE.gbpReviewUrl ? [SITE.gbpReviewUrl] : []),
-  ] as string[];
+  const sameAs = officialSameAs();
 
   // knowsAbout strengthens entity profile for AI engines on healthcare queries.
   // Keep terms aligned with services we actually deliver and language used on-site.
@@ -250,7 +249,7 @@ export function getOrganizationSchema() {
  * E-E-A-T: a Person node with role, jobTitle, and a worksFor reference is
  * one of the strongest signals AI engines use to attribute authority and
  * experience to the business in healthcare contexts. Only populate fields
- * we can verify — never fabricate credentials, AHPRA numbers, or awards.
+ * we can verify. Never fabricate credentials, AHPRA numbers, or awards.
  */
 export function getPersonSchema(args: {
   name: string;
@@ -259,7 +258,7 @@ export function getPersonSchema(args: {
   imagePath?: string;
   /** Absolute URL for the page that profiles this person (usually /about). */
   profilePath?: string;
-  /** Areas of expertise — short noun phrases. Mirrors knowsAbout style. */
+  /** Areas of expertise: short noun phrases. Mirrors knowsAbout style. */
   knowsAbout?: readonly string[];
 }) {
   return {

@@ -1,15 +1,15 @@
 /**
- * Homepage content — Gemma's simplified brief, 2026-06-10.
+ * Homepage content: Gemma's simplified brief, 2026-06-10.
  * Kept lean: just the 5 sections the homepage actually renders.
  * Removed 2026-06-10: REASSURANCE_SECTION, HOMEPAGE_LOCAL_PROOF, WHO_WE_HELP,
  *   WHY_DIFFERENT, HOMEPAGE_SERVICES_IMAGE, PROCESS_STEPS, REFERRAL_PROFESSIONALS,
  *   GET_IN_TOUCH, HOMEPAGE_EVIDENCE, HOMEPAGE_INLINE_CTAS, HOMEPAGE_FINAL_CTA,
- *   HOMEPAGE_FAQ, HOMEPAGE_AREAS, HOMEPAGE_STATS — all dead from the
+ *   HOMEPAGE_FAQ, HOMEPAGE_AREAS, HOMEPAGE_STATS: all dead from the
  *   pre-brief 9-section homepage.
  */
 
 export const HOMEPAGE_HERO = {
-  // Simplified per Gemma's brief 2026-06-10 — drop eyebrow, single statement.
+  // Simplified per Gemma's brief 2026-06-10: drop eyebrow, single statement.
   eyebrow: undefined,
   /** Two-part editorial headline. No entrance animation on the homepage. */
   headlineSegments: [
@@ -27,7 +27,7 @@ export const HOMEPAGE_HERO = {
     "A woman in burgundy scrubs and an older woman talking together on a sofa.",
 } as const;
 
-/** Section 2 — Who we support (4-tile, Gemma's exact list) */
+/** Section 2: Who we support (4-tile, Gemma's exact list) */
 export const WHO_WE_SUPPORT = {
   title: "Who we support",
   items: [
@@ -59,7 +59,7 @@ export const WHO_WE_SUPPORT = {
   ] as const,
 } as const;
 
-/** Section 3 — Our services (Gemma's exact 6) */
+/** Section 3: Our services (Gemma's exact 6) */
 export const OUR_SERVICES = {
   title: "Our services",
   subtitle:
@@ -99,7 +99,35 @@ export const OUR_SERVICES = {
   ] as const,
 } as const;
 
-/** Section 4 — Why choose Gentle Care (Gemma's exact bullets) */
+/** Homepage FAQ. Answers reuse published FAQ copy. No prices or outcome claims. */
+export const HOMEPAGE_FAQS = [
+  {
+    id: "registered-provider",
+    question: "Are you a registered NDIS and DVA provider?",
+    answer:
+      "Yes. Gentle Care Nursing Services is a fully registered NDIS provider and a DVA Contracted Community Nursing Provider, supporting eligible Veteran Card holders with clinically required nursing and personal care at home in Sydney. We meet the quality and safety standards set by the NDIS Quality and Safeguards Commission and the Department of Veterans' Affairs.",
+  },
+  {
+    id: "what-services",
+    question: "What services does Gentle Care Nursing Services provide?",
+    answer:
+      "Gentle Care Nursing Services provides in-home nursing and personal care across Sydney, including community nursing, post-hospital care, complex care, palliative care, wound care, medication management, personal care, and overnight support. Care is funded through NDIS, DVA Community Nursing, aged care (Support at Home and CHSP), and private payment, and is delivered by AHPRA-registered nurses and experienced care professionals.",
+  },
+  {
+    id: "service-areas",
+    question: "What areas in Sydney do you service?",
+    answer:
+      "Gentle Care Nursing Services delivers in-home nursing and care across Sydney and surrounds, including the Inner West, North Shore, Western Sydney, Northern Beaches, South Sydney, and Sydney CBD and East. If your suburb is near these regions, contact us to confirm coverage; we can usually arrange care across Greater Sydney depending on referral type and staff availability.",
+  },
+  {
+    id: "how-start",
+    question: "How do I get started with Gentle Care Nursing Services?",
+    answer:
+      "To start with Gentle Care Nursing Services, submit an enquiry through our Request Care form, or contact us by phone or email. Our team will discuss your care needs and next steps with you. Urgent referrals from hospitals and coordinators are prioritised.",
+  },
+] as const;
+
+/** Section 4: Why choose Gentle Care (Gemma's exact bullets) */
 export const WHY_CHOOSE = {
   title: "Why families and coordinators choose Gentle Care",
   items: [

@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { createMetadata } from "@/lib/metadata";
 import { INTEGRATIONS } from "@/config/integrations";
 import HomePageContent from "@/components/sections/HomePageContent";
+import { HOMEPAGE_FAQS } from "@/content/homepage";
+import { getFaqSchema } from "@/lib/schema";
 
 // The title already names the brand, so it is absolute. The layout template
 // would otherwise add a second "| Gentle Care Nursing Services".
@@ -23,5 +25,15 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  return <HomePageContent />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(getFaqSchema([...HOMEPAGE_FAQS], { dateModified: "2026-12-19" })),
+        }}
+      />
+      <HomePageContent />
+    </>
+  );
 }
