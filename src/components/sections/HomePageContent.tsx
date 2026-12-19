@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SimpleContactForm } from "@/components/forms/SimpleContactForm";
-import { HOMEPAGE_HERO, WHO_WE_SUPPORT, OUR_SERVICES, WHY_CHOOSE } from "@/content/homepage";
+import { HOMEPAGE_HERO, WHO_WE_SUPPORT, OUR_SERVICES, WHY_CHOOSE, HOMEPAGE_FAQS } from "@/content/homepage";
 import { SITE } from "@/lib/constants";
 
 // Gemma's homepage brief: both hero actions lead to the existing inline form.
@@ -99,6 +99,8 @@ export default function HomePageContent() {
                 <p>Not sure which page fits your situation?</p>
                 <Link className="premium-text-link" href="/services">Services hub<ArrowRight aria-hidden="true" /></Link>
                 <Link className="premium-text-link" href="/community-nursing">Community nursing in Sydney<ArrowUpRight aria-hidden="true" /></Link>
+                <Link className="premium-text-link" href="/dva">DVA community nursing for eligible veterans<ArrowUpRight aria-hidden="true" /></Link>
+                <Link className="premium-text-link" href="/private-nursing">Private nursing and personal care<ArrowUpRight aria-hidden="true" /></Link>
                 <Link className="premium-text-link" href="/blog/choosing-the-right-home-care-provider">How to choose a provider<ArrowUpRight aria-hidden="true" /></Link>
               </div>
             </div>
@@ -170,6 +172,22 @@ export default function HomePageContent() {
               <li key={item}><span aria-hidden="true">+</span><span>{item}</span></li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section className="premium-section" aria-labelledby="home-faq-title">
+        <div className="premium-wrap">
+          <p className="premium-eyebrow">Questions</p>
+          <h2 id="home-faq-title">Common questions</h2>
+          <div className="premium-faq-list">
+            {HOMEPAGE_FAQS.map((item) => (
+              <article className="premium-faq-item" key={item.id}>
+                <h3>{item.question}</h3>
+                <p>{item.answer}</p>
+              </article>
+            ))}
+          </div>
+          <Link className="premium-text-link" href="/faq">View all FAQs<ArrowUpRight aria-hidden="true" /></Link>
         </div>
       </section>
 

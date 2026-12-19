@@ -70,7 +70,7 @@ test("community nursing page answers the query in 40 to 60 words and stays conse
   assert.match(text(communityHtml), /Community Nursing in Sydney/);
   assert.ok(text(communityHtml).includes(COMMUNITY_NURSING_ANSWER));
   assert.ok(text(communityHtml).indexOf(COMMUNITY_NURSING_ANSWER) < text(communityHtml).indexOf("Three funding paths"));
-  for (const banned of [/—/, /–/, /24\/7/, /0401\s*670\s*374/, /guarantee/i, /testimonial/i]) {
+  for (const banned of [/\u2014/, /\u2013/, /24\/7/, /0401\s*670\s*374/, /guarantee/i, /testimonial/i]) {
     assert.doesNotMatch(communitySource, banned);
     assert.doesNotMatch(ndisPage, banned);
     assert.doesNotMatch(nursingPage, banned);
@@ -108,7 +108,7 @@ test("home, nursing care, regional pages and Strathfield link the new pathways",
   assert.deepEqual(linkTexts(homeHtml, "/community-nursing"), ["Community nursing in Sydney"]);
   assert.deepEqual(linkTexts(homeHtml, "/suburbs/strathfield"), ["Community nursing in Strathfield"]);
   assert.deepEqual(linkTexts(homeHtml, "/ndis"), ["Explore NDIS nursing and support"]);
-  assert.deepEqual(linkTexts(homeHtml, "/private-nursing"), ["Explore private nursing at home"]);
+  assert.deepEqual(linkTexts(homeHtml, "/private-nursing"), ["Private nursing and personal care", "Explore private nursing at home"]);
   assert.match(nursingPage, /href="\/private-nursing"/);
   assert.match(nursingPage, /href="\/community-nursing"/);
   assert.match(nursingPage, /Private nursing at home/);

@@ -8,6 +8,9 @@ export const SEO_GAME_PLAN_SECTION_4_CHANGED = [
   "src/app/private-nursing/page.tsx",
   "src/app/services/nursing-care/page.tsx",
   "src/components/sections/HomePageContent.tsx",
+  "src/content/homepage.ts",
+  "src/app/homepage.css",
+  "src/app/page.tsx",
   "src/app/areas/[region]/page.tsx",
   "src/app/suburbs/[suburb]/page.tsx",
   "src/app/layout.tsx",
@@ -18,6 +21,7 @@ export const SEO_GAME_PLAN_SECTION_4_ADDED = [
   "src/app/community-nursing/page.tsx",
   "src/components/sections/PremiumCommunityNursing.tsx",
   "src/components/analytics/AhrefsWebAnalytics.tsx",
+  "src/lib/sitemap-dates.ts",
 ] as const;
 
 export function isSeoGamePlanSection4Changed(path: string) {

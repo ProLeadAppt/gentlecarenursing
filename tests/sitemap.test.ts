@@ -21,11 +21,19 @@ test("sitemap includes the public services linked from navigation and service pa
   }
 });
 
-// A shared site timestamp cannot establish when every page changed.
-test("static sitemap routes omit unsupported freshness dates", () => {
-  for (const entry of sitemap().filter((entry) => !new URL(entry.url).pathname.startsWith("/blog/"))) {
-    assert.equal(entry.lastModified, undefined, `Unsupported lastmod: ${entry.url}`);
+test("every sitemap URL has a valid lastModified date", () => {
+  const entries = sitemap();
+  assert.equal(entries.length, 89);
+  for (const entry of entries) {
+    assert.ok(entry.lastModified instanceof Date, `Missing lastmod: ${entry.url}`);
+    assert.ok(Number.isFinite(entry.lastModified.getTime()), `Invalid lastmod: ${entry.url}`);
   }
+});
+
+test("homepage lastmod matches the 19 December 2026 content update", () => {
+  const home = sitemap().find((entry) => new URL(entry.url).pathname === "/");
+  assert.ok(home?.lastModified instanceof Date);
+  assert.equal(home.lastModified.toISOString().slice(0, 10), "2026-12-19");
 });
 
 test("article sitemap entries retain recorded content dates", () => {
