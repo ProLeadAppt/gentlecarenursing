@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   ...createMetadata({
     title,
     description,
-    canonical: `${INTEGRATIONS.siteUrl}/`,
+    canonical: INTEGRATIONS.siteUrl,
     openGraph: {
       images: [{ url: "/images/og/home.png", width: 1200, height: 630, alt: "Gentle Care Nursing Services: personalised in-home nursing & care across Sydney" }],
     },
