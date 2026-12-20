@@ -1244,8 +1244,9 @@ export const NURSING_CARE_PAGE: ServicePageData = {
   reviewedAt: "2026-07-07",
   snippetAnswer:
     "In-home nursing care is professional clinical support delivered by experienced nurses in your own home, covering wound care, medication management, and health monitoring across Sydney.",
+  // DRAFT for Gemma. Answer-first opening for "clinical nursing care".
   intro:
-    "General nursing care shouldn't feel clinical or rushed. Our experienced nurses take the time to understand your health goals, providing expert support that honours your independence and privacy.",
+    "Clinical nursing care is support in your home from an experienced nurse. It can include wound care, medication support and health monitoring. Gentle Care Nursing Services provides this care across Sydney.",
   evidence: {
     heading: "Quick facts: in-home nursing care with Gentle Care",
     intro: "Citable facts for families, GPs, support coordinators, and discharge planners considering in-home nursing in Sydney.",

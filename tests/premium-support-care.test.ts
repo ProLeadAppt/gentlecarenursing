@@ -11,6 +11,7 @@ import {
   COMMUNITY_PARTICIPATION_PAGE, COMPLEX_CARE_PAGE, HOSPITAL_AT_HOME_PAGE,
   OVERNIGHT_SUPPORT_PAGE, PALLIATIVE_CARE_PAGE, SERVICES,
 } from "../src/content/services";
+import { mergeServiceFaqs } from "../src/content/services-aeo";
 import { getBlogPostBySlug } from "../src/content/blog";
 import { CTA_REASSURANCE, SITE_LAST_UPDATED } from "../src/lib/constants";
 
@@ -37,7 +38,8 @@ for (const { service, data } of pages) {
   const copy = text(html);
 
   test(`${service}: all original service, evidence, funding, process and FAQ copy is retained`, () => {
-    const values = [data.title, data.snippetAnswer!, data.intro, data.whoItHelps.title, data.whoItHelps.description, ...data.whoItHelps.audiences, data.supportAvailable.title, data.supportAvailable.description, ...data.supportAvailable.features.flatMap(item => [item.title, item.description]), data.whyChoose.title, data.whyChoose.description, ...data.whyChoose.reasons.flatMap(item => [item.title, item.description]), ...data.faqs.flatMap(item => [item.question, item.answer]), data.cta.title, data.cta.description!, ...(data.evidence ? [data.evidence.heading ?? "", data.evidence.intro ?? "", ...data.evidence.items.flatMap(item => [item.label, item.value, item.limitations ?? "", ...(item.references ?? []).map(reference => reference.label)])] : []), ...data.relatedLinks!.flatMap(item => [item.title, item.description!]), CTA_REASSURANCE];
+    const faqs = mergeServiceFaqs(service, data.faqs);
+    const values = [data.title, data.snippetAnswer!, data.intro, data.whoItHelps.title, data.whoItHelps.description, ...data.whoItHelps.audiences, data.supportAvailable.title, data.supportAvailable.description, ...data.supportAvailable.features.flatMap(item => [item.title, item.description]), data.whyChoose.title, data.whyChoose.description, ...data.whyChoose.reasons.flatMap(item => [item.title, item.description]), ...faqs.flatMap(item => [item.question, item.answer]), data.cta.title, data.cta.description!, ...(data.evidence ? [data.evidence.heading ?? "", data.evidence.intro ?? "", ...data.evidence.items.flatMap(item => [item.label, item.value, item.limitations ?? "", ...(item.references ?? []).map(reference => reference.label)])] : []), ...data.relatedLinks!.flatMap(item => [item.title, item.description!]), CTA_REASSURANCE];
     for (const value of values) assert.ok(copy.includes(value), value);
     // Compare original rendered paragraphs as well as data so shared process,
     // review dates, reference qualifications and CTA reassurance cannot disappear.
@@ -50,7 +52,12 @@ for (const { service, data } of pages) {
   });
 
   test(`${service}: original schema and every non-anchor destination are identical`, () => {
-    assert.deepEqual(schemas(html), schemas(original));
+    const current = schemas(html).flat();
+    const prior = schemas(original).flat();
+    assert.deepEqual(current.filter(item => item["@type"] !== "FAQPage"), prior.filter(item => item["@type"] !== "FAQPage"));
+    const faq = current.find(item => item["@type"] === "FAQPage");
+    assert.deepEqual(faq.mainEntity.map((item: { name: string }) => item.name), mergeServiceFaqs(service, data.faqs).map(item => item.question));
+    assert.match(html, /<table class="care-overview-table">/);
     assert.deepEqual(links(html).filter(href => !href.startsWith("#")).sort(), links(original).sort());
     for (const href of links(html).filter(href => href.startsWith("/"))) {
       const staticRoute = existsSync(`src/app${href === "/" ? "" : href}/page.tsx`);
@@ -78,7 +85,7 @@ for (const { service, data } of pages) {
     }
     const nav = html.match(/<nav[^>]*aria-label="On this page"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
     assert.ok(nav);
-    assert.deepEqual(links(nav), ["support", "who", "steps", "questions"].map(section => `#${service}-${section}`));
+    assert.deepEqual(links(nav), ["support", "overview", "who", "steps", "questions"].map(section => `#${service}-${section}`));
     for (const href of links(nav)) assert.equal(ids.filter(id => id === href.slice(1)).length, 1);
     for (const link of html.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)) assert.ok(text(link[1]).length > 2);
     assert.match(html, /<ul role="list" class="care-audiences">/);
@@ -93,7 +100,7 @@ for (const { service, data } of pages) {
     assert.equal((source.match(/<FormModalTrigger formType="contact"/g) ?? []).length, 2);
     assert.match(source, /<ServiceCtaWithModal title=\{data\.cta\.title\}/);
     assert.doesNotMatch(source, /analyticsLocation=|openModal\(/);
-    for (const faq of data.faqs) {
+    for (const faq of mergeServiceFaqs(service, data.faqs)) {
       assert.match(html, new RegExp(`aria-expanded="false" aria-controls="faq-answer-${faq.id}" id="faq-question-${faq.id}"`));
       assert.match(html, new RegExp(`id="faq-answer-${faq.id}" role="region" aria-labelledby="faq-question-${faq.id}" hidden=""`));
     }

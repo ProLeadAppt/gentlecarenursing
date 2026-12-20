@@ -12,6 +12,8 @@ import {
 } from "@/content/services";
 import { CTA_LINKS, SITE_LAST_UPDATED } from "@/lib/constants";
 import { getServiceSchema, getFaqSchema, getMedicalProcedureSchema } from "@/lib/schema";
+import { SERVICE_OVERVIEWS, mergeServiceFaqs } from "@/content/services-aeo";
+import { ServiceOverviewTable } from "./ServiceOverviewTable";
 
 // Explicit opt-in for existing standalone service routes. Funding and regional
 // pages retain their shared layouts. Keep original data and interactions;
@@ -36,6 +38,8 @@ const steps = [
 
 export function PremiumSupportCare({ service }: { service: keyof typeof pageData }) {
   const data = pageData[service];
+  const faqs = mergeServiceFaqs(service, data.faqs);
+  const overview = SERVICE_OVERVIEWS[service];
   // Keep the same schema inputs and ordering as ServicePageLayout. No new
   // clinical reviewer, date, procedure, eligibility or service claim is added.
   const schemas = [
@@ -52,7 +56,7 @@ export function PremiumSupportCare({ service }: { service: keyof typeof pageData
       ],
     }),
     ...(data.procedures && data.href ? data.procedures.map(procedure => getMedicalProcedureSchema({ ...procedure, pageUrl: data.href! })) : []),
-    ...(data.faqs.length ? [getFaqSchema(data.faqs, { dateModified: data.reviewedAt ?? SITE_LAST_UPDATED })] : []),
+    ...(faqs.length ? [getFaqSchema(faqs, { dateModified: data.reviewedAt ?? SITE_LAST_UPDATED })] : []),
   ];
 
   return (
@@ -76,6 +80,7 @@ export function PremiumSupportCare({ service }: { service: keyof typeof pageData
               {data.snippetAnswer && <p className="care-summary-answer">{data.snippetAnswer}</p>}
               <nav className="care-page-guide" aria-label="On this page">
                 <a href={`#${service}-support`}><span>{data.supportAvailable.title}</span><ArrowRight aria-hidden="true" /></a>
+                <a href={`#${service}-overview`}><span>{overview.heading}</span><ArrowRight aria-hidden="true" /></a>
                 <a href={`#${service}-who`}><span>{data.whoItHelps.title}</span><ArrowRight aria-hidden="true" /></a>
                 <a href={`#${service}-steps`}><span>How it works</span><ArrowRight aria-hidden="true" /></a>
                 <a href={`#${service}-questions`}><span>Common Questions</span><ArrowRight aria-hidden="true" /></a>
@@ -86,6 +91,8 @@ export function PremiumSupportCare({ service }: { service: keyof typeof pageData
       </section>
 
       {data.evidence && <div className="care-evidence"><EvidencePanel {...data.evidence} /></div>}
+
+      <ServiceOverviewTable id={`${service}-overview`} table={overview} />
 
       <section id={`${service}-support`} className="care-section care-sage" aria-labelledby={`${service}-support-title`}>
         <div className="care-wrap">
@@ -123,7 +130,7 @@ export function PremiumSupportCare({ service }: { service: keyof typeof pageData
       <section id={`${service}-questions`} className="care-section care-cream" aria-labelledby={`${service}-questions-title`}>
         <div className="care-wrap care-split">
           <div><h2 id={`${service}-questions-title`}>Common Questions</h2><Link className="care-text-link" href="/faq">View all FAQs<ArrowRight aria-hidden="true" /></Link></div>
-          <FaqAccordion items={data.faqs} allowMultiple={false} className="care-faq" />
+          <FaqAccordion items={faqs} allowMultiple={false} className="care-faq" />
         </div>
       </section>
 

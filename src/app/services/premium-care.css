@@ -17,7 +17,7 @@
 }
 .premium-care .care-wrap { width: calc(100% - 2.5rem); max-width: 83rem; margin-inline: auto; }
 .premium-care .care-section { padding-block: 3.25rem; }
-.premium-care :is(h1, h2, h3, p, a, button, li, dt, dd) { overflow-wrap: break-word; }
+.premium-care :is(h1, h2, h3, p, a, button, li, dt, dd, th, td, caption) { overflow-wrap: break-word; }
 .premium-care :is(h1, h2, h3) { font-family: var(--font-serif), Georgia, serif; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
 .premium-care h1 { font-size: clamp(2.625rem, 9vw, 4rem); max-width: 15ch; }
 .premium-care h1 span { display: block; color: var(--care-berry); }
@@ -85,6 +85,13 @@
 .premium-care .care-steps h3 { margin-top: 1rem; }
 .premium-care .care-steps p { margin-top: 1rem; color: var(--care-muted); }
 .premium-care .care-related { display: flex; flex-direction: column; }
+.premium-care .care-overview-scroll { overflow-x: auto; }
+.premium-care .care-overview-table { width: 100%; min-width: 36rem; border-collapse: collapse; background: var(--care-paper); }
+.premium-care .care-overview-table caption { caption-side: top; text-align: left; margin-bottom: 1rem; color: var(--care-muted); font-size: 1rem; }
+.premium-care .care-overview-table th, .premium-care .care-overview-table td { border-top: 1px solid var(--care-rule); padding: 1rem 1rem 1rem 0; text-align: left; vertical-align: top; }
+.premium-care .care-overview-table thead th { color: var(--care-berry); font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.premium-care .care-overview-table tbody th { color: var(--care-ink); font-family: var(--font-serif), Georgia, serif; font-size: 1.125rem; font-weight: 600; }
+.premium-care .care-overview-table td { color: var(--care-muted); }
 .premium-care .care-faq { min-width: 0; }
 .premium-care .care-faq button { font-size: 1.125rem; min-height: 3.25rem; }
 .premium-care .care-faq button:active { background: var(--care-sage); }
