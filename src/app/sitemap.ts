@@ -52,7 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const entries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
-    url: `${BASE_URL}${route.path}`,
+    url: route.path === "/" ? BASE_URL : `${BASE_URL}${route.path}`,
     lastModified: sitemapDate(SITEMAP_LASTMOD[route.path]),
     changeFrequency: route.changeFrequency,
     priority: route.priority,

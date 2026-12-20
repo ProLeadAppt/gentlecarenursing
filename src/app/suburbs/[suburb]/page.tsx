@@ -7,7 +7,7 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { CTA_LINKS, SITE } from "@/lib/constants";
 import { createMetadata } from "@/lib/metadata";
 import { INTEGRATIONS } from "@/config/integrations";
-import { getBreadcrumbListSchema } from "@/lib/schema";
+import { getBreadcrumbListSchema, getFaqSchema } from "@/lib/schema";
 import {
   SUBURBS,
   getAllSuburbSlugs,
@@ -42,13 +42,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /**
- * /suburbs/[suburb] — long-tail suburb-level location page.
+ * /suburbs/[suburb]: long-tail suburb-level location page.
  *
- * Each page targets a specific Sydney suburb's search lane (e.g.
- * "in-home nursing Strathfield", "NDIS provider Manly") with substantive
- * local content — LGA, nearest hospitals, neighbouring suburbs — rather
- * than thin keyword-targeting. Page emits per-suburb Place schema so AI
- * engines can bind Gentle Care to the location entity cleanly.
+ * Each page targets a specific Sydney suburb's search lane (for example
+ * "in-home nursing Strathfield" or "NDIS provider Manly") with substantive
+ * local content: LGA, nearest hospitals, neighbouring suburbs, question
+ * headings and visible FAQs. Page emits per-suburb Place schema and
+ * FAQPage schema so AI engines can bind Gentle Care to the location
+ * entity cleanly.
  *
  * Internally links to:
  *   - The relevant /areas/[region] page for regional context
@@ -87,7 +88,7 @@ export default async function SuburbPage({ params }: Props) {
         name: entry.lga,
       },
     },
-    // Service scoped to this suburb — the actual citable claim that
+    // Service scoped to this suburb: the actual citable claim that
     // GCN serves this specific suburb, with the provider linked back to the
     // Organization @id so the entity graph stays connected.
     {
@@ -103,6 +104,7 @@ export default async function SuburbPage({ params }: Props) {
         "@id": `${INTEGRATIONS.siteUrl}/#organization`,
       },
     },
+    getFaqSchema(entry.faqs.map((item) => ({ question: item.question, answer: item.answer }))),
   ];
 
   return (
@@ -139,7 +141,7 @@ export default async function SuburbPage({ params }: Props) {
 
           <p className="locality-intro mt-6 max-w-3xl text-lg leading-relaxed text-foreground">
             Gentle Care Nursing Services provides in-home nursing and personal
-            care in {entry.name} ({entry.postcode}) — a {entry.lga} suburb in
+            care in {entry.name} ({entry.postcode}), a {entry.lga} suburb in
             the {entry.region}. Contact the team to discuss NDIS, DVA Community
             Nursing, aged care or privately funded support. Care arrangements
             depend on individual needs, funding requirements, referral
@@ -167,7 +169,7 @@ export default async function SuburbPage({ params }: Props) {
               body={entry.region}
               footnote={
                 <Link href={entry.regionHref} className="text-primary hover:underline">
-                  See all of {entry.region} →
+                  See all of {entry.region}
                 </Link>
               }
             />
@@ -192,6 +194,23 @@ export default async function SuburbPage({ params }: Props) {
         </Container>
       </Section>
 
+      {entry.sections.map((section) => (
+        <Section key={section.heading} size="md" variant="default" className="locality-guides">
+          <Container size="md">
+            <Heading
+              level="h2"
+              as="h2"
+              className="text-2xl sm:text-3xl font-bold font-[family-name:var(--font-serif)] mb-6"
+            >
+              {section.heading}
+            </Heading>
+            <p className="max-w-3xl text-base leading-relaxed text-muted-foreground">
+              {section.body}
+            </p>
+          </Container>
+        </Section>
+      ))}
+
       <Section size="md" variant="muted" className="locality-guides">
         <Container size="md">
           <Heading
@@ -199,10 +218,10 @@ export default async function SuburbPage({ params }: Props) {
             as="h2"
             className="text-2xl sm:text-3xl font-bold font-[family-name:var(--font-serif)] mb-6"
           >
-            What we cover in {entry.name}
+            Which in-home care options can I ask about in {entry.name}?
           </Heading>
           <p className="mb-8 max-w-3xl text-base leading-relaxed text-muted-foreground">
-            Whether you&apos;re an {entry.name} resident, a family member organising
+            Whether you&apos;re a {entry.name} resident, a family member organising
             care, a support coordinator, or a discharge planner, contact the
             team to discuss the care needed and any referral requirements.
           </p>
@@ -243,7 +262,7 @@ export default async function SuburbPage({ params }: Props) {
                 as="h2"
                 className="text-2xl sm:text-3xl font-bold font-[family-name:var(--font-serif)] mb-6"
               >
-                Community nursing in Strathfield
+                What is community nursing in Strathfield?
               </Heading>
               <p className="max-w-3xl text-base leading-relaxed text-muted-foreground">
                 <Link href="/community-nursing" className="font-semibold text-primary underline underline-offset-4">
@@ -258,7 +277,7 @@ export default async function SuburbPage({ params }: Props) {
               as="h2"
               className="text-2xl sm:text-3xl font-bold font-[family-name:var(--font-serif)] mb-6"
             >
-              Nearby suburb pages
+              Which nearby suburb pages can I open from {entry.name}?
             </Heading>
           )}
           <nav aria-label={`Other suburb pages near ${entry.name}`} className="mt-6">
@@ -276,6 +295,34 @@ export default async function SuburbPage({ params }: Props) {
       </section>
       {/* seo-game-plan-section-4:end */}
 
+      <Section size="md" variant="default" className="locality-guides">
+        <Container size="md">
+          <Heading
+            level="h2"
+            as="h2"
+            className="text-2xl sm:text-3xl font-bold font-[family-name:var(--font-serif)] mb-6"
+          >
+            Questions about in-home care in {entry.name}
+          </Heading>
+          <div className="space-y-6">
+            {entry.faqs.map((item) => (
+              <article key={item.id}>
+                <Heading
+                  level="h3"
+                  as="h3"
+                  className="text-xl font-bold font-[family-name:var(--font-serif)] mb-2"
+                >
+                  {item.question}
+                </Heading>
+                <p className="max-w-3xl text-base leading-relaxed text-muted-foreground">
+                  {item.answer}
+                </p>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
       <Section size="md" variant="default" className="locality-cta">
         <Container size="md" className="text-center">
           <Heading
@@ -283,7 +330,7 @@ export default async function SuburbPage({ params }: Props) {
             as="h2"
             className="text-2xl sm:text-3xl font-bold font-[family-name:var(--font-serif)]"
           >
-            Arrange in-home care in {entry.name}
+            How do I arrange in-home care in {entry.name}?
           </Heading>
           <p className="mt-4 mx-auto max-w-2xl text-base text-muted-foreground">
             Submit an enquiry or call us on{" "}

@@ -35,7 +35,7 @@ export const SITEMAP_LASTMOD = {
 } as const;
 
 export const AREA_LASTMOD = "2026-12-14";
-export const SUBURB_LASTMOD = "2026-12-14";
+export const SUBURB_LASTMOD = "2026-12-20";
 export const SERVICE_REGION_LASTMOD = "2026-12-14";
 export const CONDITION_LASTMOD = "2026-12-12";
 
