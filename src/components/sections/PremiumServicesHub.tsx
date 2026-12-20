@@ -4,6 +4,10 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { CTA_LINKS } from "@/lib/constants";
 import { SERVICES } from "@/content/services";
 import { GMB_SERVICES } from "@/content/gmb-services";
+import { SERVICES_HUB_FAQS, SERVICES_HUB_LEAD, SERVICES_HUB_OVERVIEW } from "@/content/services-aeo";
+import { getFaqSchema } from "@/lib/schema";
+import { FaqAccordion } from "./FaqAccordion";
+import { ServiceOverviewTable } from "./ServiceOverviewTable";
 
 const pathways = [
   { title: "NDIS support", href: "/ndis", body: "For participants, families, plan managers, and support coordinators needing in-home nursing, personal care, community access, or complex supports.", kicker: "For disability support plans" },
@@ -21,6 +25,7 @@ export function PremiumServicesHub() {
   const clinical = SERVICES.find(service => service.slug === "nursing-care")!;
   return (
     <div className="premium-care">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(getFaqSchema([...SERVICES_HUB_FAQS], { dateModified: "2026-12-20" })) }} />
       <section className="care-hero care-section" aria-labelledby="services-title">
         <div className="care-wrap">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Our Services" }]} className="care-breadcrumbs" />
@@ -28,13 +33,16 @@ export function PremiumServicesHub() {
             <div>
               <p className="care-eyebrow">What We Do</p>
               <h1 id="services-title">Personalised Care <span>at Home</span></h1>
-              <p className="care-lead">Gentle Care provides personalised in-home care and support, focused on consistency, dignity, and giving every person the attention they deserve.</p>
+              {/* DRAFT for Gemma. Answer-first opening for "clinical nursing services". */}
+              <p className="care-lead" data-copy-status="draft-for-gemma">{SERVICES_HUB_LEAD}</p>
             </div>
             <nav className="care-page-guide" aria-label="On this page">
               <p className="care-eyebrow">Our Services</p>
               <a href="#care-support"><span>Personalised Care &amp; Support</span><ArrowRight aria-hidden="true" /></a>
+              <a href="#care-overview"><span>How the core services compare</span><ArrowRight aria-hidden="true" /></a>
               <a href="#care-pathways"><span>Choose the right pathway</span><ArrowRight aria-hidden="true" /></a>
               <a href="#care-directory"><span>Care Service Directory</span><ArrowRight aria-hidden="true" /></a>
+              <a href="#care-questions"><span>Common Questions</span><ArrowRight aria-hidden="true" /></a>
             </nav>
           </div>
         </div>
@@ -68,6 +76,8 @@ export function PremiumServicesHub() {
           </div>
         </div>
       </section>
+
+      <ServiceOverviewTable id="care-overview" table={SERVICES_HUB_OVERVIEW} />
 
       <section id="care-pathways" className="care-section" aria-labelledby="care-pathways-title">
         <div className="care-wrap">
@@ -105,7 +115,7 @@ export function PremiumServicesHub() {
         <div className="care-wrap">
           <div className="care-section-head">
             <h2 id="care-directory-title">Care Service Directory</h2>
-            <p>We offer {GMB_SERVICES.length}+ in-home care services across Sydney — from complex care needs to everyday support at home.</p>
+            <p>We offer {GMB_SERVICES.length}+ in-home care services across Sydney, from complex care needs to everyday support at home.</p>
           </div>
           <div className="care-directory">
             {GMB_SERVICES.map(service => (
@@ -116,6 +126,16 @@ export function PremiumServicesHub() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section id="care-questions" className="care-section care-cream" aria-labelledby="care-questions-title">
+        <div className="care-wrap care-split">
+          <div>
+            <h2 id="care-questions-title">Common Questions</h2>
+            <Link className="care-text-link" href="/faq">View all FAQs<ArrowRight aria-hidden="true" /></Link>
+          </div>
+          <FaqAccordion items={[...SERVICES_HUB_FAQS]} allowMultiple={false} className="care-faq" />
         </div>
       </section>
 

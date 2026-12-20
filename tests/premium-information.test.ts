@@ -13,6 +13,7 @@ import { FAQ_CATEGORIES, ALL_FAQ_ITEMS } from "../src/content/faq";
 import { AREAS_CONTENT } from "../src/content/areas-content";
 import baseline from "./fixtures/information-baseline.json";
 import { isSeoGamePlanSection4Changed, isSeoTitleLengthChanged } from "./helpers/seo-game-plan-section-4";
+import { isWave3Changed } from "./helpers/wave3-seo-aeo";
 
 // Render the actual route modules and unchanged shared components. Node SSR
 // does not load the stylesheet; real-browser CSS/runtime checks remain separate.
@@ -85,6 +86,7 @@ test("information pages: shared production is unchanged, with later discovery ro
     // Section 4 SEO hub, titles and internal links: seo-game-plan-section-4.test.ts.
     if (isSeoGamePlanSection4Changed(path) || isSeoTitleLengthChanged(path)) continue;
     if (path === "src/content/suburbs.ts") continue;
+    if (isWave3Changed(path)) continue;
     // Remove only the Next smooth-scroll opt-in; retain the original layout hash.
     assert.equal(digest(path === "src/content/suburbs.ts" ? restorePriorLocalContext(readFileSync(path, "utf8")) : path === "src/app/layout.tsx" ? readFileSync(path, "utf8").replace('<html lang="en" data-scroll-behavior="smooth"', '<html lang="en"') : path === "src/app/globals.css" ? readFileSync(path, "utf8").replace('@import "tailwindcss" source("../");', '@import "tailwindcss";') : restoreReviewedSourceCorrections(path, readFileSync(path))), hash, path);
   }

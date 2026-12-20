@@ -8,6 +8,7 @@ import { PremiumNursingCare } from "../src/components/sections/PremiumNursingCar
 import { ServicePageLayout } from "../src/components/sections/ServicePageLayout";
 import { FormModalProvider } from "../src/contexts/FormModalContext";
 import { NURSING_CARE_PAGE, SERVICES } from "../src/content/services";
+import { SERVICES_HUB_FAQS, mergeServiceFaqs } from "../src/content/services-aeo";
 import { GMB_SERVICES } from "../src/content/gmb-services";
 
 const render = (child: React.ReactNode) => renderToStaticMarkup(createElement(FormModalProvider, null, child));
@@ -69,13 +70,15 @@ test("hub keeps every core service and complete service-directory content with o
   for (const href of ["/ndis", "/dva", "/aged-care", "/private-nursing", "/referral", "/contact"]) assert.ok(links(hub).includes(href));
   assert.ok(copy.includes("For eligible veterans and families who need clinically necessary care at home, directly claimed through DVA."));
   assert.ok(copy.includes("For people arranging fee-for-service care. Contact the team to confirm suitable support, costs and availability."));
-  assert.doesNotMatch(hub, /<button\b|<form\b/);
+  assert.doesNotMatch(hub, /<form\b/);
+  assert.equal((hub.match(/<button type="button"/g) ?? []).length, SERVICES_HUB_FAQS.length);
 });
 
 test("clinical page retains all data wording, audience entries, features, reasons and FAQs", () => {
   const copy = text(nursing);
   const data = NURSING_CARE_PAGE;
-  const preserved = [data.title, data.intro, data.snippetAnswer!, data.whoItHelps.title, data.whoItHelps.description, ...data.whoItHelps.audiences, data.supportAvailable.title, data.supportAvailable.description, ...data.supportAvailable.features.flatMap(item => [item.title, item.description]), data.whyChoose.title, data.whyChoose.description, ...data.whyChoose.reasons.flatMap(item => [item.title, item.description]), ...data.faqs.flatMap(item => [item.question, item.answer]), data.cta.title, data.cta.description!, ...data.relatedLinks!.flatMap(item => [item.title, item.description!])];
+  const faqs = mergeServiceFaqs("nursing-care", data.faqs);
+  const preserved = [data.title, data.intro, data.snippetAnswer!, data.whoItHelps.title, data.whoItHelps.description, ...data.whoItHelps.audiences, data.supportAvailable.title, data.supportAvailable.description, ...data.supportAvailable.features.flatMap(item => [item.title, item.description]), data.whyChoose.title, data.whyChoose.description, ...data.whyChoose.reasons.flatMap(item => [item.title, item.description]), ...faqs.flatMap(item => [item.question, item.answer]), data.cta.title, data.cta.description!, ...data.relatedLinks!.flatMap(item => [item.title, item.description!])];
   for (const value of preserved) assert.ok(copy.includes(value), value);
   assert.ok(copy.includes(`Last updated ${data.reviewedAt}`));
   assert.ok(copy.includes("For some funding streams (like DVA), a specific referral form from your GP may be required."));
@@ -83,7 +86,11 @@ test("clinical page retains all data wording, audience entries, features, reason
 });
 
 test("clinical evidence values, reference destinations, limitation and schema are unchanged", () => {
-  assert.deepEqual(schemas(nursing), schemas(original));
+  const nursingSchemas = schemas(nursing).flat();
+  const originalSchemas = schemas(original).flat();
+  assert.deepEqual(nursingSchemas.filter(item => item["@type"] !== "FAQPage"), originalSchemas.filter(item => item["@type"] !== "FAQPage"));
+  const faq = nursingSchemas.find(item => item["@type"] === "FAQPage");
+  assert.deepEqual(faq.mainEntity.map((item: { name: string }) => item.name), mergeServiceFaqs("nursing-care", NURSING_CARE_PAGE.faqs).map(item => item.question));
   for (const item of NURSING_CARE_PAGE.evidence!.items) {
     assert.ok(text(nursing).includes(item.label));
     assert.ok(text(nursing).includes(item.value));
@@ -95,6 +102,7 @@ test("clinical evidence values, reference destinations, limitation and schema ar
   }
   assert.ok(text(nursing).includes("References provide general programme or service information, not provider-specific verification."));
   assert.deepEqual(links(nursing).filter(href => !href.startsWith("#")).sort(), links(original).sort());
+  assert.match(nursing, /<table class="care-overview-table">/);
 });
 
 test("clinical page keeps shared modal triggers, CTA analytics handlers and guarded FAQ disclosure", () => {
@@ -106,7 +114,7 @@ test("clinical page keeps shared modal triggers, CTA analytics handlers and guar
   assert.doesNotMatch(source, /analyticsLocation=|openModal\(|fetch\(|onSubmit|onClick|"use client"/);
   const buttons = [...nursing.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)];
   assert.equal(buttons.filter(button => ["Request Care", "Contact Us"].includes(text(button[2]))).length, 4);
-  for (const faq of NURSING_CARE_PAGE.faqs) {
+  for (const faq of mergeServiceFaqs("nursing-care", NURSING_CARE_PAGE.faqs)) {
     assert.match(nursing, new RegExp(`aria-expanded="false" aria-controls="faq-answer-${faq.id}" id="faq-question-${faq.id}"`));
     assert.match(nursing, new RegExp(`id="faq-answer-${faq.id}" role="region" aria-labelledby="faq-question-${faq.id}" hidden=""`));
   }

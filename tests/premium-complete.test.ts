@@ -12,6 +12,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { FormModalProvider } from "../src/contexts/FormModalContext";
 import baseline from "./fixtures/complete-baseline.json";
 import { SEO_GAME_PLAN_SECTION_4_ADDED, isSeoGamePlanSection4Changed, isSeoTitleLengthChanged, stripSeoGamePlanHtml, stripSeoGamePlanSource } from "./helpers/seo-game-plan-section-4";
+import { WAVE3_ADDED, isWave3Changed } from "./helpers/wave3-seo-aeo";
 
 // Captures predate these presentation changes. Every original element, text
 // node, attribute, schema and link remains exact after removing ONLY named
@@ -104,11 +105,12 @@ test("complete: all shared layouts, forms, states, backend, content, assets and 
     if (isSeoGamePlanSection4Changed(path) || isSeoTitleLengthChanged(path)) continue;
     // Wave 2 suburb enrichment: unique local copy, FAQs and schema live in suburbs.ts.
     if (path === "src/content/suburbs.ts") continue;
+    if (isWave3Changed(path)) continue;
     // Remove only the Next smooth-scroll opt-in; retain the original layout hash.
     assert.equal(digest(path === "src/content/suburbs.ts" ? restorePriorLocalContext(readFileSync(path, "utf8")) : path === "src/app/layout.tsx" ? readFileSync(path, "utf8").replace('<html lang="en" data-scroll-behavior="smooth"', '<html lang="en"') : path === "src/app/globals.css" ? readFileSync(path, "utf8").replace('@import "tailwindcss" source("../");', '@import "tailwindcss";') : restoreReviewedSourceCorrections(path, readFileSync(path))),hash,path);
   }
   const original=Object.keys(baseline.unchangedFiles).filter(p=>p.startsWith("src/")||p.startsWith("public/"));
-  assert.deepEqual([...walk("src"),...walk("public")].sort(),[...original,...sourcePaths,...cssPaths,...SEO_GAME_PLAN_SECTION_4_ADDED].sort());
+  assert.deepEqual([...walk("src"),...walk("public")].sort(),[...original,...sourcePaths,...cssPaths,...SEO_GAME_PLAN_SECTION_4_ADDED,...WAVE3_ADDED].sort());
 });
 test("complete: /review keeps both feedback destinations, noindex and sitemap exclusion",async()=>{
   const route=moduleFor("review"); const html=await render(route,{});

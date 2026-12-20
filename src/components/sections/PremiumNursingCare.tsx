@@ -6,8 +6,10 @@ import { EvidencePanel } from "./EvidencePanel";
 import { FaqAccordion } from "./FaqAccordion";
 import { ServiceCtaWithModal } from "./ServiceCtaWithModal";
 import { NURSING_CARE_PAGE } from "@/content/services";
+import { SERVICE_OVERVIEWS, mergeServiceFaqs } from "@/content/services-aeo";
 import { CTA_LINKS, SITE_LAST_UPDATED } from "@/lib/constants";
 import { getServiceSchema, getFaqSchema, getMedicalProcedureSchema } from "@/lib/schema";
+import { ServiceOverviewTable } from "./ServiceOverviewTable";
 
 // Existing service-layout wording, retained verbatim for this isolated route.
 const steps = [
@@ -18,6 +20,7 @@ const steps = [
 
 export function PremiumNursingCare() {
   const data = NURSING_CARE_PAGE;
+  const faqs = mergeServiceFaqs("nursing-care", data.faqs);
   // Keep the same schema inputs and ordering as ServicePageLayout. No new
   // clinical reviewer, date, procedure, eligibility or service claim is added.
   const schemas = [
@@ -34,7 +37,7 @@ export function PremiumNursingCare() {
       ],
     }),
     ...(data.procedures && data.href ? data.procedures.map(procedure => getMedicalProcedureSchema({ ...procedure, pageUrl: data.href! })) : []),
-    ...(data.faqs.length ? [getFaqSchema(data.faqs, { dateModified: data.reviewedAt ?? SITE_LAST_UPDATED })] : []),
+    ...(faqs.length ? [getFaqSchema(faqs, { dateModified: data.reviewedAt ?? SITE_LAST_UPDATED })] : []),
   ];
 
   return (
@@ -47,7 +50,7 @@ export function PremiumNursingCare() {
             <div>
               <p className="care-eyebrow">Personalised Clinical Care</p>
               <h1 id="nursing-title">{data.title}</h1>
-              <p className="care-lead">{data.intro}</p>
+              <p className="care-lead" data-copy-status="draft-for-gemma">{data.intro}</p>
               <div className="care-actions">
                 <FormModalTrigger formType="contact" size="xl" variant="primary" className="care-button">{CTA_LINKS.requestCare.label}<ArrowRight aria-hidden="true" /></FormModalTrigger>
                 <FormModalTrigger formType="contact" size="xl" variant="outline" className="care-button care-button-secondary">{CTA_LINKS.contact.label}</FormModalTrigger>
@@ -58,6 +61,7 @@ export function PremiumNursingCare() {
               {data.snippetAnswer && <p className="care-summary-answer">{data.snippetAnswer}</p>}
               <nav className="care-page-guide" aria-label="On this page">
                 <a href="#nursing-support"><span>{data.supportAvailable.title}</span><ArrowRight aria-hidden="true" /></a>
+                <a href="#nursing-overview"><span>Clinical nursing overview</span><ArrowRight aria-hidden="true" /></a>
                 <a href="#nursing-who"><span>{data.whoItHelps.title}</span><ArrowRight aria-hidden="true" /></a>
                 <a href="#nursing-questions"><span>Common Questions</span><ArrowRight aria-hidden="true" /></a>
               </nav>
@@ -67,6 +71,8 @@ export function PremiumNursingCare() {
       </section>
 
       {data.evidence && <div className="care-evidence"><EvidencePanel {...data.evidence} /></div>}
+
+      <ServiceOverviewTable id="nursing-overview" table={SERVICE_OVERVIEWS["nursing-care"]} />
 
       <section id="nursing-support" className="care-section care-sage" aria-labelledby="nursing-support-title">
         <div className="care-wrap">
@@ -104,7 +110,7 @@ export function PremiumNursingCare() {
       <section id="nursing-questions" className="care-section care-cream" aria-labelledby="nursing-questions-title">
         <div className="care-wrap care-split">
           <div><h2 id="nursing-questions-title">Common Questions</h2><Link className="care-text-link" href="/faq">View all FAQs<ArrowRight aria-hidden="true" /></Link></div>
-          <FaqAccordion items={data.faqs} allowMultiple={false} className="care-faq" />
+          <FaqAccordion items={faqs} allowMultiple={false} className="care-faq" />
         </div>
       </section>
 

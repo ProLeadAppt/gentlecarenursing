@@ -13,6 +13,7 @@ import { FormModalProvider } from "../src/contexts/FormModalContext";
 import { getAllServiceRegionParams, getServiceRegionPage } from "../src/content/service-regions";
 import baseline from "./fixtures/service-region-baseline.json";
 import { SEO_GAME_PLAN_SECTION_4_ADDED, isSeoGamePlanSection4Changed, isSeoTitleLengthChanged } from "./helpers/seo-game-plan-section-4";
+import { WAVE3_ADDED, isWave3Changed } from "./helpers/wave3-seo-aeo";
 
 // These immutable captures are copied, not regenerated, from the assessed
 // pre-dynamic tree. Only classes/styles and four named presentation divs may
@@ -138,10 +139,11 @@ test("service-region: every other source, asset, configuration and dependency fi
     // Section 4 SEO hub, titles and internal links: seo-game-plan-section-4.test.ts.
     if (isSeoGamePlanSection4Changed(path) || isSeoTitleLengthChanged(path)) continue;
     if (path === "src/content/suburbs.ts") continue;
+    if (isWave3Changed(path)) continue;
     // Remove only the Next smooth-scroll opt-in; retain the original layout hash.
     assert.equal(digest(path === "src/content/suburbs.ts" ? restorePriorLocalContext(readFileSync(path, "utf8")) : path === "src/app/layout.tsx" ? readFileSync(path, "utf8").replace('<html lang="en" data-scroll-behavior="smooth"', '<html lang="en"') : path === "src/app/globals.css" ? readFileSync(path, "utf8").replace('@import "tailwindcss" source("../");', '@import "tailwindcss";') : restoreReviewedSourceCorrections(path, readFileSync(path))), hash, path);
   }
-  const expected = [...Object.keys(baseline.unchangedFiles).filter(p => p.startsWith("src/") || p.startsWith("public/")), routePath, layoutPath, "src/app/premium-service-region.css", "src/app/premium-editorial.css", "src/app/premium-locality.css", "src/app/premium-utility.css", ...SEO_GAME_PLAN_SECTION_4_ADDED].sort();
+  const expected = [...Object.keys(baseline.unchangedFiles).filter(p => p.startsWith("src/") || p.startsWith("public/")), routePath, layoutPath, "src/app/premium-service-region.css", "src/app/premium-editorial.css", "src/app/premium-locality.css", "src/app/premium-utility.css", ...SEO_GAME_PLAN_SECTION_4_ADDED, ...WAVE3_ADDED].sort();
   assert.deepEqual([...walk("src"), ...walk("public")].sort(), expected);
 });
 test("service-region: CSS is opt-in and imported only by the existing service-region route", () => {
