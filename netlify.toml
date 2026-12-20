@@ -72,3 +72,5 @@
   to = "https://gentlecarenursing.com.au/:splat"
   status = 301
   force = true
+
+# Cache purge redeploy: 2026-12-20
