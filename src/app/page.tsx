@@ -8,9 +8,9 @@ import { getFaqSchema } from "@/lib/schema";
 
 // The title already names the brand, so it is absolute. The layout template
 // would otherwise add a second "| Gentle Care Nursing Services".
-const title = "Gentle Care Nursing Services | In-Home Nursing Sydney";
+const title = "In-Home & Community Nursing Sydney | Gentle Care Nursing";
 const description =
-  "Gentle Care Nursing Services provides in-home nursing and care across Sydney for NDIS, DVA, aged care and private clients.";
+  "In-home and community nursing care across Sydney for NDIS, DVA, aged care and private clients. Call 1300 004 267 to enquire.";
 
 export const metadata: Metadata = {
   ...createMetadata({

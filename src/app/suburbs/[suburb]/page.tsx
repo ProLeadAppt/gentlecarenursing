@@ -19,10 +19,28 @@ import { ArrowRight, MapPin, Hospital, Building2 } from "lucide-react";
 
 type Props = { params: Promise<{ suburb: string }> };
 
-function suburbMetaDescription(entry: { name: string; postcode: string; lga: string; region: string }): string {
+function suburbMetaTitle(entry: { slug: string; name: string }): string {
+  if (entry.slug === "manly") return "In-Home Nurse Manly Sydney";
+  if (entry.slug === "strathfield") return "Community Nursing Strathfield";
+  return `In-Home Nursing ${entry.name}`;
+}
+
+function suburbMetaDescription(entry: { slug: string; name: string; postcode: string; lga: string; region: string }): string {
+  if (entry.slug === "manly") {
+    return "In-home nurse visits in Manly on the Northern Beaches, Sydney. Ask about NDIS, DVA, aged care or private care in Manly 2095.";
+  }
+  if (entry.slug === "strathfield") {
+    return "Community nursing care in Strathfield for NDIS, DVA, aged care or private support. Enquire about availability in Strathfield 2135.";
+  }
   const current = `Explore in-home nursing and care options in ${entry.name} (${entry.postcode}, ${entry.lga}). Enquire about care needs, funding and availability in the wider ${entry.region}.`;
   if (current.length <= 155) return current;
   return `In-home nursing and care in ${entry.name} (${entry.postcode}, ${entry.lga}). Ask about NDIS, DVA, aged care or private support in ${entry.region}.`;
+}
+
+function suburbH1(entry: { slug: string; name: string }): string {
+  if (entry.slug === "manly") return "In-Home Nurse and Care in Manly";
+  if (entry.slug === "strathfield") return "Community Nursing Care in Strathfield";
+  return `In-Home Nursing & Care in ${entry.name}`;
 }
 
 export async function generateStaticParams() {
@@ -35,7 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!entry) return {};
 
   return createMetadata({
-    title: `In-Home Nursing ${entry.name}`,
+    title: suburbMetaTitle(entry),
     description: suburbMetaDescription(entry),
     canonical: `${INTEGRATIONS.siteUrl}/suburbs/${entry.slug}`,
   });
@@ -136,16 +154,15 @@ export default async function SuburbPage({ params }: Props) {
             as="h1"
             className="font-[family-name:var(--font-serif)] text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight"
           >
-            In-Home Nursing &amp; Care in {entry.name}
+            {suburbH1(entry)}
           </Heading>
 
           <p className="locality-intro mt-6 max-w-3xl text-lg leading-relaxed text-foreground">
-            Gentle Care Nursing Services provides in-home nursing and personal
-            care in {entry.name} ({entry.postcode}), a {entry.lga} suburb in
-            the {entry.region}. Contact the team to discuss NDIS, DVA Community
-            Nursing, aged care or privately funded support. Care arrangements
-            depend on individual needs, funding requirements, referral
-            information and current availability.
+            {entry.slug === "manly"
+              ? "Gentle Care Nursing Services takes enquiries for an in-home nurse in Manly (2095), a Northern Beaches Council suburb in Sydney. Contact the team to discuss NDIS, DVA Community Nursing, aged care or privately funded nursing in Manly. Care arrangements depend on individual needs, funding requirements, referral information and current availability."
+              : entry.slug === "strathfield"
+                ? "Gentle Care Nursing Services takes enquiries for community nursing care in Strathfield (2135), a Strathfield Council suburb in the Inner West. Contact the team to discuss NDIS, DVA Community Nursing, aged care or privately funded nursing at home in Strathfield. Care arrangements depend on individual needs, funding requirements, referral information and current availability."
+                : `Gentle Care Nursing Services provides in-home nursing and personal care in ${entry.name} (${entry.postcode}), a ${entry.lga} suburb in the ${entry.region}. Contact the team to discuss NDIS, DVA Community Nursing, aged care or privately funded support. Care arrangements depend on individual needs, funding requirements, referral information and current availability.`}
           </p>
 
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground">
@@ -262,13 +279,13 @@ export default async function SuburbPage({ params }: Props) {
                 as="h2"
                 className="text-2xl sm:text-3xl font-bold font-[family-name:var(--font-serif)] mb-6"
               >
-                What is community nursing in Strathfield?
+                What is community nursing care in Strathfield?
               </Heading>
               <p className="max-w-3xl text-base leading-relaxed text-muted-foreground">
                 <Link href="/community-nursing" className="font-semibold text-primary underline underline-offset-4">
                   Community nursing in Strathfield
                 </Link>
-                {" "}is nursing at home for people in Strathfield. It may be arranged through NDIS, DVA, aged care, or private payment, depending on eligibility and availability.
+                {" "}is community nursing care at home for people in Strathfield. It may be arranged through NDIS, DVA, aged care, or private payment, depending on eligibility and availability.
               </p>
             </>
           ) : (

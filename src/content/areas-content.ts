@@ -98,9 +98,9 @@ const LOCAL_COPY: Record<string, Pick<AreaContent, "headline" | "body" | "exampl
   },
   "Northern Beaches": {
     headline:
-      "In-home nursing on the Northern Beaches, from Manly and Dee Why up through Brookvale, Mona Vale, Narrabeen and Avalon.",
+      "A Northern Beaches nurse can visit at home in Sydney, from Manly and Dee Why through Brookvale, Mona Vale, Narrabeen and Avalon.",
     body:
-      "Manly and Dee Why are in Northern Beaches Council, on the peninsula north of the harbour. Both pages name Northern Beaches Hospital at Frenchs Forest as the local public hospital. The Manly page also names Royal North Shore Hospital for care that needs a larger public hospital. The Dee Why page notes a rehabilitation service at Northern Beaches Hospital that people use after a hospital stay. Brookvale, Mona Vale, Narrabeen and Avalon are on this page only. Travel between these suburbs takes longer than a short Inner West trip, so an enquiry should include the suburb and the timing you have in mind.",
+      "People looking for a Northern Beaches nurse in Sydney usually need in-home nursing, personal care or community nursing in a named suburb. Manly and Dee Why are in Northern Beaches Council, on the peninsula north of the harbour. Both pages name Northern Beaches Hospital at Frenchs Forest as the local public hospital. The Manly page also names Royal North Shore Hospital for care that needs a larger public hospital. The Dee Why page notes a rehabilitation service at Northern Beaches Hospital that people use after a hospital stay. Brookvale, Mona Vale, Narrabeen and Avalon are on this page only. Travel between these suburbs takes longer than a short Inner West trip, so an enquiry should include the suburb and the timing you have in mind.",
     examples: [
       "A Manly resident whose page names Northern Beaches Hospital at Frenchs Forest as the local public hospital, and Royal North Shore Hospital for more complex public care.",
       "A person in Dee Why, in a unit or a family home, using the same Frenchs Forest hospital as the local public hospital.",

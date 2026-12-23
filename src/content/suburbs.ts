@@ -79,9 +79,9 @@ export const SUBURBS: readonly SuburbEntry[] = [
       "Gentle Care Nursing Services' office is at Level 1/5 George Street in North Strathfield, not in Strathfield. If you are arranging care in Strathfield, share the suburb where care is needed, the type of support requested and your preferred timing so the team can discuss whether it can assist.",
     sections: [
       {
-        heading: "What in-home nursing can I ask about in Strathfield?",
+        heading: "What community nursing care can I ask about in Strathfield?",
         body:
-          "Gentle Care Nursing Services takes enquiries for in-home nursing and personal care in Strathfield (2135), a Strathfield Council suburb in the Inner West. People usually ask about NDIS supports, DVA Community Nursing for eligible Veteran Card holders, aged care at home, or privately funded nursing. Care still depends on individual needs, funding requirements, referral information and current availability. The Inner West region page also covers Burwood, Ashfield, Concord, Homebush and Croydon.",
+          "Gentle Care Nursing Services takes enquiries for community nursing care in Strathfield (2135), a Strathfield Council suburb in the Inner West. Community nursing here means nursing at home, including wound care, medication support, health monitoring and related personal care. People usually ask about NDIS supports, DVA Community Nursing for eligible Veteran Card holders, aged care at home, or privately funded nursing. Care still depends on individual needs, funding requirements, referral information and current availability. The Inner West region page also covers Burwood, Ashfield, Concord, Homebush and Croydon.",
       },
       {
         heading: "Is Strathfield the same suburb as the North Strathfield office?",
@@ -89,9 +89,9 @@ export const SUBURBS: readonly SuburbEntry[] = [
           "No. The published office address is Level 1/5 George St, North Strathfield NSW 2137. North Strathfield sits beside Strathfield and is a different suburb. An enquiry for visits in Strathfield should name Strathfield, the care needed and the preferred timing. Listing the office address does not mean care is delivered from a clinic in Strathfield itself.",
       },
       {
-        heading: "Which hospitals are named for people arranging care in Strathfield?",
+        heading: "Which hospitals are named for people arranging community nursing in Strathfield?",
         body:
-          "This Strathfield page names Concord Hospital, Royal Prince Alfred Hospital (RPA) and Sydney Adventist Hospital as hospitals in the wider area. Those names are local reference only. They do not imply a partnership, affiliation or referral arrangement with Gentle Care Nursing Services. If care is being arranged after a hospital stay, ask the treating team what follow-up information a home nursing provider may need. Include the Strathfield address suburb, the support requested and the preferred timing when you contact the team.",
+          "This Strathfield page names Concord Hospital, Royal Prince Alfred Hospital (RPA) and Sydney Adventist Hospital as hospitals in the wider area. Those names are local reference only. They do not imply a partnership, affiliation or referral arrangement with Gentle Care Nursing Services. If community nursing care is being arranged after a hospital stay, ask the treating team what follow-up information a home nursing provider may need. Include the Strathfield address suburb, the support requested and the preferred timing when you contact the team.",
       },
       {
         heading: "Where can I read more about Inner West coverage from Strathfield?",
@@ -102,9 +102,9 @@ export const SUBURBS: readonly SuburbEntry[] = [
     faqs: [
       {
         id: "strathfield-care",
-        question: "Does Gentle Care Nursing Services provide in-home nursing in Strathfield?",
+        question: "Does Gentle Care Nursing Services provide community nursing care in Strathfield?",
         answer:
-          "Gentle Care Nursing Services takes enquiries for in-home nursing and personal care in Strathfield (2135, Strathfield Council). The team can discuss NDIS, DVA Community Nursing, aged care or private support. Whether care can be arranged depends on needs, funding, referral information and availability.",
+          "Gentle Care Nursing Services takes enquiries for community nursing care and personal care in Strathfield (2135, Strathfield Council). Community nursing care means nursing at home. The team can discuss NDIS, DVA Community Nursing, aged care or private support. Whether care can be arranged depends on needs, funding, referral information and availability.",
       },
       {
         id: "strathfield-office",
@@ -120,9 +120,9 @@ export const SUBURBS: readonly SuburbEntry[] = [
       },
       {
         id: "strathfield-contact",
-        question: "How do I enquire about care in Strathfield?",
+        question: "How do I enquire about community nursing care in Strathfield?",
         answer:
-          "Call Gentle Care Nursing Services on 1300 004 267, email info@gentlecarenursing.com.au, or use the Request Care form. Share that care is needed in Strathfield, the type of support requested and your preferred timing so the team can discuss whether it can assist.",
+          "Call Gentle Care Nursing Services on 1300 004 267, email info@gentlecarenursing.com.au, or use the Request Care form. Share that community nursing care is needed in Strathfield, the type of support requested and your preferred timing so the team can discuss whether it can assist.",
       },
     ],
   },
@@ -384,51 +384,51 @@ export const SUBURBS: readonly SuburbEntry[] = [
     nearestHospitals: ["Northern Beaches Hospital (Frenchs Forest)", "Royal North Shore Hospital (RNSH)"],
     neighbouringSuburbs: ["Balgowlah", "Fairlight", "North Curl Curl"],
     localContext:
-      "Manly is one of Sydney's most well-known beachside suburbs, with a mix of older residents and younger families. Northern Beaches Hospital at Frenchs Forest is the primary local public hospital; RNSH handles complex cases requiring tertiary services.",
+      "Manly is a Northern Beaches suburb in Sydney where people often ask for an in-home nurse after a hospital stay, for ongoing clinical care, or for help to remain at home. Northern Beaches Hospital at Frenchs Forest is named here as the local public hospital. Royal North Shore Hospital is named for care that needs a larger public hospital. Listing a hospital does not imply a partnership or referral arrangement.",
     sections: [
       {
-        heading: "What local setting does the Manly page describe?",
+        heading: "Can I ask for an in-home nurse in Manly?",
         body:
-          "Manly (2095) is in Northern Beaches Council. The published local context describes Manly as a well-known beachside suburb with a mix of older residents and younger families. Neighbouring suburbs named here are Balgowlah, Fairlight and North Curl Curl. Those neighbouring names do not each have their own suburb page. The Northern Beaches region page also covers Brookvale, Mona Vale, Narrabeen and Avalon.",
+          "Yes. Gentle Care Nursing Services takes enquiries for an in-home nurse in Manly (2095), a Northern Beaches Council suburb in Sydney. People usually ask about wound care, medication support, health monitoring, personal care, NDIS nursing, DVA Community Nursing for eligible Veteran Card holders, aged care at home, or privately funded visits. Care still depends on individual needs, funding requirements, referral information and current availability. The Northern Beaches region page also covers Dee Why, Brookvale, Mona Vale, Narrabeen and Avalon.",
       },
       {
-        heading: "Which hospitals are named for Manly?",
+        heading: "Which hospitals are named for people arranging nursing in Manly?",
         body:
-          "This page names Northern Beaches Hospital at Frenchs Forest as the primary local public hospital, and Royal North Shore Hospital (RNSH) for complex cases requiring tertiary services. The Northern Beaches region page uses the same hospital names. Listing them does not imply a partnership or referral arrangement with Gentle Care Nursing Services.",
+          "This Manly page names Northern Beaches Hospital at Frenchs Forest as the local public hospital, and Royal North Shore Hospital for care that needs a larger public hospital. Those names are local reference only. They do not imply a partnership, affiliation or referral arrangement with Gentle Care Nursing Services. If nursing is being arranged after a hospital stay, ask the treating team what follow-up information a home nursing provider may need. Include the Manly address, the support requested and the preferred timing when you contact the team.",
       },
       {
-        heading: "Why should a Manly enquiry include suburb and timing?",
+        heading: "Why should a Manly nurse enquiry include suburb and timing?",
         body:
-          "The Northern Beaches region page notes that travel between these suburbs takes longer than a short Inner West trip. An enquiry for Manly should therefore include the suburb where care is needed and the timing you have in mind. The team can then discuss whether the requested care can be accommodated. This page does not promise a visit window. Call 1300 004 267 if you want to talk through a Manly enquiry.",
+          "Travel between Northern Beaches suburbs takes longer than a short Inner West trip. An enquiry for a nurse in Manly should therefore include Manly as the suburb where care is needed and the timing you have in mind. The team can then discuss whether the requested care can be accommodated. This page does not promise a visit window. Call 1300 004 267 if you want to talk through a Manly enquiry.",
       },
       {
-        heading: "Which Northern Beaches pages sit beside Manly?",
+        heading: "How is Manly nursing different from other Northern Beaches pages?",
         body:
-          "Dee Why is the other Northern Beaches suburb with its own page. Balgowlah, Fairlight and North Curl Curl are named as Manly neighbours and do not have separate pages. Brookvale, Mona Vale, Narrabeen and Avalon are on the Northern Beaches region page. Name the suburb where care is needed, because travel across the peninsula is part of planning the discussion.",
+          "Manly is the southern beachside suburb on this website's Northern Beaches set. Dee Why has its own suburb page further north. Balgowlah, Fairlight and North Curl Curl are named as Manly neighbours and do not have separate pages. Brookvale, Mona Vale, Narrabeen and Avalon are on the Northern Beaches region page. Name the suburb where care is needed, because travel across the peninsula is part of planning the discussion.",
       },
     ],
     faqs: [
       {
+        id: "manly-nurse",
+        question: "Does Gentle Care Nursing Services provide an in-home nurse in Manly?",
+        answer:
+          "Gentle Care Nursing Services takes enquiries for in-home nursing and personal care in Manly (2095, Northern Beaches Council, Sydney). The team can discuss NDIS, DVA Community Nursing, aged care or private support. Whether care can be arranged depends on needs, funding, referral information and availability.",
+      },
+      {
         id: "manly-hospital",
         question: "Which public hospital is named as local for Manly?",
         answer:
-          "The Manly page names Northern Beaches Hospital at Frenchs Forest as the primary local public hospital, and Royal North Shore Hospital for complex cases requiring tertiary services. Naming a hospital does not imply a partnership with Gentle Care Nursing Services.",
+          "The Manly page names Northern Beaches Hospital at Frenchs Forest as the local public hospital, and Royal North Shore Hospital for care that needs a larger public hospital. Naming a hospital does not imply a partnership with Gentle Care Nursing Services.",
       },
       {
         id: "manly-council",
         question: "Which council covers Manly?",
         answer:
-          "Manly (2095) is in Northern Beaches Council. Dee Why is the other Northern Beaches suburb with its own page on this website. Both sit on the peninsula north of the harbour.",
-      },
-      {
-        id: "manly-neighbours",
-        question: "Which neighbouring suburbs are named with Manly?",
-        answer:
-          "This page names Balgowlah, Fairlight and North Curl Curl as neighbouring suburbs. If care is needed in one of those suburbs, include that suburb name in the enquiry.",
+          "Manly (2095) is in Northern Beaches Council. Dee Why is the other Northern Beaches suburb with its own page on this website. Both sit on the peninsula north of the harbour in Sydney.",
       },
       {
         id: "manly-contact",
-        question: "How do I ask about in-home nursing in Manly?",
+        question: "How do I ask about an in-home nurse in Manly?",
         answer:
           "Call 1300 004 267, email info@gentlecarenursing.com.au, or use Request Care. Share that care is needed in Manly, the support requested and the preferred timing so the team can discuss availability.",
       },

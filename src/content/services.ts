@@ -817,13 +817,13 @@ export const POST_HOSPITAL_PAGE: ServicePageData = {
 };
 
 export const COMPLEX_CARE_PAGE: ServicePageData = {
-  title: "Complex Clinical Care at Home",
+  title: "Complex Care at Home in Sydney",
   href: "/services/complex-care",
   reviewedAt: "2026-07-07",
   snippetAnswer:
-    "Complex clinical care at home is specialised nursing for people with higher health needs — including tracheostomy care, PEG feeding, catheter management, and complex wound care — delivered safely in the home across Sydney by experienced nurses, in coordination with treating teams at hospitals like RPA, Westmead, RNSH, and St Vincent's.",
+    "Complex care at home in Sydney is specialised nursing for people with higher health needs, including tracheostomy care, PEG feeding, catheter management and complex wound care. Experienced nurses deliver this care in the home, in coordination with treating teams.",
   intro:
-    "Many people with higher health needs can live safely at home with the right support. Our complex clinical care service brings experienced nurses to you across Sydney and surrounds, so advanced care can continue in a familiar, comfortable environment — whether you're transitioning from a Sydney hospital, managing a long-term condition, or coordinating care with your treating team.",
+    "Complex care at home in Sydney is for people with higher health needs who can live at home with the right nursing support. Gentle Care Nursing Services brings experienced nurses to the home so advanced care can continue in a familiar setting, whether someone is leaving a Sydney hospital, managing a long-term condition, or coordinating care with a treating team. Suitability depends on the clinical plan, the home setting and confirmed availability.",
   procedures: [
     {
       name: "Tracheostomy care",
@@ -847,14 +847,14 @@ export const COMPLEX_CARE_PAGE: ServicePageData = {
       name: "Complex wound care",
       alternateName: "Chronic and complex wound management",
       description:
-        "Assessment and management of complex or chronic wounds — leg ulcers, pressure injuries, surgical wounds — following specialist plans and reporting back to treating teams.",
+        "Assessment and management of complex or chronic wounds, including leg ulcers, pressure injuries and surgical wounds, following specialist plans and reporting back to treating teams.",
     },
   ],
 
   whoItHelps: {
-    title: "Who Complex Care Is For",
+    title: "Who Complex Care at Home in Sydney Is For",
     description:
-      "Complex care at home is suitable for people who need more than basic personal care or simple nursing tasks.",
+      "Complex care at home in Sydney is for people who need more than basic personal care or simple nursing tasks.",
     audiences: [
       "People living with tracheostomies, PEG tubes, or long-term catheters",
       "NDIS participants with higher clinical support needs",
@@ -866,9 +866,9 @@ export const COMPLEX_CARE_PAGE: ServicePageData = {
   },
 
   supportAvailable: {
-    title: "Types of Complex Care We Provide",
+    title: "Types of Complex Care at Home We Provide",
     description:
-      "We tailor complex care plans to your specific health needs, working alongside your treating team.",
+      "We tailor complex care at home plans to specific health needs, working alongside the treating team.",
     features: [
       {
         title: "Tracheostomy Care",
@@ -899,9 +899,9 @@ export const COMPLEX_CARE_PAGE: ServicePageData = {
   },
 
   whyChoose: {
-    title: "Why Choose Gentle Care for Complex Care",
+    title: "How Complex Care at Home Is Planned",
     description:
-      "Complex care requires clinical skill and calm, confident support. We bring both to every visit.",
+      "Complex care at home needs clinical skill, clear communication and a plan that follows treating team instructions.",
     reasons: [
       {
         title: "Experienced Clinical Team",
@@ -922,6 +922,12 @@ export const COMPLEX_CARE_PAGE: ServicePageData = {
   },
 
   faqs: [
+    {
+      id: "complex-care-sydney",
+      question: "What is complex care at home in Sydney?",
+      answer:
+        "Complex care at home in Sydney is specialised nursing delivered in the person's home for higher health needs, such as tracheostomy care, PEG feeding, catheter management and complex wound care. Care follows the treating team's plan and is only provided when it is appropriate for the home setting.",
+    },
     {
       id: "complex-care-home-safe",
       question: "Is complex care at home safe?",

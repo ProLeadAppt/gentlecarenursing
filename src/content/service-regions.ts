@@ -594,7 +594,7 @@ const SERVICE_REGION_TITLES: Record<string, string> = {
   "in-home-nursing-care/sydney-cbd-east": "Nursing Sydney CBD & East",
   "in-home-nursing-care/north-shore": "Nursing North Shore Sydney",
   "in-home-nursing-care/western-sydney": "Nursing Western Sydney",
-  "in-home-nursing-care/northern-beaches": "Home Nursing Northern Beaches",
+  "in-home-nursing-care/northern-beaches": "Nurse Northern Beaches Sydney",
   "personal-care-daily-living/inner-west": "Personal Care Inner West",
   "personal-care-daily-living/sydney-cbd-east": "Personal Care CBD & East",
   "personal-care-daily-living/north-shore": "Personal Care North Shore",
@@ -621,6 +621,9 @@ const SERVICE_REGION_DESCRIPTIONS: Record<ServiceSlug, string> = {
 };
 
 function regionMetaDescription(serviceSlug: ServiceSlug, regionName: string): string {
+  if (serviceSlug === "in-home-nursing-care" && regionName === "Northern Beaches") {
+    return "Northern Beaches nurses for in-home care in Sydney, including Manly and Dee Why. Call 1300 004 267 to enquire.";
+  }
   return SERVICE_REGION_DESCRIPTIONS[serviceSlug].replaceAll("{region}", regionName);
 }
 

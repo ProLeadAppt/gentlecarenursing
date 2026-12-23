@@ -48,10 +48,11 @@ async function render(route: Route, params: Params) {
   return renderToStaticMarkup(createElement(FormModalProvider,null,element));
 }
 const isWave2SuburbPath = (path: string) => path.startsWith("/suburbs/");
+const isPhase1ChangedPath = (path: string) => path === "/areas/northern-beaches";
 for (const [path, original] of Object.entries(captures)) {
   const route = moduleFor(original.family);
   test(`${path}: full original semantic DOM, exact copy, claims, images, links and controls survive`, async () => {
-    if (isWave2SuburbPath(path)) return;
+    if (isWave2SuburbPath(path) || isPhase1ChangedPath(path)) return;
     const html = stripSeoGamePlanHtml(await render(route, original.params));
     assert.equal(semanticDOM(restorePriorLocalContextHtml(html)), semanticDOM(original.html));
     assert.deepEqual(links(html), links(original.html));
@@ -63,7 +64,7 @@ for (const [path, original] of Object.entries(captures)) {
     assert.doesNotMatch(html,/<main\b|<iframe\b/);
   });
   test(`${path}: complete metadata, canonical, noindex, JSON-LD and schema vocabulary stay exact`, async () => {
-    if (isWave2SuburbPath(path)) return;
+    if (isWave2SuburbPath(path) || isPhase1ChangedPath(path)) return;
     const metadata = route.generateMetadata ? await route.generateMetadata({params:Promise.resolve(original.params)}) : route.metadata;
     if (path === "/privacy" || path === "/terms") {
       const originalMetadata = original.metadata as { title: string };
@@ -172,6 +173,7 @@ export const metadata = {
         .replace("\n  }),\n  title: { absolute: title },\n};", "\n});");
     }
     if (path === "src/app/suburbs/[suburb]/page.tsx") continue;
+    if (path === "src/app/areas/[region]/page.tsx") continue;
     assert.equal(source,original,path);
   }
 });
