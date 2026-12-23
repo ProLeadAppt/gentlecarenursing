@@ -217,9 +217,9 @@ export const SERVICE_OVERVIEWS: Record<string, ServiceOverviewTableData> = {
     ],
   },
   "complex-care": {
-    heading: "Complex care overview",
-    intro: "This table summarises complex nursing described on this page. Care is provided only when it is appropriate for the home setting.",
-    caption: "Overview of complex clinical care at home",
+    heading: "Complex care at home in Sydney overview",
+    intro: "This table summarises complex care at home in Sydney. Care is provided only when it is appropriate for the home setting.",
+    caption: "Overview of complex care at home in Sydney",
     columns: ["Support", "What it can include", "Notes"],
     rows: [
       ["Tracheostomy care", "Airway care, monitoring and suctioning support as directed.", "Follows the treating team's instructions."],

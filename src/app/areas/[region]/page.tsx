@@ -21,7 +21,7 @@ import { EvidencePanel } from "@/components/sections/EvidencePanel";
 type Props = { params: Promise<{ region: string }> };
 
 const AREA_TITLES: Record<string, string> = {
-  "Northern Beaches": "Northern Beaches Areas",
+  "Northern Beaches": "Northern Beaches Nurse Sydney",
   "North Shore": "North Shore Care Areas",
   "Inner West": "Inner West Care Areas",
   "Sydney CBD & East": "CBD and East Care Areas",
@@ -34,8 +34,18 @@ function areaMetaTitle(region: string): string {
 }
 
 function areaMetaDescription(region: string): string {
+  if (region === "Northern Beaches") {
+    return "Northern Beaches nurses for in-home care in Sydney, including Manly and Dee Why. Ask about NDIS, DVA or aged care support.";
+  }
   const sydneySuffix = /sydney/i.test(region) ? "" : ", Sydney";
   return `In-home nursing and personal care in ${region}${sydneySuffix}. Registered NDIS provider and DVA Contracted Community Nursing Provider.`;
+}
+
+function areaH1(region: string): string {
+  if (region === "Northern Beaches") {
+    return "Northern Beaches Nurse and In-Home Care in Sydney";
+  }
+  return `In-Home Nursing & Care in ${region}`;
 }
 
 export async function generateStaticParams() {
@@ -103,7 +113,7 @@ export default async function AreaRegionPage({ params }: Props) {
                 Service Location
               </span>
               <Heading level="h1" className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-8 font-[family-name:var(--font-serif)] leading-[1.1]">
-                In-Home Nursing & Care in {area.region}
+                {areaH1(area.region)}
               </Heading>
             </div>
           </Reveal>

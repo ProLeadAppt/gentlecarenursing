@@ -5,12 +5,18 @@ import { createMetadata } from "@/lib/metadata";
 
 const canonical = `${INTEGRATIONS.siteUrl}/services/complex-care`;
 
-export const metadata = createMetadata({
-  title: "Complex Care at Home Sydney",
-  description:
-    "Tracheostomy care, PEG feeding, catheter management and complex wound care at home in Sydney, with experienced nurses and treating teams.",
-  canonical,
-});
+const title = "Complex Care at Home Sydney | Nurses | Gentle Care";
+const description =
+  "Complex care at home in Sydney, including tracheostomy care, PEG feeding, catheter management and complex wounds. Call 1300 004 267.";
+
+export const metadata = {
+  ...createMetadata({
+    title,
+    description,
+    canonical,
+  }),
+  title: { absolute: title },
+};
 
 export default function ComplexCarePage() {
   return <PremiumSupportCare service="complex-care" />;
