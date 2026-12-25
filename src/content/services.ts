@@ -401,7 +401,7 @@ export const AGED_CARE_PAGE: ServicePageData = {
   intro:
     // Updated 2026-06-10 per Gemma's brief — replaced verbose old intro
     // with her verbatim Aged Care wording.
-    "We support aged care clients to remain safe and comfortable at home. Our services can include personal care, nursing support, companionship, transport assistance, respite support, and help after hospital discharge.",
+    "We support aged care clients to remain safe and comfortable at home. Our services can include personal care, nursing support, companionship, transport assistance, respite support, and help after hospital discharge. Clinical care is delivered or supervised by AHPRA-registered nurses.",
   evidence: {
     heading: "Quick facts: in-home aged care with Gentle Care",
     intro: "Citable facts for older Australians, families, hospital discharge planners, and GPs arranging in-home aged care across Sydney.",
@@ -546,7 +546,7 @@ export const PRIVATE_NURSING_PAGE: ServicePageData = {
   snippetAnswer:
     "Private in-home nursing is nursing and personal care you pay for yourself (not NDIS, DVA, or aged care funded), with suitability, availability and costs confirmed before care is arranged.",
   intro:
-    "When you need nursing or personal care outside of funded programs, Gentle Care Nursing Services provides private in-home services tailored to your needs. Contact the team to discuss your care needs, location, preferred schedule and costs. Care can be arranged only once suitability and availability are confirmed.",
+    "When you need nursing or personal care outside of funded programs, Gentle Care Nursing Services provides private in-home services tailored to your needs. Contact the team to discuss your care needs, location, preferred schedule and costs. Care can be arranged only once suitability and availability are confirmed. Clinical care is delivered or supervised by AHPRA-registered nurses.",
 
   evidence: {
     heading: "Quick facts: private nursing with Gentle Care",

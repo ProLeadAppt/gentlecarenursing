@@ -14,6 +14,8 @@ import { CTA_LINKS, SITE_LAST_UPDATED } from "@/lib/constants";
 import { getServiceSchema, getFaqSchema, getMedicalProcedureSchema } from "@/lib/schema";
 import { SERVICE_OVERVIEWS, mergeServiceFaqs } from "@/content/services-aeo";
 import { ServiceOverviewTable } from "./ServiceOverviewTable";
+import { ConditionCareLinks } from "./ConditionCareLinks";
+import { DAILY_LIVING_LINK } from "@/content/condition-care-links";
 
 // Explicit opt-in for existing standalone service routes. Funding and regional
 // pages retain their shared layouts. Keep original data and interactions;
@@ -133,6 +135,24 @@ export function PremiumSupportCare({ service }: { service: keyof typeof pageData
           <FaqAccordion items={faqs} allowMultiple={false} className="care-faq" />
         </div>
       </section>
+
+      {service === "complex-care" && <ConditionCareLinks headingId="complex-care-condition-links" />}
+
+      {service === "personal-care" && (
+        <section className="care-section" aria-labelledby="personal-care-daily-living-title">
+          <div className="care-wrap">
+            <p className="care-eyebrow">Related support</p>
+            <div className="care-section-head">
+              <h2 id="personal-care-daily-living-title">{DAILY_LIVING_LINK.title}</h2>
+              <p>{DAILY_LIVING_LINK.description}</p>
+            </div>
+            <Link className="care-text-link" href={DAILY_LIVING_LINK.href}>
+              Read {DAILY_LIVING_LINK.title}
+              <ArrowRight aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+      )}
 
       {(data.relatedLinks?.length ?? 0) > 0 && <section className="care-section" aria-labelledby={`${service}-related-title`}>
         <div className="care-wrap">

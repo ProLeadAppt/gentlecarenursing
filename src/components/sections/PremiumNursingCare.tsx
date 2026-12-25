@@ -10,6 +10,8 @@ import { SERVICE_OVERVIEWS, mergeServiceFaqs } from "@/content/services-aeo";
 import { CTA_LINKS, SITE_LAST_UPDATED } from "@/lib/constants";
 import { getServiceSchema, getFaqSchema, getMedicalProcedureSchema } from "@/lib/schema";
 import { ServiceOverviewTable } from "./ServiceOverviewTable";
+import { NursingAnswerBlock } from "./NursingAnswerBlock";
+import { ConditionCareLinks } from "./ConditionCareLinks";
 
 // Existing service-layout wording, retained verbatim for this isolated route.
 const steps = [
@@ -72,6 +74,8 @@ export function PremiumNursingCare() {
 
       {data.evidence && <div className="care-evidence"><EvidencePanel {...data.evidence} /></div>}
 
+      <NursingAnswerBlock headingId="nursing-answers" variant="care" />
+
       <ServiceOverviewTable id="nursing-overview" table={SERVICE_OVERVIEWS["nursing-care"]} />
 
       <section id="nursing-support" className="care-section care-sage" aria-labelledby="nursing-support-title">
@@ -113,6 +117,8 @@ export function PremiumNursingCare() {
           <FaqAccordion items={faqs} allowMultiple={false} className="care-faq" />
         </div>
       </section>
+
+      <ConditionCareLinks headingId="nursing-condition-links" />
 
       {(data.relatedLinks?.length ?? 0) > 0 && <section className="care-section" aria-labelledby="nursing-related-title">
         <div className="care-wrap">

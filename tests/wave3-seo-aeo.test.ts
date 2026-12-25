@@ -36,6 +36,10 @@ const editedFiles = [
   "src/components/sections/PremiumSupportCare.tsx",
   "src/components/sections/ServiceOverviewTable.tsx",
   "src/content/services-aeo.ts",
+  "src/content/nursing-answers.ts",
+  "src/content/condition-care-links.ts",
+  "src/components/sections/NursingAnswerBlock.tsx",
+  "src/components/sections/ConditionCareLinks.tsx",
 ];
 const decode = (value: string) => value.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
 const render = (child: React.ReactNode) => renderToStaticMarkup(createElement(FormModalProvider, null, child));

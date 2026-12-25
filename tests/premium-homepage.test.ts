@@ -17,7 +17,7 @@ const hash = (path: string) => createHash("sha256").update(readFileSync(path)).d
 test("premium homepage has one h1, named sections and no nested main landmark", () => {
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
   assert.doesNotMatch(html, /<main\b/);
-  assert.equal((html.match(/<section\b/g) ?? []).length, 7);
+  assert.equal((html.match(/<section\b/g) ?? []).length, 9);
   for (const match of html.matchAll(/<section[^>]*aria-labelledby="([^"]+)"/g)) {
     assert.equal((html.match(new RegExp(`id="${match[1]}"`, "g")) ?? []).length, 1);
   }

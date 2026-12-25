@@ -10,6 +10,9 @@ import { FormModalProvider } from "../src/contexts/FormModalContext";
 import { NURSING_CARE_PAGE, SERVICES } from "../src/content/services";
 import { SERVICES_HUB_FAQS, mergeServiceFaqs } from "../src/content/services-aeo";
 import { GMB_SERVICES } from "../src/content/gmb-services";
+import { getConditionBySlug } from "../src/content/conditions";
+import { CONDITION_CARE_LINKS, DAILY_LIVING_LINK } from "../src/content/condition-care-links";
+import { NURSING_FACT_ANSWERS } from "../src/content/nursing-answers";
 
 const render = (child: React.ReactNode) => renderToStaticMarkup(createElement(FormModalProvider, null, child));
 const hub = render(createElement(PremiumServicesHub));
@@ -47,7 +50,13 @@ for (const [name, html] of [["services hub", hub], ["clinical nursing", nursing]
     assert.doesNotMatch(html, /opacity-0|line-clamp-/);
   });
   test(`${name} internal page destinations exist, no new media or remote embeds are added`, () => {
-    for (const href of links(html).filter(href => href.startsWith("/"))) assert.ok(existsSync(`src/app${href === "/" ? "" : href}/page.tsx`), href);
+    for (const href of links(html).filter(href => href.startsWith("/"))) {
+      const conditionSlug = /^\/conditions\/([^/]+)$/.exec(href)?.[1];
+      assert.ok(
+        existsSync(`src/app${href === "/" ? "" : href}/page.tsx`) || Boolean(conditionSlug && getConditionBySlug(conditionSlug) && existsSync("src/app/conditions/[condition]/page.tsx")),
+        href,
+      );
+    }
     assert.doesNotMatch(html, /<img\b|<video\b|<iframe\b/);
     assert.doesNotMatch(html, /AggregateRating|ReviewAction|data-analytics-action=/);
   });
@@ -72,6 +81,11 @@ test("hub keeps every core service and complete service-directory content with o
   assert.ok(copy.includes("For people arranging fee-for-service care. Contact the team to confirm suitable support, costs and availability."));
   assert.doesNotMatch(hub, /<form\b/);
   assert.equal((hub.match(/<button type="button"/g) ?? []).length, SERVICES_HUB_FAQS.length);
+  assert.ok(links(hub).includes(DAILY_LIVING_LINK.href));
+  for (const item of NURSING_FACT_ANSWERS) {
+    assert.ok(text(hub).includes(item.question), item.question);
+    assert.ok(text(hub).includes(item.answer), item.answer);
+  }
 });
 
 test("clinical page retains all data wording, audience entries, features, reasons and FAQs", () => {
@@ -101,7 +115,14 @@ test("clinical evidence values, reference destinations, limitation and schema ar
     if (item.limitations) assert.ok(text(nursing).includes(item.limitations));
   }
   assert.ok(text(nursing).includes("References provide general programme or service information, not provider-specific verification."));
-  assert.deepEqual(links(nursing).filter(href => !href.startsWith("#")).sort(), links(original).sort());
+  const nursingLinks = links(nursing).filter(href => !href.startsWith("#"));
+  for (const href of links(original).filter(href => !href.startsWith("#"))) assert.ok(nursingLinks.includes(href), href);
+  for (const link of CONDITION_CARE_LINKS) assert.ok(nursingLinks.includes(link.href), link.href);
+  assert.ok(nursingLinks.includes(DAILY_LIVING_LINK.href));
+  for (const item of NURSING_FACT_ANSWERS) {
+    assert.ok(text(nursing).includes(item.question), item.question);
+    assert.ok(text(nursing).includes(item.answer), item.answer);
+  }
   assert.match(nursing, /<table class="care-overview-table">/);
 });
 
