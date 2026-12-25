@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SimpleContactForm } from "@/components/forms/SimpleContactForm";
 import { CareNeedsGuide } from "@/components/sections/CareNeedsGuide";
+import { NursingAnswerBlock } from "@/components/sections/NursingAnswerBlock";
 import { HOMEPAGE_HERO, WHO_WE_SUPPORT, OUR_SERVICES, WHY_CHOOSE, HOMEPAGE_FAQS } from "@/content/homepage";
 import { SITE } from "@/lib/constants";
 
@@ -153,6 +154,8 @@ export default function HomePageContent() {
           </div>
         </div>
       </section>
+
+      <NursingAnswerBlock headingId="home-nursing-answers" variant="home" />
 
       <CareNeedsGuide />
 

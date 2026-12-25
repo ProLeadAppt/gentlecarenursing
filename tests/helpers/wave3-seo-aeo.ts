@@ -15,6 +15,10 @@ export const WAVE3_CHANGED = [
 export const WAVE3_ADDED = [
   "src/components/sections/ServiceOverviewTable.tsx",
   "src/content/services-aeo.ts",
+  "src/components/sections/NursingAnswerBlock.tsx",
+  "src/components/sections/ConditionCareLinks.tsx",
+  "src/content/nursing-answers.ts",
+  "src/content/condition-care-links.ts",
 ] as const;
 
 export function isWave3Changed(path: string) {

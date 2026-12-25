@@ -92,6 +92,11 @@
 .premium-care .care-overview-table thead th { color: var(--care-berry); font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 .premium-care .care-overview-table tbody th { color: var(--care-ink); font-family: var(--font-serif), Georgia, serif; font-size: 1.125rem; font-weight: 600; }
 .premium-care .care-overview-table td { color: var(--care-muted); }
+.premium-care .care-answers h2 { max-width: none; }
+.premium-care .care-answer-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-top: 1.75rem; }
+.premium-care .care-answer-item { border-top: 1px solid var(--care-rule); padding-top: 1.25rem; }
+.premium-care .care-answer-item h3 { font-size: 1.35rem; }
+.premium-care .care-answer-item p { margin-top: .75rem; max-width: 68ch; color: var(--care-muted); }
 .premium-care .care-faq { min-width: 0; }
 .premium-care .care-faq button { font-size: 1.125rem; min-height: 3.25rem; }
 .premium-care .care-faq button:active { background: var(--care-sage); }
@@ -135,7 +140,7 @@
   .premium-care h2 { font-size: 2.875rem; }
   .premium-care .care-section-head { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 2.5rem; margin-bottom: 2.75rem; }
   .premium-care .care-section-head h2 { max-width: 22ch; }
-  .premium-care .care-pathways, .premium-care .care-directory, .premium-care .care-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; row-gap: 2.5rem; }
+  .premium-care .care-pathways, .premium-care .care-directory, .premium-care .care-feature-grid, .premium-care .care-answer-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; row-gap: 2.5rem; }
   .premium-care .care-service-selection { grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: 2.5rem; }
   .premium-care .care-split, .premium-care .care-contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; }
   .premium-care .care-three-columns { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
@@ -157,7 +162,7 @@
   .premium-care .care-service-selection { gap: 4rem; }
   .premium-care .care-featured-service { padding: 2.5rem; }
   .premium-care .care-pathways { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .premium-care .care-directory, .premium-care .care-feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .premium-care .care-directory, .premium-care .care-feature-grid, .premium-care .care-answer-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .premium-care .care-split, .premium-care .care-contact-grid { gap: 5rem; }
   .premium-care .care-three-columns { gap: 3rem; }
   .premium-care .care-evidence h2 { font-size: 2.5rem; }

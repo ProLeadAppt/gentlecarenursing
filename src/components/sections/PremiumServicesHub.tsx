@@ -8,6 +8,8 @@ import { SERVICES_HUB_FAQS, SERVICES_HUB_LEAD, SERVICES_HUB_OVERVIEW } from "@/c
 import { getFaqSchema } from "@/lib/schema";
 import { FaqAccordion } from "./FaqAccordion";
 import { ServiceOverviewTable } from "./ServiceOverviewTable";
+import { NursingAnswerBlock } from "./NursingAnswerBlock";
+import { DAILY_LIVING_LINK } from "@/content/condition-care-links";
 
 const pathways = [
   { title: "NDIS support", href: "/ndis", body: "For participants, families, plan managers, and support coordinators needing in-home nursing, personal care, community access, or complex supports.", kicker: "For disability support plans" },
@@ -77,7 +79,23 @@ export function PremiumServicesHub() {
         </div>
       </section>
 
+      <NursingAnswerBlock headingId="care-nursing-answers" variant="care" />
+
       <ServiceOverviewTable id="care-overview" table={SERVICES_HUB_OVERVIEW} />
+
+      <section className="care-section" aria-labelledby="care-daily-living-title">
+        <div className="care-wrap">
+          <p className="care-eyebrow">Related support</p>
+          <div className="care-section-head">
+            <h2 id="care-daily-living-title">{DAILY_LIVING_LINK.title}</h2>
+            <p>{DAILY_LIVING_LINK.description}</p>
+          </div>
+          <Link className="care-text-link" href={DAILY_LIVING_LINK.href}>
+            Read {DAILY_LIVING_LINK.title}
+            <ArrowRight aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
 
       <section id="care-pathways" className="care-section" aria-labelledby="care-pathways-title">
         <div className="care-wrap">

@@ -13,6 +13,8 @@ import {
 } from "../src/content/services";
 import { mergeServiceFaqs } from "../src/content/services-aeo";
 import { getBlogPostBySlug } from "../src/content/blog";
+import { getConditionBySlug } from "../src/content/conditions";
+import { CONDITION_CARE_LINKS, DAILY_LIVING_LINK } from "../src/content/condition-care-links";
 import { CTA_REASSURANCE, SITE_LAST_UPDATED } from "../src/lib/constants";
 
 const render = (child: React.ReactNode) => renderToStaticMarkup(createElement(FormModalProvider, null, child));
@@ -58,12 +60,20 @@ for (const { service, data } of pages) {
     const faq = current.find(item => item["@type"] === "FAQPage");
     assert.deepEqual(faq.mainEntity.map((item: { name: string }) => item.name), mergeServiceFaqs(service, data.faqs).map(item => item.question));
     assert.match(html, /<table class="care-overview-table">/);
-    assert.deepEqual(links(html).filter(href => !href.startsWith("#")).sort(), links(original).sort());
-    for (const href of links(html).filter(href => href.startsWith("/"))) {
+    const currentLinks = links(html).filter(href => !href.startsWith("#"));
+    for (const href of links(original).filter(href => !href.startsWith("#"))) assert.ok(currentLinks.includes(href), href);
+    if (service === "complex-care") {
+      for (const link of CONDITION_CARE_LINKS) assert.ok(currentLinks.includes(link.href), link.href);
+      assert.ok(currentLinks.includes(DAILY_LIVING_LINK.href));
+    }
+    if (service === "personal-care") assert.ok(currentLinks.includes(DAILY_LIVING_LINK.href));
+    for (const href of currentLinks.filter(href => href.startsWith("/"))) {
       const staticRoute = existsSync(`src/app${href === "/" ? "" : href}/page.tsx`);
       const blogSlug = /^\/blog\/([^/]+)$/.exec(href)?.[1];
       const generatedBlogRoute = blogSlug && existsSync("src/app/blog/[slug]/page.tsx") && getBlogPostBySlug(blogSlug);
-      assert.ok(staticRoute || generatedBlogRoute, href);
+      const conditionSlug = /^\/conditions\/([^/]+)$/.exec(href)?.[1];
+      const generatedConditionRoute = Boolean(conditionSlug && getConditionBySlug(conditionSlug) && existsSync("src/app/conditions/[condition]/page.tsx"));
+      assert.ok(staticRoute || generatedBlogRoute || generatedConditionRoute, href);
     }
     assert.equal(data.image, undefined, "Existing service images need explicit presentation and parity coverage if introduced later");
     assert.doesNotMatch(html, /AggregateRating|ReviewAction|<img\b|<video\b|<iframe\b/);
