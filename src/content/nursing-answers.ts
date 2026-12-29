@@ -30,3 +30,17 @@ export const NURSING_FACT_ANSWERS: readonly NursingFactAnswer[] = [
       "Community nursing care in Sydney is nursing care in a person's home or local community, rather than on a hospital ward. Gentle Care Nursing Services takes enquiries for this care across Sydney. What is arranged depends on needs, funding and current availability.",
   },
 ];
+
+export const PRIVATE_NURSING_HOME_ANSWER: NursingFactAnswer = {
+  id: "private-nursing-at-home",
+  question: "What is private nursing at home?",
+  answer:
+    "Private nursing at home is nursing and personal care in a person's home that they pay for themselves, rather than through NDIS, DVA or aged care funding. Gentle Care Nursing Services provides this care across Sydney. Suitability, availability and costs are confirmed before care is arranged.",
+};
+
+export const POST_HOSPITAL_HOME_ANSWER: NursingFactAnswer = {
+  id: "post-hospital-nursing-at-home",
+  question: "What does post-hospital nursing at home involve?",
+  answer:
+    "Post-hospital nursing at home is nursing and personal care after a person leaves hospital, so support continues in the home. In Sydney, this can include wound care, medication support, observations and help with daily routines, depending on the discharge plan. Suitability, visit frequency and a start date are confirmed with the team before care is arranged.",
+};

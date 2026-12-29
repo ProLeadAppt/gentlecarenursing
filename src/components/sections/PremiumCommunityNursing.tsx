@@ -154,6 +154,20 @@ export function PremiumCommunityNursing() {
         </div>
       </section>
 
+      <section className="care-section" aria-labelledby="community-private-nursing-title">
+        <div className="care-wrap">
+          <p className="care-eyebrow">Private care</p>
+          <div className="care-section-head">
+            <h2 id="community-private-nursing-title">Private nursing at home</h2>
+            <p>Some people arrange nursing at home privately, rather than through NDIS, DVA or aged care funding. Costs and availability are confirmed before care is arranged.</p>
+          </div>
+          <Link className="care-text-link" href="/private-nursing">
+            private nursing at home
+            <ArrowRight aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+
       <section id="community-funding" className="care-section care-sage" aria-labelledby="community-funding-title">
         <div className="care-wrap">
           <p className="care-eyebrow">How care is funded</p>

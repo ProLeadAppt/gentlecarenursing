@@ -18,7 +18,7 @@ function linkTexts(html: string, href: string) {
 
 test("home exposes descriptive DVA and in-home clinical nursing links", () => {
   assert.deepEqual(linkTexts(home, "/dva"), ["DVA community nursing for eligible veterans", "Explore DVA community nursing"]);
-  assert.deepEqual(linkTexts(home, "/services/nursing-care"), ["Explore in-home clinical nursing"]);
+  assert.deepEqual(linkTexts(home, "/services/nursing-care"), ["Explore in-home clinical nursing", "Clinical nursing overview"]);
 });
 
 test("home keeps the existing inline hero CTA while exposing a direct referral form", () => {

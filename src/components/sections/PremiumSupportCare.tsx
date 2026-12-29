@@ -16,6 +16,7 @@ import { SERVICE_OVERVIEWS, mergeServiceFaqs } from "@/content/services-aeo";
 import { ServiceOverviewTable } from "./ServiceOverviewTable";
 import { ConditionCareLinks } from "./ConditionCareLinks";
 import { DAILY_LIVING_LINK } from "@/content/condition-care-links";
+import { POST_HOSPITAL_HOME_ANSWER } from "@/content/nursing-answers";
 
 // Explicit opt-in for existing standalone service routes. Funding and regional
 // pages retain their shared layouts. Keep original data and interactions;
@@ -71,6 +72,10 @@ export function PremiumSupportCare({ service }: { service: keyof typeof pageData
             <div>
               <p className="care-eyebrow">Personalised Clinical Care</p>
               <h1 id={`${service}-title`}>{data.title}</h1>
+              {service === "post-hospital-care" && <>
+                <h2 id="post-hospital-answer-title">{POST_HOSPITAL_HOME_ANSWER.question}</h2>
+                <p className="care-lead">{POST_HOSPITAL_HOME_ANSWER.answer}</p>
+              </>}
               <p className="care-lead">{data.intro}</p>
               <div className="care-actions">
                 <FormModalTrigger formType="contact" size="xl" variant="primary" className="care-button">{CTA_LINKS.requestCare.label}<ArrowRight aria-hidden="true" /></FormModalTrigger>
