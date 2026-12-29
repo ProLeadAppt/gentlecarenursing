@@ -32,7 +32,14 @@ export function FormModalTrigger({
   return (
     <button
       type="button"
-      onClick={() => openModal(formType, analyticsLocation)}
+      onClick={(event) => {
+        const label = (event.currentTarget.textContent ?? "").replace(/\s+/g, " ").trim();
+        if (formType === "contact" && /^request care\b/i.test(label)) {
+          openModal("contact", analyticsLocation, event.currentTarget, "homepage");
+          return;
+        }
+        openModal(formType, analyticsLocation);
+      }}
       className={cn(base, BUTTON_VARIANTS[variant], BUTTON_SIZES[size], className)}
     >
       {children}

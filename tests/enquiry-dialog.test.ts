@@ -6,8 +6,9 @@ import { enquiryDialogKind } from "../src/lib/enquiry-dialog";
 test("Request Care links to the enquiry form or #get-in-touch open the dialog", () => {
   assert.equal(enquiryDialogKind("https://gentlecarenursing.com.au/#get-in-touch", "Request Care"), "homepage");
   assert.equal(enquiryDialogKind("/#get-in-touch", "Request Care"), "homepage");
-  assert.equal(enquiryDialogKind("/referral", "Request Care"), "contact");
-  assert.equal(enquiryDialogKind("/contact", "Request Care in Inner West"), "contact");
+  assert.equal(enquiryDialogKind("/referral", "Request Care"), "homepage");
+  assert.equal(enquiryDialogKind("/contact", "Request Care in Inner West"), "homepage");
+  assert.equal(enquiryDialogKind("/#get-in-touch", "Request care"), "homepage");
 });
 
 test("Make a Referral and unrelated links stay on their existing destinations", () => {
@@ -15,6 +16,9 @@ test("Make a Referral and unrelated links stay on their existing destinations", 
   assert.equal(enquiryDialogKind("/referral", "Referral form"), null);
   assert.equal(enquiryDialogKind("/areas", "Request Care"), null);
   assert.equal(enquiryDialogKind("#get-in-touch", "Send an enquiry"), null);
+  assert.equal(enquiryDialogKind("/contact", "Get in Touch"), null);
+  assert.equal(enquiryDialogKind("/contact", "Contact Us"), null);
+  assert.equal(enquiryDialogKind("/referral", "Explore Request Care / Referral"), null);
 });
 
 test("homepage Request Care stays a real #get-in-touch link and the page keeps one enquiry form", () => {
