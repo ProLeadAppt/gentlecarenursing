@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllAreaSlugs } from "@/content/areas-content";
-import { getAllBlogPosts } from "@/content/blog";
+import { getAllBlogPosts, getBlogDateModified } from "@/content/blog";
 import { SERVICE_REGION_PAGES } from "@/content/service-regions";
 import { SUBURBS } from "@/content/suburbs";
 import { CONDITIONS } from "@/content/conditions";
@@ -102,7 +102,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
 
   for (const post of getAllBlogPosts()) {
-    const dateString = post.updatedAt ?? post.publishedAt;
+    const dateString = getBlogDateModified(post);
     const lastMod = new Date(dateString);
     entries.push({
       url: `${BASE_URL}/blog/${post.slug}`,

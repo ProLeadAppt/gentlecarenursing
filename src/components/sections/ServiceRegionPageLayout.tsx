@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import type { ServiceRegionPageData } from "@/content/service-regions";
 import { SERVICES as SERVICE_REGION_SERVICES } from "@/content/service-regions";
+import { AreaSiblingServices } from "./AreaSiblingServices";
 
 interface Props {
   data: ServiceRegionPageData;
@@ -448,6 +449,12 @@ export function ServiceRegionPageLayout({ data }: Props) {
           </div>
         </Container>
       </Section>
+
+      <AreaSiblingServices
+        serviceSlug={service.slug}
+        regionSlug={region.slug}
+        regionName={region.region}
+      />
 
       <div className="region-cta">
         <ServiceCtaWithModal

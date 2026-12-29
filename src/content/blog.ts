@@ -25,6 +25,7 @@ export interface BlogPost {
   category: BlogCategory;
   author: BlogAuthor;
   publishedAt: string;
+  /** Last content change date from git history. Falls back to publishedAt. */
   updatedAt?: string;
   readingTimeMinutes: number;
   featuredImageSrc?: string;
@@ -99,7 +100,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "ndis",
     author: DEFAULT_AUTHOR,
     publishedAt: "2025-11-15",
-    updatedAt: "2026-12-14",
+    updatedAt: "2026-06-10",
     readingTimeMinutes: 5,
     tags: ["NDIS", "in-home nursing", "funding", "support coordination"],
     relatedSlugs: ["choosing-the-right-home-care-provider", "what-families-should-know-about-aged-care"],
@@ -147,7 +148,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "family-carers",
     author: DEFAULT_AUTHOR,
     publishedAt: "2025-10-08",
-    updatedAt: "2026-12-14",
+    updatedAt: "2026-11-05",
     readingTimeMinutes: 4,
     tags: ["home care", "choosing a provider", "Sydney", "family carers"],
     relatedSlugs: ["understanding-ndis-in-home-nursing", "supporting-a-loved-one-after-hospital"],
@@ -195,7 +196,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "aged-care",
     author: DEFAULT_AUTHOR,
     publishedAt: "2025-09-20",
-    updatedAt: "2026-12-14",
+    updatedAt: "2026-04-28",
     readingTimeMinutes: 5,
     tags: ["aged care", "Support at Home", "Sydney"],
     relatedSlugs: ["choosing-the-right-home-care-provider", "tips-for-family-carers-avoiding-burnout"],
@@ -244,7 +245,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "clinical",
     author: DEFAULT_AUTHOR,
     publishedAt: "2025-08-12",
-    updatedAt: "2026-12-14",
+    updatedAt: "2026-12-04",
     readingTimeMinutes: 5,
     tags: ["post-hospital care", "discharge planning", "family support", "recovery"],
     relatedSlugs: ["choosing-the-right-home-care-provider", "tips-for-family-carers-avoiding-burnout"],
@@ -285,7 +286,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "family-carers",
     author: DEFAULT_AUTHOR,
     publishedAt: "2025-07-05",
-    updatedAt: "2026-12-14",
+    updatedAt: "2026-12-04",
     readingTimeMinutes: 4,
     tags: ["carer burnout", "family carers", "respite care", "self-care"],
     relatedSlugs: ["what-families-should-know-about-aged-care", "choosing-the-right-home-care-provider"],
@@ -311,19 +312,22 @@ export function getAllBlogCategories(): BlogCategory[] {
   return Array.from(categories);
 }
 
+export function getBlogDateModified(post: Pick<BlogPost, "publishedAt" | "updatedAt">): string {
+  return post.updatedAt ?? post.publishedAt;
+}
+
 export function getRelatedPosts(currentSlug: string, limit = 3): BlogPost[] {
   const current = getBlogPostBySlug(currentSlug);
   if (!current) return [];
 
-  if (current.relatedSlugs?.length) {
-    const related = current.relatedSlugs
-      .map((s) => getBlogPostBySlug(s))
-      .filter((p): p is BlogPost => !!p)
-      .slice(0, limit);
-    if (related.length >= limit) return related;
-  }
-
-  return getAllBlogPosts()
-    .filter((p) => p.slug !== currentSlug)
+  const related = (current.relatedSlugs ?? [])
+    .map((s) => getBlogPostBySlug(s))
+    .filter((p): p is BlogPost => !!p)
     .slice(0, limit);
+
+  if (related.length >= limit) return related;
+
+  const seen = new Set([currentSlug, ...related.map((post) => post.slug)]);
+  const extras = getAllBlogPosts().filter((post) => !seen.has(post.slug));
+  return [...related, ...extras].slice(0, limit);
 }

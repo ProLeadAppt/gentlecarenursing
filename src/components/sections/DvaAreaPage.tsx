@@ -5,6 +5,8 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { FormModalTrigger } from "@/components/ui/FormModalTrigger";
 import { SITE } from "@/lib/constants";
 import { DVA_AREA_PAGES, DVA_COMMUNITY_NURSING_URL, DVA_PANEL_URL, type RewrittenDvaAreaSlug } from "@/content/dva-pages";
+import { AreaSiblingServices } from "@/components/sections/AreaSiblingServices";
+import { getRegionBySlug } from "@/content/service-regions";
 
 function PanelLink() {
   return (
@@ -66,6 +68,7 @@ function FaqAnswer({ slug, id, answer }: { slug: RewrittenDvaAreaSlug; id: strin
 
 export function DvaAreaPage({ slug }: { slug: RewrittenDvaAreaSlug }) {
   const page = DVA_AREA_PAGES[slug];
+  const regionName = getRegionBySlug(slug)?.region ?? slug;
   const suburbLine = `${page.suburbs.slice(0, -1).join(", ")} and ${page.suburbs[page.suburbs.length - 1]}.`;
 
   return (
@@ -179,6 +182,13 @@ export function DvaAreaPage({ slug }: { slug: RewrittenDvaAreaSlug }) {
           </ul>
         </div>
       </section>
+
+      <AreaSiblingServices
+        serviceSlug="dva-community-nursing"
+        regionSlug={slug}
+        regionName={regionName}
+        variant="dva"
+      />
     </div>
   );
 }

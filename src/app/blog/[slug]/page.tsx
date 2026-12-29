@@ -4,7 +4,7 @@ import { createMetadata } from "@/lib/metadata";
 import { INTEGRATIONS } from "@/config/integrations";
 import { getArticleSchema } from "@/lib/schema";
 import { BlogPostLayout } from "@/components/sections/BlogPostLayout";
-import { getAllBlogPosts, getBlogPostBySlug } from "@/content/blog";
+import { getAllBlogPosts, getBlogDateModified, getBlogPostBySlug } from "@/content/blog";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -27,11 +27,16 @@ export async function generateMetadata({ params }: Props) {
   const post = getBlogPostBySlug(slug);
   if (!post) return {};
 
+  const dateModified = getBlogDateModified(post);
+
   return createMetadata({
     title: META_TITLES[slug] ?? post.title,
     description: post.excerpt,
     canonical: `${INTEGRATIONS.siteUrl}/blog/${slug}`,
     openGraph: {
+      type: "article",
+      publishedTime: post.publishedAt,
+      modifiedTime: dateModified,
       images: [{ url: `${INTEGRATIONS.siteUrl}/blog/${slug}/opengraph-image`, width: 1200, height: 630, alt: post.title }],
     },
   });
@@ -49,7 +54,7 @@ export default async function BlogPostPage({ params }: Props) {
     title: post.title,
     excerpt: post.excerpt,
     publishedAt: post.publishedAt,
-    updatedAt: post.updatedAt,
+    updatedAt: getBlogDateModified(post),
     author: post.author,
     featuredImageSrc: post.featuredImageSrc,
     url: `${siteUrl}/blog/${post.slug}`,

@@ -9,6 +9,9 @@
 [[plugins]]
   package = "@netlify/plugin-nextjs"
 
+[[plugins]]
+  package = "/plugins/preserve-previous-static"
+
 [[headers]]
   for = "/*"
   [headers.values]
