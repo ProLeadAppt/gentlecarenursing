@@ -146,15 +146,6 @@ export default function HomePageContent() {
         </div>
       </section>
 
-      <section className="premium-section" aria-labelledby="home-areas-title">
-        <div className="premium-wrap">
-          <p className="premium-eyebrow">Where we visit</p>
-          <h2 id="home-areas-title">Areas we serve</h2>
-          <p className="premium-intro">We support clients at home across the Lower North Shore, Hunters Hill and surrounding areas, the Inner West, and the Eastern Suburbs.</p>
-          <Link className="premium-text-link" href="/areas">See the suburbs we cover<ArrowUpRight aria-hidden="true" /></Link>
-        </div>
-      </section>
-
       <section className="premium-section" aria-labelledby="home-faq-title">
         <div className="premium-wrap">
           <p className="premium-eyebrow">Questions</p>

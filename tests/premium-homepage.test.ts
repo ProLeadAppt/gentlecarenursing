@@ -17,7 +17,7 @@ const hash = (path: string) => createHash("sha256").update(readFileSync(path)).d
 test("premium homepage has one h1, named sections and no nested main landmark", () => {
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
   assert.doesNotMatch(html, /<main\b/);
-  assert.equal((html.match(/<section\b/g) ?? []).length, 8);
+  assert.equal((html.match(/<section\b/g) ?? []).length, 7);
   for (const match of html.matchAll(/<section[^>]*aria-labelledby="([^"]+)"/g)) {
     assert.equal((html.match(new RegExp(`id="${match[1]}"`, "g")) ?? []).length, 1);
   }
@@ -53,7 +53,9 @@ test("one audience gateway retains full caveats and existing private-care route"
   assert.equal(WHO_WE_SUPPORT.items[3].href, "/private-nursing");
   assert.match(readFileSync("src/content/services.ts", "utf8"), /Private nursing at home is nursing and personal care in a person's home that they pay for themselves/);
   for (const item of OUR_SERVICES.items) assert.ok(html.includes(`href="${item.href}"`));
-  for (const href of ["/services", "/areas", "/faq", "/referrers", "/referral"]) assert.ok(html.includes(`href="${href}"`));
+  for (const href of ["/services", "/faq", "/referrers", "/referral"]) assert.ok(html.includes(`href="${href}"`));
+  assert.doesNotMatch(html, /href="\/areas"/);
+  assert.match(readFileSync("src/components/layout/Footer.tsx", "utf8"), /href: "\/areas"/);
   assert.doesNotMatch(html, /Care-Needs Guide|Not sure which page fits your situation|Plain answers/);
 });
 

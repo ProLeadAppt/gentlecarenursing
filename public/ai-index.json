@@ -10,7 +10,7 @@
     "officeHoursPlace": "North Strathfield office",
     "email": "info@gentlecarenursing.com.au",
     "address": "Level 1/5 George St, North Strathfield NSW 2137, Australia",
-    "areaServed": ["Sydney", "Lower North Shore", "Hunters Hill and surrounding areas", "Inner West", "Eastern Suburbs", "New South Wales", "Australia"],
+    "areaServed": ["Sydney", "Lower North Shore", "Hunters Hill and surrounding areas", "Inner West", "Eastern Suburbs", "Randwick", "Bondi", "Sydney CBD", "Surry Hills", "Ashfield", "Homebush", "Croydon", "New South Wales", "Australia"],
     "sameAsSource": "See Organization JSON-LD on the website for current social/profile URLs."
   },
   "credentials": [
@@ -46,7 +46,14 @@
     { "name": "Lower North Shore", "url": "https://gentlecarenursing.com.au/areas/north-shore" },
     { "name": "Hunters Hill and surrounding areas", "url": "https://gentlecarenursing.com.au/areas/hunters-hill-and-surrounds" },
     { "name": "Inner West", "url": "https://gentlecarenursing.com.au/areas/inner-west" },
-    { "name": "Eastern Suburbs", "url": "https://gentlecarenursing.com.au/areas/sydney-cbd-east" }
+    { "name": "Eastern Suburbs", "url": "https://gentlecarenursing.com.au/areas/sydney-cbd-east" },
+    { "name": "Randwick", "url": "https://gentlecarenursing.com.au/suburbs/randwick" },
+    { "name": "Bondi", "url": "https://gentlecarenursing.com.au/suburbs/bondi" },
+    { "name": "Sydney CBD", "url": "https://gentlecarenursing.com.au/suburbs/sydney-cbd" },
+    { "name": "Surry Hills", "url": "https://gentlecarenursing.com.au/areas/sydney-cbd-east" },
+    { "name": "Ashfield", "url": "https://gentlecarenursing.com.au/areas/inner-west" },
+    { "name": "Homebush", "url": "https://gentlecarenursing.com.au/areas/inner-west" },
+    { "name": "Croydon", "url": "https://gentlecarenursing.com.au/areas/inner-west" }
   ],
   "fundingTypes": ["NDIS", "DVA Community Nursing", "Support at Home", "CHSP", "private fee-for-service"],
   "audiences": ["families", "NDIS participants", "eligible veterans", "older Australians", "private clients", "support coordinators", "plan managers", "hospital discharge planners", "GPs", "allied health professionals"],

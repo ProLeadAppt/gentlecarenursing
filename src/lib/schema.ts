@@ -43,6 +43,7 @@ export function getLocalBusinessSchema() {
   const areaServed = [
     { "@type": "City" as const, name: "Sydney", containedInPlace: { "@type": "State", name: "New South Wales" } },
     ...AREAS_SERVED.map((area) => ({ "@type": "Place" as const, name: area.region })),
+    ...["Randwick", "Bondi", "Sydney CBD", "Surry Hills", "Ashfield", "Homebush", "Croydon"].map((name) => ({ "@type": "Place" as const, name })),
     { "@type": "State" as const, name: "New South Wales" },
     { "@type": "Country" as const, name: "Australia" },
   ];

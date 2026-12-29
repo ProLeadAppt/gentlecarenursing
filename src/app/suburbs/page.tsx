@@ -10,7 +10,6 @@ import { INTEGRATIONS } from "@/config/integrations";
 import { getBreadcrumbListSchema } from "@/lib/schema";
 import { SUBURBS } from "@/content/suburbs";
 import { AREAS_SERVED } from "@/content/areas-served";
-import { NEARBY_SUBURB_PAGE_SLUGS } from "@/content/nearby-suburbs";
 import { ArrowRight, MapPin } from "lucide-react";
 
 const canonical = `${INTEGRATIONS.siteUrl}/suburbs`;
@@ -20,7 +19,7 @@ export const dynamic = "force-static";
 export const metadata = createMetadata({
   title: "Sydney Suburbs We Serve",
   description:
-    "Suburb pages for in-home nursing across the Lower North Shore, Inner West and nearby suburbs kept for now. NDIS, DVA, aged care and private care.",
+    "Suburb pages for in-home nursing across the Lower North Shore, Inner West and Eastern Suburbs. NDIS, DVA, aged care and private care.",
   canonical,
 });
 
@@ -29,8 +28,6 @@ const breadcrumbItems = [
   { name: "Suburbs", item: "/suburbs" },
 ];
 
-const nearbyPages = SUBURBS.filter((s) => (NEARBY_SUBURB_PAGE_SLUGS as readonly string[]).includes(s.slug));
-const servedPages = SUBURBS.filter((s) => !(NEARBY_SUBURB_PAGE_SLUGS as readonly string[]).includes(s.slug));
 
 export default function SuburbsIndexPage() {
   const schemas = [
@@ -92,7 +89,7 @@ export default function SuburbsIndexPage() {
       <Section size="md" variant="default" className="discovery-directory">
         <Container size="md" className="space-y-10">
           {AREAS_SERVED.map((area) => {
-            const suburbsInRegion = servedPages.filter((s) => s.region === area.region || (area.slug === "inner-west" && s.region === "Inner West"));
+            const suburbsInRegion = SUBURBS.filter((s) => s.region === area.region);
             if (suburbsInRegion.length === 0) return null;
             return (
               <section
@@ -130,39 +127,6 @@ export default function SuburbsIndexPage() {
             );
           })}
 
-          {nearbyPages.length > 0 ? (
-            <section id="nearby-suburbs-pending-client" className="discovery-region scroll-mt-24">
-              <Heading
-                level="h2"
-                as="h2"
-                className="text-xl sm:text-2xl font-bold font-[family-name:var(--font-serif)] mb-4"
-              >
-                Nearby suburb pages kept for now
-              </Heading>
-              <p className="mb-4 max-w-3xl text-base leading-relaxed text-muted-foreground">
-                These pages stay published while the client confirms whether Randwick, Bondi and Sydney CBD should remain. They are listed here so the pages stay reachable.
-              </p>
-              <div className="discovery-suburb-grid grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {nearbyPages.map((s) => (
-                  <Link
-                    key={s.slug}
-                    href={`/suburbs/${s.slug}`}
-                    className="discovery-suburb-card group flex items-center justify-between rounded-xl border border-border/60 bg-card/40 px-4 py-3 transition hover:border-primary/40 hover:bg-card/70"
-                  >
-                    <span>
-                      <span className="block text-sm font-semibold text-foreground">
-                        {s.name}
-                      </span>
-                      <span className="block text-xs text-muted-foreground">
-                        {s.lga}
-                      </span>
-                    </span>
-                    <ArrowRight className="h-4 w-4 text-primary group-hover:translate-x-0.5 transition-transform" />
-                  </Link>
-                ))}
-              </div>
-            </section>
-          ) : null}
         </Container>
       </Section>
 

@@ -57,7 +57,7 @@ const LOCAL_COPY: Record<string, Pick<AreaContent, "headline" | "body" | "exampl
     headline:
       "Gentle Care Nursing Services provides in-home nursing and personal care in the Inner West, including Strathfield, Concord and Burwood. Call 1300 004 267 to enquire.",
     body:
-      "This Inner West region covers North Strathfield, Strathfield, Concord, Burwood, Rhodes, Five Dock, Drummoyne, Abbotsford and Balmain. The office is in North Strathfield, which sits beside Strathfield and is not the same suburb. Concord Hospital is on Hospital Road in Concord. The Strathfield and Concord pages also name Royal Prince Alfred Hospital (RPA). Strathfield Council, the City of Canada Bay and Burwood Council are the councils for the suburbs that have their own pages. A hospital name is local context only. It is not a partnership or a referral arrangement. Pages to open next: North Strathfield, Strathfield, Concord, Concord West and Burwood.",
+      "This Inner West region covers North Strathfield, Strathfield, Concord, Burwood, Ashfield, Homebush, Croydon, Rhodes, Five Dock, Drummoyne, Abbotsford and Balmain. Ashfield, Homebush and Croydon are served suburbs and do not have separate suburb pages. The office is in North Strathfield, which sits beside Strathfield and is not the same suburb. Concord Hospital is on Hospital Road in Concord. The Strathfield and Concord pages also name Royal Prince Alfred Hospital (RPA). Strathfield Council, the City of Canada Bay and Burwood Council are the councils for the suburbs that have their own pages. A hospital name is local context only. It is not a partnership or a referral arrangement. Pages to open next: North Strathfield, Strathfield, Concord, Concord West and Burwood.",
     examples: [
       "A family in Concord arranging nursing at home after a stay at Concord Hospital, once the treating team has set out the follow-up care.",
       "An NDIS participant in Burwood who needs personal care in a unit. Stairs or lift access can be included in the enquiry so the team can plan the conversation.",
@@ -68,7 +68,7 @@ const LOCAL_COPY: Record<string, Pick<AreaContent, "headline" | "body" | "exampl
     headline:
       "In-home nursing for the Eastern Suburbs, including Double Bay, Rose Bay, Woollahra, Paddington and Bondi Junction.",
     body:
-      "The Eastern Suburbs group covers Double Bay, Edgecliff, Rose Bay, Vaucluse, Bellevue Hill, Woollahra, Paddington and Bondi Junction. Nearby suburb pages for Bondi, Randwick and Sydney CBD stay published for now and are listed separately on the suburbs index. Hospital names on those nearby pages are local context only. They are not a claim of a partnership with Gentle Care Nursing Services.",
+      "The Eastern Suburbs group covers Double Bay, Edgecliff, Rose Bay, Vaucluse, Bellevue Hill, Woollahra, Paddington, Bondi Junction, Randwick, Bondi, Sydney CBD and Surry Hills. Randwick, Bondi and Sydney CBD have suburb pages. Surry Hills is a served suburb and does not have a separate suburb page. Hospital names on those suburb pages are local context only. They are not a claim of a partnership with Gentle Care Nursing Services.",
     examples: [
       "A family in Woollahra or Paddington asking about nursing visits at home.",
       "A person in Double Bay or Rose Bay who wants personal care while remaining in their own home.",

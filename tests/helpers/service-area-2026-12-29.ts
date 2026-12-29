@@ -36,7 +36,6 @@ export const SERVICE_AREA_CHANGED = [
 ] as const;
 
 export const SERVICE_AREA_ADDED = [
-  "src/content/nearby-suburbs.ts",
   "src/content/out-of-area-redirects.ts",
   "src/components/forms/HomepageEnquiryForm.tsx",
   "src/lib/enquiry-dialog.ts",

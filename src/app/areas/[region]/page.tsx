@@ -285,6 +285,13 @@ export default async function AreaRegionPage({ params }: Props) {
                   <li><Link href="/suburbs/burwood" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Burwood</Link></li>
                 </>
               ) : null}
+              {area.slug === "sydney-cbd-east" ? (
+                <>
+                  <li><Link href="/suburbs/randwick" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Randwick</Link></li>
+                  <li><Link href="/suburbs/bondi" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Bondi</Link></li>
+                  <li><Link href="/suburbs/sydney-cbd" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Sydney CBD</Link></li>
+                </>
+              ) : null}
               {area.slug === "north-shore" ? (
                 <>
                   <li><Link href="/suburbs/chatswood" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Chatswood</Link></li>

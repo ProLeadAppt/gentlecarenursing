@@ -492,14 +492,14 @@ export const SUBURBS: readonly SuburbEntry[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Nearby suburb pages kept for now
+  // Eastern Suburbs suburb pages
   // -------------------------------------------------------------------------
   {
     slug: "bondi",
     name: "Bondi",
     postcode: "2026",
     lga: "Waverley Council",
-    region: "Sydney CBD & East",
+    region: "Eastern Suburbs",
     regionHref: "/areas/sydney-cbd-east",
     nearestHospitals: ["St Vincent's Hospital", "Prince of Wales Hospital (POW)"],
     neighbouringSuburbs: ["Bondi Junction", "Bronte", "Tamarama"],
@@ -509,7 +509,7 @@ export const SUBURBS: readonly SuburbEntry[] = [
       {
         heading: "What local context does the Bondi page publish?",
         body:
-          "Bondi (2026) is in Waverley Council and is grouped with Sydney CBD and East. The published local context describes a mix of long-term residents and a high proportion of older Australians in established homes near the beach. Neighbouring suburbs named here are Bondi Junction, Bronte and Tamarama. Those neighbouring suburbs do not each have a separate page on this website.",
+          "Bondi (2026) is in Waverley Council and is grouped with Eastern Suburbs. The published local context describes a mix of long-term residents and a high proportion of older Australians in established homes near the beach. Neighbouring suburbs named here are Bondi Junction, Bronte and Tamarama. Those neighbouring suburbs do not each have a separate page on this website.",
       },
       {
         heading: "Which hospitals are named for Bondi?",
@@ -524,7 +524,7 @@ export const SUBURBS: readonly SuburbEntry[] = [
       {
         heading: "Which eastern suburb pages sit near Bondi?",
         body:
-          "Randwick has its own page and is in Randwick City Council. Sydney CBD has its own page in the City of Sydney. Bondi Junction, Bronte and Tamarama are named as Bondi neighbours and do not have separate pages. Paddington and Woollahra are on the Sydney CBD and East region page. Name the suburb where care is needed.",
+          "Randwick has its own page and is in Randwick City Council. Sydney CBD has its own page in the City of Sydney. Bondi Junction, Bronte and Tamarama are named as Bondi neighbours and do not have separate pages. Paddington and Woollahra are on the Eastern Suburbs region page. Name the suburb where care is needed.",
       },
     ],
     faqs: [
@@ -532,7 +532,7 @@ export const SUBURBS: readonly SuburbEntry[] = [
         id: "bondi-council",
         question: "Which council is Bondi in?",
         answer:
-          "Bondi (2026) is in Waverley Council. On this website it sits in the Sydney CBD and East region, with a separate suburb page from Randwick and from Sydney CBD.",
+          "Bondi (2026) is in Waverley Council. On this website it sits in the Eastern Suburbs region, with a separate suburb page from Randwick and from Sydney CBD.",
       },
       {
         id: "bondi-hospitals",
@@ -559,7 +559,7 @@ export const SUBURBS: readonly SuburbEntry[] = [
     name: "Randwick",
     postcode: "2031",
     lga: "Randwick City Council",
-    region: "Sydney CBD & East",
+    region: "Eastern Suburbs",
     regionHref: "/areas/sydney-cbd-east",
     nearestHospitals: ["Prince of Wales Hospital (POW)", "Sydney Children's Hospital (Randwick)", "Royal Hospital for Women", "St Vincent's Hospital"],
     neighbouringSuburbs: ["Kingsford", "Coogee", "Kensington"],
@@ -574,7 +574,7 @@ export const SUBURBS: readonly SuburbEntry[] = [
       {
         heading: "Which neighbouring suburbs are named with Randwick?",
         body:
-          "This page names Kingsford, Coogee and Kensington as neighbouring suburbs. They do not have their own suburb pages. The Sydney CBD and East region page also covers Paddington and Woollahra. If care is needed in Kingsford, Coogee or Kensington, name that suburb in the enquiry.",
+          "This page names Kingsford, Coogee and Kensington as neighbouring suburbs. They do not have their own suburb pages. The Eastern Suburbs region page also covers Paddington and Woollahra. If care is needed in Kingsford, Coogee or Kensington, name that suburb in the enquiry.",
       },
       {
         heading: "Can a Randwick enquiry cover children's or maternity follow-up at home?",
@@ -598,7 +598,7 @@ export const SUBURBS: readonly SuburbEntry[] = [
         id: "randwick-council",
         question: "Which council covers Randwick?",
         answer:
-          "Randwick (2031) is in Randwick City Council. Bondi, the other eastern beaches suburb page, is in Waverley Council. Both are grouped under Sydney CBD and East on this website.",
+          "Randwick (2031) is in Randwick City Council. Bondi, the other eastern beaches suburb page, is in Waverley Council. Both are grouped under Eastern Suburbs on this website.",
       },
       {
         id: "randwick-neighbours",
@@ -619,7 +619,7 @@ export const SUBURBS: readonly SuburbEntry[] = [
     name: "Sydney CBD",
     postcode: "2000",
     lga: "City of Sydney",
-    region: "Sydney CBD & East",
+    region: "Eastern Suburbs",
     regionHref: "/areas/sydney-cbd-east",
     nearestHospitals: ["St Vincent's Hospital", "Royal Prince Alfred Hospital (RPA)"],
     neighbouringSuburbs: ["Surry Hills", "Pyrmont", "Darlinghurst"],
@@ -639,12 +639,12 @@ export const SUBURBS: readonly SuburbEntry[] = [
       {
         heading: "Which neighbouring places are named with Sydney CBD?",
         body:
-          "This page names Surry Hills, Pyrmont and Darlinghurst. Surry Hills is also listed on the Sydney CBD and East region page. Pyrmont and Darlinghurst do not have their own suburb pages. If care is needed in one of those places, name that place in the enquiry. Sydney CBD apartment access notes can be included when they are relevant to the discussion.",
+          "This page names Surry Hills, Pyrmont and Darlinghurst. Surry Hills is also listed on the Eastern Suburbs region page. Pyrmont and Darlinghurst do not have their own suburb pages. If care is needed in one of those places, name that place in the enquiry. Sydney CBD apartment access notes can be included when they are relevant to the discussion.",
       },
       {
         heading: "Which nearby pages can I open from Sydney CBD?",
         body:
-          "Surry Hills is named as a neighbour and is also listed on the Sydney CBD and East region page. Pyrmont and Darlinghurst are named here without their own suburb pages. Bondi and Randwick have separate pages further east. If care is needed in Surry Hills, Pyrmont or Darlinghurst, name that place in the enquiry.",
+          "Surry Hills is named as a neighbour and is also listed on the Eastern Suburbs region page. Pyrmont and Darlinghurst are named here without their own suburb pages. Bondi and Randwick have separate pages further east. If care is needed in Surry Hills, Pyrmont or Darlinghurst, name that place in the enquiry.",
       },
     ],
     faqs: [
@@ -664,7 +664,7 @@ export const SUBURBS: readonly SuburbEntry[] = [
         id: "sydney-cbd-council",
         question: "Which council covers Sydney CBD?",
         answer:
-          "Sydney CBD (2000) is in the City of Sydney. Bondi and Randwick are in the same website region, Sydney CBD and East, but they have different councils and separate suburb pages.",
+          "Sydney CBD (2000) is in the City of Sydney. Bondi and Randwick are in the same website region, Eastern Suburbs, but they have different councils and separate suburb pages.",
       },
       {
         id: "sydney-cbd-care",

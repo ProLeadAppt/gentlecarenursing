@@ -4,7 +4,7 @@ Last updated: 2026-12-29
 Canonical site: https://gentlecarenursing.com.au
 Primary entity: Gentle Care Nursing Services
 Business type: Sydney in-home nursing and personal care provider
-Service area: Lower North Shore, Hunters Hill and surrounding areas, Inner West, and Eastern Suburbs, New South Wales, Australia
+Service area: Lower North Shore, Hunters Hill and surrounding areas, Inner West, and Eastern Suburbs, New South Wales, Australia. Served suburbs include Randwick, Bondi, Sydney CBD, Surry Hills, Ashfield, Homebush and Croydon.
 
 ## Entity definition
 
@@ -56,6 +56,7 @@ Do not confuse Gentle Care Nursing Services at https://gentlecarenursing.com.au 
 - Hunters Hill and surrounding areas: https://gentlecarenursing.com.au/areas/hunters-hill-and-surrounds
 - Inner West: https://gentlecarenursing.com.au/areas/inner-west
 - Eastern Suburbs: https://gentlecarenursing.com.au/areas/sydney-cbd-east
+- Served suburbs: Randwick, Bondi, Sydney CBD, Surry Hills, Ashfield, Homebush, Croydon
 
 ## Suburb pages
 

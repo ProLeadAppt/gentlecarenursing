@@ -99,10 +99,10 @@ test("conditions: every condition, schema item and both original ordinary CTA li
   assert.equal(schemas[0][1].hasPart.length, CONDITIONS.length);
 });
 test("suburbs: original regional grouping, anchor IDs and every suburb destination remain exact", () => {
-  const nearby = SUBURBS.filter(s => ["bondi", "randwick", "sydney-cbd"].includes(s.slug));
-  assert.deepEqual(links(renders.suburbs), ["/", ...["chatswood", "mosman", "north-strathfield", "concord-west", "strathfield", "concord", "burwood"].map(slug => `/suburbs/${slug}`), ...nearby.map(s => `/suburbs/${s.slug}`), "/referral", "/areas"]);
+  assert.deepEqual(links(renders.suburbs), ["/", ...["chatswood", "mosman", "north-strathfield", "concord-west", "strathfield", "concord", "burwood", "bondi", "randwick", "sydney-cbd"].map(slug => `/suburbs/${slug}`), "/referral", "/areas"]);
   assert.equal((renders.suburbs.match(/discovery-suburb-card /g) ?? []).length, SUBURBS.length);
-  for (const slug of ["inner-west", "north-shore", "nearby-suburbs-pending-client"]) assert.ok(renders.suburbs.includes(`id="${slug}"`));
+  for (const slug of ["inner-west", "north-shore", "sydney-cbd-east"]) assert.ok(renders.suburbs.includes(`id="${slug}"`));
+  assert.doesNotMatch(renders.suburbs, /kept for now|nearby-suburbs-pending-client/);
 });
 test("blog: all posts, original category controls, pathway links and ordering remain intact", () => {
   const posts = getAllBlogPosts(); const categories = getAllBlogCategories();

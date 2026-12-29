@@ -9,7 +9,6 @@ import { AREAS_SERVED } from "../src/content/areas-served";
 import { HOMEPAGE_FAQS } from "../src/content/homepage";
 import { FAQ_CATEGORIES } from "../src/content/faq";
 import { OUT_OF_AREA_REDIRECTS, OUT_OF_AREA_REDIRECT_TARGET } from "../src/content/out-of-area-redirects";
-import { NEARBY_SUBURB_PAGES_PENDING_CLIENT } from "../src/content/nearby-suburbs";
 
 const REMOVED_AREA_NAMES = [
   "Western Sydney",
@@ -17,6 +16,23 @@ const REMOVED_AREA_NAMES = [
   "Northern Beaches",
   "Greater Sydney",
   "Central Coast",
+  "Manly",
+  "Dee Why",
+  "Parramatta",
+  "Liverpool",
+  "Hurstville",
+  "Sutherland",
+  "Cronulla",
+] as const;
+
+const CONFIRMED_SERVED_SUBURBS = [
+  "Randwick",
+  "Bondi",
+  "Sydney CBD",
+  "Surry Hills",
+  "Ashfield",
+  "Homebush",
+  "Croydon",
 ] as const;
 
 const SERVED_AREA_FILES = [
@@ -56,6 +72,16 @@ test("served-area sources and schema omit removed area names", () => {
   assert.ok(AREAS_SERVED.find((area) => area.slug === "hunters-hill-and-surrounds")?.suburbs.includes("Putney"));
   assert.ok(AREAS_SERVED.find((area) => area.slug === "hunters-hill-and-surrounds")?.suburbs.includes("Gladesville"));
   assert.ok(AREAS_SERVED.find((area) => area.slug === "hunters-hill-and-surrounds")?.suburbs.includes("Hunters Hill"));
+  const eastern = AREAS_SERVED.find((area) => area.slug === "sydney-cbd-east")?.suburbs ?? [];
+  const innerWest = AREAS_SERVED.find((area) => area.slug === "inner-west")?.suburbs ?? [];
+  for (const name of ["Randwick", "Bondi", "Sydney CBD", "Surry Hills"]) assert.ok(eastern.includes(name), name);
+  for (const name of ["Ashfield", "Homebush", "Croydon"]) assert.ok(innerWest.includes(name), name);
+  const servedPlaces = (schema.areaServed as Array<{ name: string }>).map((place) => place.name);
+  for (const name of CONFIRMED_SERVED_SUBURBS) assert.ok(servedPlaces.includes(name), name);
+  for (const path of ["public/llms.txt", "public/llms-full.txt", "public/ai-index.json", "src/content/faq.ts", "src/content/homepage.ts"]) {
+    const source = readFileSync(path, "utf8");
+    for (const name of CONFIRMED_SERVED_SUBURBS) assert.match(source, new RegExp(name), `${path} ${name}`);
+  }
   for (const path of SERVED_AREA_FILES) {
     const source = readFileSync(path, "utf8");
     for (const name of REMOVED_AREA_NAMES) {
@@ -100,9 +126,8 @@ test("internal source links do not point at redirected out-of-area URLs", () => 
   }
 });
 
-test("nearby suburb pages kept for now are listed in one config", () => {
-  assert.deepEqual(
-    NEARBY_SUBURB_PAGES_PENDING_CLIENT.map((item) => item.name),
-    ["Randwick", "Bondi", "Sydney CBD", "Surry Hills", "Ashfield", "Homebush", "Croydon"],
-  );
+test("homepage no longer publishes a service areas section", () => {
+  const homepage = readFileSync("src/components/sections/HomePageContent.tsx", "utf8");
+  assert.doesNotMatch(homepage, /home-areas-title|Areas we serve|See the suburbs we cover/);
+  assert.match(homepage, /id="get-in-touch"/);
 });
