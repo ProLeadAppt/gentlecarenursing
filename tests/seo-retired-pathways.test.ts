@@ -29,7 +29,7 @@ test("only the twelve existing retired routes get exact, single-hop permanent re
   for (const rule of retired) {
     assert.ok("statusCode" in rule);
     assert.equal(rule.statusCode, 301);
-    assert.ok(!retired.some(other => other.source === rule.destination), "no chained target");
+    assert.ok(!rules.some(other => other.source === rule.destination), "no chained target");
     assert.doesNotMatch(rule.source, /[:*]/, "no catch-all");
   }
 });
@@ -41,6 +41,7 @@ test("homepage routes private nursing and NDIS users with descriptive links whil
   assert.ok(links.some(([url, label]) => url === "/private-nursing" && label === "Explore private nursing at home"));
   assert.ok(links.some(([url, label]) => url === "/dva" && label === "Explore DVA community nursing"));
   assert.ok(links.some(([url, label]) => url === "/services/nursing-care" && label === "Explore in-home clinical nursing"));
-  assert.deepEqual(links.filter(([url]) => url === "#get-in-touch").map(([, label]) => label), ["Request Care", "Make a Referral"]);
+  assert.deepEqual(links.filter(([url]) => url === "#get-in-touch").map(([, label]) => label), ["Request Care"]);
+  assert.ok(links.some(([url, label]) => url === "/referral" && label === "Make a Referral"));
   assert.ok(links.some(([url, label]) => url === "/referral" && label === "Referral form"));
 });

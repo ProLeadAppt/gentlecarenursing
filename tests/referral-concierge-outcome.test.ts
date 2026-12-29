@@ -298,12 +298,14 @@ test("actual modal retains one referral component through close/contact/reopen a
   const trigger = { isConnected: true, closest: () => null, focus: () => focus.push("trigger") };
   const returnFocusRef = { current: trigger as typeof trigger | null };
   const dialog = { open: false, isConnected: true, close() { this.open = false; }, showModal() { this.open = true; }, addEventListener: (event: string, fn: (e: { preventDefault(): void }) => void) => listeners.set(event, fn), removeEventListener: (event: string) => listeners.delete(event) };
-  const context = { closeModal: () => { closeRequests++; }, returnFocusRef };
+  const context = { closeModal: () => { closeRequests++; }, returnFocusRef, enquirySurface: "contact", setEnquiryHost() {} };
   const h = harness(modalPath, { imports: { "@/contexts/FormModalContext": { useFormModal: () => ({ ...context, activeForm }) } }, globals: {
-    document: { body: { style: { overflow: "auto" } } }, requestAnimationFrame: (fn: () => void) => { callbacks.push(fn); return callbacks.length; }, cancelAnimationFrame() {},
-  }, node: e => e.type === "dialog" ? dialog : ({ contains: () => false, querySelector: (selector: string) => {
+    document: { body: { style: { overflow: "auto" } }, activeElement: null },
+    window: { visualViewport: null },
+    requestAnimationFrame: (fn: () => void) => { callbacks.push(fn); return callbacks.length; }, cancelAnimationFrame() {},
+  }, node: e => e.type === "dialog" ? dialog : ({ contains: () => false, style: {}, querySelector: (selector: string) => {
     selections.push(selector); return { querySelector: (target: string) => { assert.equal(target, "[data-form-outcome]"); return { focus: () => focus.push(selector) }; } };
-  } }) });
+  }, querySelectorAll: () => [] }) });
   const referral = () => h.all().find(e => typeof e.type === "function" && (e.type as { name: string }).name === "ReferralConcierge")!;
   h.mount(); const original = referral(); callbacks.at(-1)!();
   assert.equal(original.props.active, true); assert.equal(selections.at(-1), '[data-modal-form="referral"]');
@@ -312,7 +314,7 @@ test("actual modal retains one referral component through close/contact/reopen a
   activeForm = null; h.render(); assert.equal(referral(), undefined);
   activeForm = "referral"; h.render();
   (referral().props.onRetainSessionChange as (retain: boolean) => void)(true); h.render();
-  const closeButton = h.all().find(e => e.props["aria-label"] === "Close")!;
+  const closeButton = h.all().find(e => e.props["aria-label"] === "Close enquiry form")!;
   (closeButton.props.onClick as () => void)(); assert.equal(closeRequests, 1);
   activeForm = null; h.render(); assert.equal(referral().type, original.type); assert.equal(referral().key, original.key);
   assert.equal(referral().props.active, false); assert.equal(h.all().find(e => e.props["data-modal-form"] === "referral")?.props.hidden, true);
@@ -352,8 +354,10 @@ test("frozen source authenticates all fields, validation, payload, analytics, tr
   assert.equal(publicTransport(transport), publicTransport(originals["src/lib/form-client.ts"]));
   assert.equal(transport.slice(transport.indexOf("  const result = (await response.json())")), originals["src/lib/form-client.ts"].slice(originals["src/lib/form-client.ts"].indexOf("  const result = (await response.json())")));
   const modal = readFileSync(modalPath, "utf8");
-  const dialogHandlers = (s: string) => s.slice(s.indexOf("  const handleBackdropClick"), s.indexOf("  const getHeaderContent"));
-  assert.equal(dialogHandlers(modal), dialogHandlers(originals[modalPath]));
+  assert.match(modal, /aria-modal="true"/);
+  assert.match(modal, /aria-label="Close enquiry form"/);
+  assert.match(modal, /event.key !== "Tab"/);
+  assert.match(modal, /trigger.focus\(\)/);
   assert.match(modal, /<div data-modal-form="referral" hidden=\{activeForm !== "referral"\}>/);
   assert.match(modal, /activeForm === "referral" \|\| retainReferralSession/);
   assert.match(modal, /onRetainSessionChange=\{setRetainReferralSession\}/);

@@ -6,15 +6,7 @@
 
 import { AREAS_SERVED } from "./areas-served";
 
-function regionSlug(region: string): string {
-  return region
-    .toLowerCase()
-    .replace(/\s*&\s*/g, " ")
-    .replace(/\s+/g, "-")
-    .replace(/[^a-z0-9-]/g, "");
-}
-
-const REGION_SLUGS = AREAS_SERVED.map((a) => regionSlug(a.region));
+const REGION_SLUGS = AREAS_SERVED.map((a) => a.slug);
 
 /**
  * Service × region cluster paths. Generated from AREAS_SERVED so the map

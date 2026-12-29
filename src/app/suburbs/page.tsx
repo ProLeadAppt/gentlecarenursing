@@ -9,45 +9,25 @@ import { createMetadata } from "@/lib/metadata";
 import { INTEGRATIONS } from "@/config/integrations";
 import { getBreadcrumbListSchema } from "@/lib/schema";
 import { SUBURBS } from "@/content/suburbs";
+import { AREAS_SERVED } from "@/content/areas-served";
 import { ArrowRight, MapPin } from "lucide-react";
 
 const canonical = `${INTEGRATIONS.siteUrl}/suburbs`;
 
-// Keep this index in the build output. A cold render of /suburbs took about 3s
-// for a crawler when the edge did not have a stored copy.
 export const dynamic = "force-static";
 
 export const metadata = createMetadata({
   title: "Sydney Suburbs We Serve",
   description:
-    "Suburb-by-suburb in-home nursing across Sydney, with the local council, nearest hospitals and wider region. NDIS, DVA, aged care and private care.",
+    "Suburb pages for in-home nursing across the Lower North Shore, Inner West and Eastern Suburbs. NDIS, DVA, aged care and private care.",
   canonical,
 });
-
-/**
- * /suburbs — index of suburb-level location pages.
- *
- * Each /suburbs/[slug] page has substantive local content (LGA, nearest
- * hospitals, neighbouring suburbs, distinctive local context). This index
- * resolves their breadcrumb parent and gives humans a clean way to find
- * the right suburb page. Suburbs are grouped by region — the same six
- * regions used in /areas — so the index doubles as a Sydney map of where
- * we deliver care.
- */
 
 const breadcrumbItems = [
   { name: "Home", item: "/" },
   { name: "Suburbs", item: "/suburbs" },
 ];
 
-const REGIONS = [
-  "Inner West",
-  "North Shore",
-  "Northern Beaches",
-  "Sydney CBD & East",
-  "Western Sydney",
-  "South Sydney",
-] as const;
 
 export default function SuburbsIndexPage() {
   const schemas = [
@@ -58,7 +38,7 @@ export default function SuburbsIndexPage() {
       name: "In-Home Nursing by Sydney Suburb",
       url: canonical,
       description:
-        "Suburb-level in-home nursing and care across Sydney — listed by suburb with local hospitals, LGA, and neighbouring suburbs.",
+        "Suburb-level in-home nursing and care pages, listed by suburb with local hospitals, LGA, and neighbouring suburbs.",
       isPartOf: { "@type": "WebSite", url: INTEGRATIONS.siteUrl },
       hasPart: SUBURBS.map((s) => ({
         "@type": "WebPage",
@@ -98,23 +78,23 @@ export default function SuburbsIndexPage() {
           </Heading>
 
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-foreground">
-            Find the suburb you&apos;re looking for. Each suburb page lists the
-            local LGA, the nearest hospitals we coordinate with, and the
-            neighbouring suburbs we also serve — so you know exactly what
-            in-home care across this part of Sydney involves.
+            Find the suburb you are looking for. Each suburb page lists the
+            local LGA, nearby hospitals, and neighbouring suburbs. Service
+            coverage is confirmed by the team for the Lower North Shore,
+            Hunters Hill and surrounding areas, the Inner West, and the Eastern Suburbs.
           </p>
         </Container>
       </Section>
 
       <Section size="md" variant="default" className="discovery-directory">
         <Container size="md" className="space-y-10">
-          {REGIONS.map((region) => {
-            const suburbsInRegion = SUBURBS.filter((s) => s.region === region);
+          {AREAS_SERVED.map((area) => {
+            const suburbsInRegion = SUBURBS.filter((s) => s.region === area.region);
             if (suburbsInRegion.length === 0) return null;
             return (
               <section
-                key={region}
-                id={region.toLowerCase().replace(/\s+/g, "-").replace(/&/g, "and")}
+                key={area.slug}
+                id={area.slug}
                 className="discovery-region scroll-mt-24"
               >
                 <Heading
@@ -122,7 +102,7 @@ export default function SuburbsIndexPage() {
                   as="h2"
                   className="text-xl sm:text-2xl font-bold font-[family-name:var(--font-serif)] mb-4"
                 >
-                  {region}
+                  {area.region}
                 </Heading>
                 <div className="discovery-suburb-grid grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {suburbsInRegion.map((s) => (
@@ -146,6 +126,7 @@ export default function SuburbsIndexPage() {
               </section>
             );
           })}
+
         </Container>
       </Section>
 
@@ -159,9 +140,7 @@ export default function SuburbsIndexPage() {
             Suburb not listed?
           </Heading>
           <p className="mt-4 mx-auto max-w-2xl text-base text-muted-foreground">
-            We serve every Sydney region we list — these are just the suburbs
-            with dedicated pages. If yours isn&apos;t here, get in touch and we&apos;ll
-            confirm we cover your area and what care could look like.
+            These are the suburbs with dedicated pages. If yours is not here, get in touch and the team will confirm coverage for your suburb.
           </p>
           <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link

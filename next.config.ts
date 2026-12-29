@@ -1,10 +1,16 @@
 import type { NextConfig } from "next";
+import { OUT_OF_AREA_REDIRECTS, OUT_OF_AREA_REDIRECT_TARGET } from "./src/content/out-of-area-redirects";
 
 const nextConfig: NextConfig = {
   // Retired June 2026 hubs. Child paths are listed before each hub so
   // /compare and /guides match only themselves.
   async redirects() {
     return [
+      ...OUT_OF_AREA_REDIRECTS.map((source) => ({
+        source,
+        destination: OUT_OF_AREA_REDIRECT_TARGET,
+        statusCode: 301 as const,
+      })),
       { source: "/compare/dva-community-nursing-vs-private-nursing", destination: "/dva", statusCode: 301 },
       { source: "/compare/in-home-nursing-vs-residential-aged-care", destination: "/aged-care", statusCode: 301 },
       { source: "/compare/registered-ndis-provider-vs-non-registered", destination: "/ndis", statusCode: 301 },

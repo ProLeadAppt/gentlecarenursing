@@ -56,7 +56,7 @@ export const CONDITIONS: readonly ConditionEntry[] = [
         heading: "Quick facts: in-home MS care with Gentle Care",
         intro: "Citable facts for people living with MS, families, MS Australia coordinators, and Sydney neurologists arranging in-home support.",
         items: [
-          { label: "Service area", value: "Sydney and surrounds — Inner West, North Shore, Northern Beaches, Western Sydney, South Sydney, CBD and East.", icon: "area" },
+          { label: "Service area", value: "The Lower North Shore, Hunters Hill and surrounding areas, the Inner West, and the Eastern Suburbs.", icon: "area" },
           { label: "Specialist coordination", value: "We work alongside Sydney MS clinics and neurology teams at RPA, Royal North Shore, Concord, and other tertiary services.", icon: "credential" },
           { label: "Enquiries and referrals", value: "Contact us to discuss your care needs. Relapse-period referrals are prioritised.", icon: "response" },
           { label: "Funding accepted", value: "NDIS (participants under 65 at first plan), aged care (Support at Home, CHSP for 65+), DVA Community Nursing, and private fee-for-service.", icon: "funding" },
@@ -176,7 +176,7 @@ export const CONDITIONS: readonly ConditionEntry[] = [
         heading: "Quick facts: in-home MND care with Gentle Care",
         intro: "Citable facts for people living with MND, families, MND NSW coordinators, neurologists, and palliative care teams arranging in-home support.",
         items: [
-          { label: "Service area", value: "Sydney and surrounds — Inner West, North Shore, Northern Beaches, Western Sydney, South Sydney, CBD and East.", icon: "area" },
+          { label: "Service area", value: "The Lower North Shore, Hunters Hill and surrounding areas, the Inner West, and the Eastern Suburbs.", icon: "area" },
           { label: "Specialist coordination", value: "We work alongside Sydney MND specialist clinics, hospital neurology teams (RPA, RNSH, Westmead), and specialist palliative care services.", icon: "credential" },
           { label: "Response window", value: "MND referrals prioritised, with visits often starting within 24 to 48 hours of referral given the pace of progression.", icon: "response" },
           { label: "Funding accepted", value: "NDIS (under 65 at first plan), aged care (65+, Support at Home / CHSP), DVA Community Nursing, and private fee-for-service.", icon: "funding" },
@@ -296,7 +296,7 @@ export const CONDITIONS: readonly ConditionEntry[] = [
         heading: "Quick facts: in-home Parkinson's care with Gentle Care",
         intro: "Citable facts for people living with Parkinson's, families, aged care assessors, neurologists, and Parkinson's NSW coordinators arranging in-home support.",
         items: [
-          { label: "Service area", value: "Sydney and surrounds — Inner West, North Shore, Northern Beaches, Western Sydney, South Sydney, CBD and East.", icon: "area" },
+          { label: "Service area", value: "The Lower North Shore, Hunters Hill and surrounding areas, the Inner West, and the Eastern Suburbs.", icon: "area" },
           { label: "Specialist coordination", value: "We work alongside Sydney movement disorder clinics at RPA, Royal North Shore, St Vincent's, and other tertiary neurology services.", icon: "credential" },
           { label: "Enquiries and referrals", value: "Contact us to discuss your care needs. Post-fall and post-hospital referrals are prioritised.", icon: "response" },
           { label: "Funding accepted", value: "Aged care (Support at Home / CHSP for most people 65+), DVA Community Nursing, NDIS (for people under 65 with significant disability), and private fee-for-service.", icon: "funding" },
@@ -416,7 +416,7 @@ export const CONDITIONS: readonly ConditionEntry[] = [
         heading: "Quick facts: in-home SCI care with Gentle Care",
         intro: "Citable facts for people living with SCI, families, NDIS support coordinators, SCI specialists, and discharge planners arranging in-home support.",
         items: [
-          { label: "Service area", value: "Sydney and surrounds — Inner West, North Shore, Northern Beaches, Western Sydney, South Sydney, CBD and East.", icon: "area" },
+          { label: "Service area", value: "The Lower North Shore, Hunters Hill and surrounding areas, the Inner West, and the Eastern Suburbs.", icon: "area" },
           { label: "Specialist coordination", value: "We work alongside Royal Rehab (Ryde), the POW Spinal Cord Injury Service, and community SCI teams across Sydney.", icon: "credential" },
           { label: "Response window", value: "Discharge-from-rehab referrals prioritised, with structured visit schedules confirmed before discharge wherever possible.", icon: "response" },
           { label: "Funding accepted", value: "NDIS (most SCI participants), DVA Community Nursing, aged care (for older participants), private fee-for-service, and ILC funding where applicable.", icon: "funding" },
@@ -536,7 +536,7 @@ export const CONDITIONS: readonly ConditionEntry[] = [
         heading: "Quick facts: in-home ABI care with Gentle Care",
         intro: "Citable facts for people living with ABI, families, NDIS coordinators, rehab teams, and discharge planners arranging in-home support.",
         items: [
-          { label: "Service area", value: "Sydney and surrounds — Inner West, North Shore, Northern Beaches, Western Sydney, South Sydney, CBD and East.", icon: "area" },
+          { label: "Service area", value: "The Lower North Shore, Hunters Hill and surrounding areas, the Inner West, and the Eastern Suburbs.", icon: "area" },
           { label: "Specialist coordination", value: "We work alongside Royal Rehab (Ryde), the POW Brain Injury Rehabilitation Service, Westmead rehabilitation, and community ABI teams.", icon: "credential" },
           { label: "Response window", value: "Discharge-from-rehab referrals prioritised, with visits often starting within 24 to 48 hours.", icon: "response" },
           { label: "Funding accepted", value: "NDIS (most ABI participants under 65), aged care (for older participants), DVA Community Nursing, icare Lifetime Care (for catastrophic motor injuries), and private fee-for-service.", icon: "funding" },
@@ -656,7 +656,7 @@ export const CONDITIONS: readonly ConditionEntry[] = [
         heading: "Quick facts: in-home cerebral palsy care with Gentle Care",
         intro: "Citable facts for NDIS participants with cerebral palsy, families, support coordinators, paediatric specialists, and Cerebral Palsy Alliance coordinators arranging in-home support.",
         items: [
-          { label: "Service area", value: "Sydney and surrounds — Inner West, North Shore, Northern Beaches, Western Sydney, South Sydney, CBD and East.", icon: "area" },
+          { label: "Service area", value: "The Lower North Shore, Hunters Hill and surrounding areas, the Inner West, and the Eastern Suburbs.", icon: "area" },
           { label: "Specialist coordination", value: "We work alongside the Sydney Children's Hospitals Network (Westmead, Randwick), Royal Rehab transition clinics, and Cerebral Palsy Alliance.", icon: "credential" },
           { label: "Enquiries and referrals", value: "Contact us to discuss your care needs. Hospital-discharge and transition referrals are prioritised.", icon: "response" },
           { label: "Funding accepted", value: "NDIS (primary funding for most CP participants), DVA Community Nursing where eligible, aged care (for older participants), and private fee-for-service.", icon: "funding" },

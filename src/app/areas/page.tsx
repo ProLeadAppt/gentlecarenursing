@@ -13,7 +13,7 @@ import { INTEGRATIONS } from "@/config/integrations";
 export const metadata = createMetadata({
   title: "Sydney Areas We Serve",
   description:
-    "In-home nursing and care across Sydney including Inner West, North Shore, Western Sydney, South Sydney, and Sydney CBD & East. NDIS, DVA, aged care.",
+    "In-home nursing across the Lower North Shore, Hunters Hill and surrounds, Inner West and Eastern Suburbs. NDIS, DVA, aged care.",
   canonical: `${INTEGRATIONS.siteUrl}/areas`,
 });
 
@@ -43,7 +43,7 @@ export default function AreasIndexPage() {
               Areas We Serve in Sydney
             </Heading>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              We provide in-home nursing and personal care across Sydney and surrounds. Choose your region to find out how we can help you or your loved one.
+              We provide in-home nursing and personal care across the Lower North Shore, Hunters Hill and surrounding areas, the Inner West, and the Eastern Suburbs. Choose your area to see the suburbs we cover.
             </p>
           </div>
           <ul className="information-region-grid mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -57,8 +57,7 @@ export default function AreasIndexPage() {
                     {area.region}
                   </h2>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    {area.suburbs.slice(0, 3).join(", ")}
-                    {area.suburbs.length > 3 ? "…" : ""}
+                    {area.suburbs.join(", ")}
                   </p>
                   <span className="mt-3 inline-block text-sm font-medium text-primary hover:underline">
                     In-home nursing in {area.region} →
@@ -70,6 +69,8 @@ export default function AreasIndexPage() {
           <div className="information-area-action mt-12 text-center">
             <Link
               href={CTA_LINKS.requestCare.href}
+              data-analytics-action="request_care"
+              data-analytics-location="areas"
               className="inline-flex h-12 items-center justify-center rounded-xl bg-primary px-8 font-medium text-primary-foreground transition hover:bg-primary/90"
             >
               {CTA_LINKS.requestCare.label}

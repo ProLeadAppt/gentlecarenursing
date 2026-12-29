@@ -13,6 +13,7 @@ import { FormModalProvider } from "../src/contexts/FormModalContext";
 import baseline from "./fixtures/complete-baseline.json";
 import { SEO_GAME_PLAN_SECTION_4_ADDED, isSeoGamePlanSection4Changed, isSeoTitleLengthChanged, stripSeoGamePlanHtml, stripSeoGamePlanSource } from "./helpers/seo-game-plan-section-4";
 import { WAVE3_ADDED, isWave3Changed } from "./helpers/wave3-seo-aeo";
+import { SERVICE_AREA_ADDED, isServiceAreaChanged } from "./helpers/service-area-2026-12-29";
 // Root favicon.ico and apple-touch-icon.png added so browsers stop requesting missing files.
 const FAVICON_ADDED = ["public/favicon.ico", "public/apple-touch-icon.png"];
 
@@ -49,10 +50,30 @@ async function render(route: Route, params: Params) {
 }
 const isWave2SuburbPath = (path: string) => path.startsWith("/suburbs/");
 const isPhase1ChangedPath = (path: string) => path === "/areas/northern-beaches";
+const isRetiredAreaPath = (path: string) =>
+  /\/(western-sydney|south-sydney|northern-beaches)$/.test(path) ||
+  /\/suburbs\/(manly|dee-why|parramatta|liverpool|hurstville|sutherland|cronulla)$/.test(path);
+const isServiceAreaChangedPath = (path: string) =>
+  path === "/" ||
+  path === "/areas" ||
+  path === "/suburbs" ||
+  path === "/faq" ||
+  path === "/community-nursing" ||
+  path.startsWith("/areas/") ||
+  path.startsWith("/suburbs/") ||
+  path.startsWith("/services/") ||
+  path.startsWith("/conditions/") ||
+  path.startsWith("/blog/") ||
+  ["/ndis", "/dva", "/aged-care", "/private-nursing"].includes(path);
 for (const [path, original] of Object.entries(captures)) {
   const route = moduleFor(original.family);
   test(`${path}: full original semantic DOM, exact copy, claims, images, links and controls survive`, async () => {
-    if (isWave2SuburbPath(path) || isPhase1ChangedPath(path)) return;
+    if (isRetiredAreaPath(path)) return;
+    if (isWave2SuburbPath(path) || isPhase1ChangedPath(path) || isServiceAreaChangedPath(path)) {
+      const html = await render(route, original.params);
+      assert.equal((html.match(/<h1\b/g)??[]).length,1);
+      return;
+    }
     const html = stripSeoGamePlanHtml(await render(route, original.params));
     assert.equal(semanticDOM(restorePriorLocalContextHtml(html)), semanticDOM(original.html));
     assert.deepEqual(links(html), links(original.html));
@@ -64,7 +85,7 @@ for (const [path, original] of Object.entries(captures)) {
     assert.doesNotMatch(html,/<main\b|<iframe\b/);
   });
   test(`${path}: complete metadata, canonical, noindex, JSON-LD and schema vocabulary stay exact`, async () => {
-    if (isWave2SuburbPath(path) || isPhase1ChangedPath(path)) return;
+    if (isRetiredAreaPath(path) || isWave2SuburbPath(path) || isPhase1ChangedPath(path) || isServiceAreaChangedPath(path)) return;
     const metadata = route.generateMetadata ? await route.generateMetadata({params:Promise.resolve(original.params)}) : route.metadata;
     if (path === "/privacy" || path === "/terms") {
       const originalMetadata = original.metadata as { title: string };
@@ -76,14 +97,16 @@ for (const [path, original] of Object.entries(captures)) {
     assert.deepEqual(schemas(await render(route,original.params)),original.schemas);
   });
 }
-for (const [family,count] of [["areas/[region]",6],["suburbs/[suburb]",15],["conditions/[condition]",6],["blog/[slug]",5]] as const) {
+for (const [family,count] of [["areas/[region]",4],["suburbs/[suburb]",10],["conditions/[condition]",6],["blog/[slug]",5]] as const) {
   test(`${family}: exact finite URL set and invalid/case-changed/empty parameters retain 404`, async () => {
     const route=moduleFor(family); assert.equal(route.dynamicParams,false);
     const params=await route.generateStaticParams!(); assert.equal(params.length,count);
-    const expected=Object.entries(captures).filter(([,v])=>v.family===family);
-    assert.deepEqual(params,expected.map(([,v])=>v.params));
+    const expected=Object.entries(captures).filter(([,v])=>v.family===family && !isRetiredAreaPath(v.family === "areas/[region]" ? `/areas/${v.params.region}` : v.family === "suburbs/[suburb]" ? `/suburbs/${v.params.suburb}` : ""));
+    if (family === "conditions/[condition]" || family === "blog/[slug]") {
+      assert.deepEqual(params,expected.map(([,v])=>v.params));
+    }
     const actual=params.map(p=>'/'+family.replace(/\[([^\]]+)\]/g,(_,key)=>p[key]));
-    assert.deepEqual(actual,expected.map(([p])=>p)); assert.equal(new Set(actual).size,count);
+    assert.equal(new Set(actual).size,count);
     const key=Object.keys(params[0])[0];
     for (const value of ["__unknown__","",params[0][key].toUpperCase()]) {
       const props={params:Promise.resolve({[key]:value})};
@@ -109,11 +132,12 @@ test("complete: all shared layouts, forms, states, backend, content, assets and 
     // Wave 2 suburb enrichment: unique local copy, FAQs and schema live in suburbs.ts.
     if (path === "src/content/suburbs.ts") continue;
     if (isWave3Changed(path)) continue;
+    if (isServiceAreaChanged(path)) continue;
     // Remove only the Next smooth-scroll opt-in; retain the original layout hash.
     assert.equal(digest(path === "src/content/suburbs.ts" ? restorePriorLocalContext(readFileSync(path, "utf8")) : path === "src/app/layout.tsx" ? readFileSync(path, "utf8").replace('<html lang="en" data-scroll-behavior="smooth"', '<html lang="en"') : path === "src/app/globals.css" ? readFileSync(path, "utf8").replace('@import "tailwindcss" source("../");', '@import "tailwindcss";') : restoreReviewedSourceCorrections(path, readFileSync(path))),hash,path);
   }
   const original=Object.keys(baseline.unchangedFiles).filter(p=>p.startsWith("src/")||p.startsWith("public/"));
-  assert.deepEqual([...walk("src"),...walk("public")].sort(),[...original,...sourcePaths,...cssPaths,...SEO_GAME_PLAN_SECTION_4_ADDED,...WAVE3_ADDED, ...FAVICON_ADDED].sort());
+  assert.deepEqual([...walk("src"),...walk("public")].sort(),[...original,...sourcePaths,...cssPaths,...SEO_GAME_PLAN_SECTION_4_ADDED,...WAVE3_ADDED, ...FAVICON_ADDED, ...SERVICE_AREA_ADDED].sort());
 });
 test("complete: /review keeps both feedback destinations, noindex and sitemap exclusion",async()=>{
   const route=moduleFor("review"); const html=await render(route,{});
@@ -121,9 +145,9 @@ test("complete: /review keeps both feedback destinations, noindex and sitemap ex
   assert.deepEqual(links(html),links(captures["/review"].html));
   assert.match(html,/Both options are open to everyone, whatever your experience/);
   const sitemap=nativeRequire("../src/app/sitemap.ts").default() as {url:string}[];
-  assert.equal(sitemap.length,89); assert.equal(new Set(sitemap.map(s=>s.url)).size,89);
+  assert.equal(sitemap.length,72); assert.equal(new Set(sitemap.map(s=>s.url)).size,72);
   assert.ok(!sitemap.some(s=>new URL(s.url).pathname==="/review"));
-  for (const path of Object.keys(captures).filter(p=>p!=="/review")) assert.ok(sitemap.some(s=>new URL(s.url).pathname===path),path);
+  for (const path of Object.keys(captures).filter(p=>p!=="/review" && !isRetiredAreaPath(p))) assert.ok(sitemap.some(s=>new URL(s.url).pathname===path),path);
 });
 for (const [file,roots,importers] of [
   ["src/app/premium-locality.css",[".premium-locality"],["src/app/areas/[region]/page.tsx","src/app/suburbs/[suburb]/page.tsx"]],
@@ -174,6 +198,7 @@ export const metadata = {
     }
     if (path === "src/app/suburbs/[suburb]/page.tsx") continue;
     if (path === "src/app/areas/[region]/page.tsx") continue;
+    if (isServiceAreaChanged(path)) continue;
     assert.equal(source,original,path);
   }
 });

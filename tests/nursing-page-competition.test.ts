@@ -87,17 +87,17 @@ test("DVA hub and region pages link to each other and stay region-qualified", as
     assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
   }
   for (const slug of redirectedRegionSlugs) {
-    const html = decode(render(await route.default({ params: Promise.resolve({ service: "dva-community-nursing", region: slug }) })));
-    assert.equal(linkTexts(html, "/dva").includes("DVA community nursing"), false, slug);
-    assert.ok(linkTexts(html, "/dva").includes("DVA Community Nursing (overview)"), slug);
-    assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
+    await assert.rejects(
+      () => route.default({ params: Promise.resolve({ service: "dva-community-nursing", region: slug }) }),
+      (error: unknown) => (error as { digest?: string }).digest === "NEXT_HTTP_ERROR_FALLBACK;404",
+    );
   }
   const cbd = getServiceRegionPage("dva-community-nursing", "sydney-cbd-east");
-  assert.equal(cbd?.metaTitle, "DVA Nursing CBD & East");
-  assert.match(cbd?.hero ?? "", /Sydney CBD & East/);
+  assert.equal(cbd?.metaTitle, "DVA Eastern Suburbs");
+  assert.match(cbd?.hero ?? "", /Eastern Suburbs/);
   assert.doesNotMatch(cbd?.metaTitle ?? "", /^DVA Community Nursing Sydney$/);
   const metadata = await route.generateMetadata({ params: Promise.resolve({ service: "dva-community-nursing", region: "sydney-cbd-east" }) });
-  assert.equal(metadata.title, "DVA Nursing CBD & East");
+  assert.equal(metadata.title, "DVA Eastern Suburbs");
 });
 
 test("changed nursing competition files stay free of banned claims, phones and dashes", () => {

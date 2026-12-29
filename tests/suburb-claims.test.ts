@@ -5,11 +5,10 @@ import { SUBURBS, getAllSuburbSlugs } from "../src/content/suburbs";
 
 const source = readFileSync("src/app/suburbs/[suburb]/page.tsx", "utf8");
 
-test("suburb pages retain the existing fifteen routes and populated local fields", () => {
+test("suburb pages retain the current in-area and nearby routes and populated local fields", () => {
   assert.deepEqual(getAllSuburbSlugs(), [
-    "strathfield", "concord", "burwood", "chatswood", "mosman", "manly",
-    "dee-why", "bondi", "randwick", "sydney-cbd", "parramatta", "liverpool",
-    "hurstville", "sutherland", "cronulla",
+    "north-strathfield", "concord-west", "strathfield", "concord", "burwood",
+    "chatswood", "mosman", "bondi", "randwick", "sydney-cbd",
   ]);
   for (const suburb of SUBURBS) {
     assert.match(suburb.postcode, /^\d{4}$/);

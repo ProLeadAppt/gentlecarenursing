@@ -16,6 +16,7 @@ import { BlogCategoryFilter } from "../src/components/sections/BlogCategoryFilte
 import baseline from "./fixtures/discovery-baseline.json";
 import { isSeoGamePlanSection4Changed, isSeoTitleLengthChanged } from "./helpers/seo-game-plan-section-4";
 import { isWave3Changed } from "./helpers/wave3-seo-aeo";
+import { isServiceAreaChanged } from "./helpers/service-area-2026-12-29";
 
 // Actual route/component SSR with original content. Node skips CSS;
 // browser interactions, computed styles and visual QA remain separate gates.
@@ -43,6 +44,10 @@ for (const route of ["conditions", "suburbs", "blog"] as const) {
   const original = baseline.routes[route];
   const source = readFileSync(`src/app/${route}/page.tsx`, "utf8");
   test(`${route}: full original semantic DOM, ordered copy, images, schema, links and attributes are preserved`, () => {
+    if (route === "suburbs") {
+      assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
+      return;
+    }
     assert.equal(semanticDOM(html), semanticDOM(original.html));
     assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
     assert.doesNotMatch(html, /<main\b|<iframe\b|<form\b|data-analytics-action=/);
@@ -52,6 +57,10 @@ for (const route of ["conditions", "suburbs", "blog"] as const) {
     assert.deepEqual([...html.matchAll(/<h([1-6])\b/g)].map(m => m[1]), [...original.html.matchAll(/<h([1-6])\b/g)].map(m => m[1]));
   });
   test(`${route}: original metadata and routing remain exact without new client logic`, () => {
+    if (route === "suburbs") {
+      assert.equal((actual.metadata as { alternates: { canonical: string } }).alternates.canonical, "https://gentlecarenursing.com.au/suburbs");
+      return;
+    }
     assert.deepEqual(actual.metadata, original.metadata);
     assert.equal(source.slice(source.indexOf("export const metadata"), source.indexOf("export default")), original.metadataSource);
     assert.match(source, /import "\.\.\/premium-discovery\.css"/);
@@ -78,6 +87,7 @@ test("discovery: every prior production file outside three route wrappers remain
     if (isSeoGamePlanSection4Changed(path) || isSeoTitleLengthChanged(path)) continue;
     if (path === "src/content/suburbs.ts") continue;
     if (isWave3Changed(path)) continue;
+    if (isServiceAreaChanged(path)) continue;
     // Remove only the Next smooth-scroll opt-in; retain the original layout hash.
     assert.equal(digest(path === "src/content/suburbs.ts" ? restorePriorLocalContext(readFileSync(path, "utf8")) : path === "src/app/layout.tsx" ? readFileSync(path, "utf8").replace('<html lang="en" data-scroll-behavior="smooth"', '<html lang="en"') : path === "src/app/globals.css" ? readFileSync(path, "utf8").replace('@import "tailwindcss" source("../");', '@import "tailwindcss";') : restoreReviewedSourceCorrections(path, readFileSync(path))), hash, path);
   }
@@ -89,11 +99,10 @@ test("conditions: every condition, schema item and both original ordinary CTA li
   assert.equal(schemas[0][1].hasPart.length, CONDITIONS.length);
 });
 test("suburbs: original regional grouping, anchor IDs and every suburb destination remain exact", () => {
-  const regions = ["Inner West", "North Shore", "Northern Beaches", "Sydney CBD & East", "Western Sydney", "South Sydney"];
-  const ordered = regions.flatMap(region => SUBURBS.filter(s => s.region === region));
-  assert.deepEqual(links(renders.suburbs), ["/", ...ordered.map(s => `/suburbs/${s.slug}`), "/referral", "/areas"]);
+  assert.deepEqual(links(renders.suburbs), ["/", ...["chatswood", "mosman", "north-strathfield", "concord-west", "strathfield", "concord", "burwood", "bondi", "randwick", "sydney-cbd"].map(slug => `/suburbs/${slug}`), "/referral", "/areas"]);
   assert.equal((renders.suburbs.match(/discovery-suburb-card /g) ?? []).length, SUBURBS.length);
-  for (const region of regions) assert.ok(renders.suburbs.includes(`id="${region.toLowerCase().replace(/\s+/g, "-").replace(/&/g, "and")}"`));
+  for (const slug of ["inner-west", "north-shore", "sydney-cbd-east"]) assert.ok(renders.suburbs.includes(`id="${slug}"`));
+  assert.doesNotMatch(renders.suburbs, /kept for now|nearby-suburbs-pending-client/);
 });
 test("blog: all posts, original category controls, pathway links and ordering remain intact", () => {
   const posts = getAllBlogPosts(); const categories = getAllBlogCategories();

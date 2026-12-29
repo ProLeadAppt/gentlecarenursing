@@ -14,7 +14,7 @@ test("footer connects to existing condition and suburb hubs, never draft pages",
   }
   assert.doesNotMatch(defaults, /content-review|coverage-register/);
 });
-test("regional guide navigation covers all 30 existing routes with matching regions", () => {
+test("regional guide navigation covers all 20 current routes with matching regions", () => {
   const source = readFileSync("src/app/areas/[region]/page.tsx", "utf8");
   assert.match(source, /SERVICE_REGION_PAGES\.filter\(\(page\) => page\.regionSlug === area\.slug\)/);
   assert.match(source, /<Link href=\{page\.path\}/);
@@ -29,5 +29,5 @@ test("regional guide navigation covers all 30 existing routes with matching regi
       paths.add(page.path);
     }
   }
-  assert.equal(paths.size, 30);
+  assert.equal(paths.size, 20);
 });

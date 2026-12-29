@@ -15,6 +15,11 @@ test("local business schema is the single canonical organization entity", () => 
   assert.deepEqual(schema["@type"], ["Organization", "MedicalBusiness"]);
   assert.equal(schema["@id"], canonicalEntityId);
   assert.equal(schema.logo, "https://gentlecarenursing.com.au/images/logo.png");
+  assert.equal(schema.image, "https://gentlecarenursing.com.au/images/logo.png");
+  const places = (schema.areaServed as Array<{ "@type": string; name: string }>).map((place) => place.name);
+  for (const name of ["Randwick", "Bondi", "Sydney CBD", "Surry Hills", "Ashfield", "Homebush", "Croydon"]) {
+    assert.ok(places.includes(name), name);
+  }
 });
 
 test("sameAs uses official social profiles and omits the Google review short link", () => {

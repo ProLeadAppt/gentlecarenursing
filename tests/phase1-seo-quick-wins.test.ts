@@ -41,7 +41,7 @@ test("Phase 1 edited files stay free of banned claims and dashes", () => {
       const complex = source.slice(source.indexOf("export const COMPLEX_CARE_PAGE"), source.indexOf("export const HOSPITAL_AT_HOME_PAGE"));
       const northern = source.includes("Northern Beaches Nurse Sydney") || source.includes("Nurse Northern Beaches Sydney");
       if (path === "src/content/services.ts") assertClean(complex.replace(/testimonials:\s*\[\],?/g, ""), path);
-      if (path === "src/content/service-regions.ts") assert.equal(northern, true);
+      if (path === "src/content/service-regions.ts") assert.equal(northern, false);
       continue;
     }
     assertClean(source, path);
@@ -56,38 +56,29 @@ test("homepage title and meta name Sydney in-home and community nursing", () => 
   assert.ok("In-home and community nursing care across Sydney for NDIS, DVA, aged care and private clients. Call 1300 004 267 to enquire.".length <= 155);
 });
 
-test("Northern Beaches region and nursing titles target nurse Sydney intent", async () => {
+test("Lower North Shore region and nursing titles stay distinct", async () => {
   const areaRoute = nativeRequire("../src/app/areas/[region]/page.tsx") as {
     default: (props: { params: Promise<{ region: string }> }) => Promise<ReactNode>;
     generateMetadata: (props: { params: Promise<{ region: string }> }) => Promise<{ title?: string; description?: string }>;
   };
-  const metadata = await areaRoute.generateMetadata({ params: Promise.resolve({ region: "northern-beaches" }) });
-  assert.equal(metadata.title, "Northern Beaches Nurse Sydney");
-  assert.equal(metadata.description, "Northern Beaches nurses for in-home care in Sydney, including Manly and Dee Why. Ask about NDIS, DVA or aged care support.");
-  const html = render(await areaRoute.default({ params: Promise.resolve({ region: "northern-beaches" }) }));
-  assert.match(html, /Northern Beaches Nurse and In-Home Care in Sydney/);
-  assert.match(text(html), /A Northern Beaches nurse can visit at home in Sydney/);
-  assert.equal(getAreaContentBySlug("northern-beaches")?.headline.includes("Northern Beaches nurse"), true);
+  const metadata = await areaRoute.generateMetadata({ params: Promise.resolve({ region: "north-shore" }) });
+  assert.equal(metadata.title, "Lower North Shore Care");
+  const html = render(await areaRoute.default({ params: Promise.resolve({ region: "north-shore" }) }));
+  assert.match(html, /In-Home Nursing &amp; Care in Lower North Shore/);
+  assert.equal(getAreaContentBySlug("north-shore")?.region, "Lower North Shore");
+  assert.equal(getAreaContentBySlug("northern-beaches"), undefined);
 
-  const page = getServiceRegionPage("in-home-nursing-care", "northern-beaches");
-  assert.equal(page?.metaTitle, "Nurse Northern Beaches Sydney");
-  assert.equal(page?.metaDescription, "Northern Beaches nurses for in-home care in Sydney, including Manly and Dee Why. Call 1300 004 267 to enquire.");
+  const page = getServiceRegionPage("in-home-nursing-care", "north-shore");
+  assert.equal(page?.metaTitle, "Nursing Lower North Shore");
+  assert.equal(getServiceRegionPage("in-home-nursing-care", "northern-beaches"), undefined);
   assert.notEqual(`${metadata.title} | Gentle Care Nursing Services`, `${page?.metaTitle} | Gentle Care Nursing Services`);
 });
 
-test("Manly and Strathfield titles, headings and copy match the ranking queries", async () => {
+test("Strathfield titles, headings and copy match the ranking queries", async () => {
   const suburbRoute = nativeRequire("../src/app/suburbs/[suburb]/page.tsx") as {
     default: (props: { params: Promise<{ suburb: string }> }) => Promise<ReactNode>;
     generateMetadata: (props: { params: Promise<{ suburb: string }> }) => Promise<{ title?: string; description?: string }>;
   };
-
-  const manlyMeta = await suburbRoute.generateMetadata({ params: Promise.resolve({ suburb: "manly" }) });
-  assert.equal(manlyMeta.title, "In-Home Nurse Manly Sydney");
-  assert.match(String(manlyMeta.description), /in-home nurse visits in Manly on the Northern Beaches, Sydney/i);
-  const manlyHtml = render(await suburbRoute.default({ params: Promise.resolve({ suburb: "manly" }) }));
-  assert.match(manlyHtml, /In-Home Nurse and Care in Manly/);
-  assert.match(text(manlyHtml), /in-home nurse in Manly/);
-  assert.match(manlyHtml, /does not imply a partnership/);
 
   const strathfieldMeta = await suburbRoute.generateMetadata({ params: Promise.resolve({ suburb: "strathfield" }) });
   assert.equal(strathfieldMeta.title, "Community Nursing Strathfield");

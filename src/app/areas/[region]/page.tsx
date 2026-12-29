@@ -7,7 +7,7 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Heading } from "@/components/ui/Heading";
 import { Reveal } from "@/components/ui/Reveal";
 import { Magnetic } from "@/components/animations/Magnetic";
-import { CTA_LINKS, SITE_LAST_UPDATED } from "@/lib/constants";
+import { SITE_LAST_UPDATED } from "@/lib/constants";
 import { createMetadata } from "@/lib/metadata";
 import { getAreaContentBySlug, getAllAreaSlugs } from "@/content/areas-content";
 import { getAreaPageSchema, getBreadcrumbListSchema } from "@/lib/schema";
@@ -21,12 +21,10 @@ import { EvidencePanel } from "@/components/sections/EvidencePanel";
 type Props = { params: Promise<{ region: string }> };
 
 const AREA_TITLES: Record<string, string> = {
-  "Northern Beaches": "Northern Beaches Nurse Sydney",
-  "North Shore": "North Shore Care Areas",
+  "Lower North Shore": "Lower North Shore Care",
+  "Hunters Hill and surrounding areas": "Hunters Hill Care Areas",
   "Inner West": "Inner West Care Areas",
-  "Sydney CBD & East": "CBD and East Care Areas",
-  "Western Sydney": "Western Sydney Care Areas",
-  "South Sydney": "South Sydney Care Areas",
+  "Eastern Suburbs": "Eastern Suburbs Care Areas",
 };
 
 function areaMetaTitle(region: string): string {
@@ -34,17 +32,11 @@ function areaMetaTitle(region: string): string {
 }
 
 function areaMetaDescription(region: string): string {
-  if (region === "Northern Beaches") {
-    return "Northern Beaches nurses for in-home care in Sydney, including Manly and Dee Why. Ask about NDIS, DVA or aged care support.";
-  }
   const sydneySuffix = /sydney/i.test(region) ? "" : ", Sydney";
   return `In-home nursing and personal care in ${region}${sydneySuffix}. Registered NDIS provider and DVA Contracted Community Nursing Provider.`;
 }
 
 function areaH1(region: string): string {
-  if (region === "Northern Beaches") {
-    return "Northern Beaches Nurse and In-Home Care in Sydney";
-  }
   return `In-Home Nursing & Care in ${region}`;
 }
 
@@ -133,9 +125,12 @@ export default async function AreaRegionPage({ params }: Props) {
                 </FormModalTrigger>
               </Magnetic>
               <Magnetic>
-                <FormModalTrigger formType="contact" variant="outline" size="xl" className="px-12 rounded-2xl h-16 border-2">
-                  Speak to a Clinical Lead
-                </FormModalTrigger>
+                <a
+                  href="tel:+611300004267"
+                  className="inline-flex h-16 items-center justify-center rounded-2xl border-2 border-primary px-12 text-lg font-bold text-primary"
+                >
+                  Call 1300 004 267
+                </a>
               </Magnetic>
             </div>
           </Reveal>
@@ -283,41 +278,24 @@ export default async function AreaRegionPage({ params }: Props) {
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {area.slug === "inner-west" ? (
                 <>
+                  <li><Link href="/suburbs/north-strathfield" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in North Strathfield</Link></li>
                   <li><Link href="/suburbs/strathfield" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Strathfield</Link></li>
                   <li><Link href="/suburbs/concord" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Concord</Link></li>
+                  <li><Link href="/suburbs/concord-west" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Concord West</Link></li>
                   <li><Link href="/suburbs/burwood" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Burwood</Link></li>
                 </>
               ) : null}
               {area.slug === "sydney-cbd-east" ? (
                 <>
-                  <li><Link href="/suburbs/sydney-cbd" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Sydney CBD</Link></li>
-                  <li><Link href="/suburbs/bondi" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Bondi</Link></li>
                   <li><Link href="/suburbs/randwick" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Randwick</Link></li>
+                  <li><Link href="/suburbs/bondi" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Bondi</Link></li>
+                  <li><Link href="/suburbs/sydney-cbd" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Sydney CBD</Link></li>
                 </>
               ) : null}
               {area.slug === "north-shore" ? (
                 <>
                   <li><Link href="/suburbs/chatswood" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Chatswood</Link></li>
                   <li><Link href="/suburbs/mosman" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Mosman</Link></li>
-                </>
-              ) : null}
-              {area.slug === "western-sydney" ? (
-                <>
-                  <li><Link href="/suburbs/parramatta" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Parramatta</Link></li>
-                  <li><Link href="/suburbs/liverpool" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Liverpool</Link></li>
-                </>
-              ) : null}
-              {area.slug === "south-sydney" ? (
-                <>
-                  <li><Link href="/suburbs/hurstville" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Hurstville</Link></li>
-                  <li><Link href="/suburbs/sutherland" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Sutherland</Link></li>
-                  <li><Link href="/suburbs/cronulla" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Cronulla</Link></li>
-                </>
-              ) : null}
-              {area.slug === "northern-beaches" ? (
-                <>
-                  <li><Link href="/suburbs/manly" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Manly</Link></li>
-                  <li><Link href="/suburbs/dee-why" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">In-home nursing in Dee Why</Link></li>
                 </>
               ) : null}
             </ul>
@@ -362,16 +340,16 @@ export default async function AreaRegionPage({ params }: Props) {
                 Ready to discuss care in {area.region}?
               </Heading>
               <p className="text-xl text-muted-foreground font-medium mb-12">
-                Our clinical lead, Gemma, is available to discuss your specific requirements and ensure a seamless start to personalised support.
+                Call 1300 004 267 to discuss your care needs, suburb and preferred timing with the team.
               </p>
               <div className="locality-actions flex flex-col sm:flex-row justify-center gap-6">
                 <Magnetic>
-                  <Link
-                    href={CTA_LINKS.contact.href}
+                  <a
+                    href="tel:+611300004267"
                     className="inline-flex h-16 items-center justify-center rounded-2xl bg-primary px-10 text-lg font-bold text-white shadow-xl shadow-primary/20 transition-all hover:-translate-y-1"
                   >
-                    Contact Clinical Lead
-                  </Link>
+                    Call 1300 004 267
+                  </a>
                 </Magnetic>
               </div>
             </div>

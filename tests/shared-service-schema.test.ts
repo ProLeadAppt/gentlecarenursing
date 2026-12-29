@@ -25,7 +25,7 @@ test("service does not invent editorial metadata when absent", () => {
 });
 test("all service-region variants preserve content and use ContactPoint for servicePhone", () => {
   const params = getAllServiceRegionParams();
-  assert.equal(params.length, 30);
+  assert.equal(params.length, 20);
   for (const {service, region} of params) {
     const page = getServiceRegionPage(service, region)!;
     const [schema, webpage] = getServiceRegionSchemas({serviceName:page.service.title,serviceDescription:page.service.schemaDescription.replace(/\{region\}/g,page.region.region),region:page.region.region,suburbs:page.region.suburbs,path:page.path,pageTitle:page.metaTitle,pageDescription:page.metaDescription});

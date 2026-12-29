@@ -17,13 +17,13 @@ function linkTexts(html: string, href: string) {
 }
 
 test("home exposes descriptive DVA and in-home clinical nursing links", () => {
-  assert.deepEqual(linkTexts(home, "/dva"), ["DVA community nursing for eligible veterans", "Explore DVA community nursing"]);
-  assert.deepEqual(linkTexts(home, "/services/nursing-care"), ["Explore in-home clinical nursing", "Clinical nursing overview"]);
+  assert.deepEqual(linkTexts(home, "/dva"), ["Explore DVA community nursing"]);
+  assert.deepEqual(linkTexts(home, "/services/nursing-care"), ["Explore in-home clinical nursing"]);
 });
 
 test("home keeps the existing inline hero CTA while exposing a direct referral form", () => {
-  assert.deepEqual(linkTexts(home, "/referral"), ["Referral form"]);
-  assert.deepEqual(linkTexts(home, "#get-in-touch"), ["Request Care", "Make a Referral"]);
+  assert.deepEqual(linkTexts(home, "/referral"), ["Make a Referral", "Referral form"]);
+  assert.deepEqual(linkTexts(home, "#get-in-touch"), ["Request Care"]);
   assert.ok(existsSync("src/app/referral/page.tsx"));
 });
 

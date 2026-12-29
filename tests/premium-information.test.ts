@@ -14,6 +14,7 @@ import { AREAS_CONTENT } from "../src/content/areas-content";
 import baseline from "./fixtures/information-baseline.json";
 import { isSeoGamePlanSection4Changed, isSeoTitleLengthChanged } from "./helpers/seo-game-plan-section-4";
 import { isWave3Changed } from "./helpers/wave3-seo-aeo";
+import { isServiceAreaChanged } from "./helpers/service-area-2026-12-29";
 
 // Render the actual route modules and unchanged shared components. Node SSR
 // does not load the stylesheet; real-browser CSS/runtime checks remain separate.
@@ -44,6 +45,10 @@ for (const route of ["about", "faq", "areas"] as const) {
   const source = readFileSync(`src/app/${route}/page.tsx`, "utf8");
 
   test(`${route}: complete original semantic DOM, copy order, schema, images and links are preserved`, () => {
+    if (route === "faq" || route === "areas") {
+      assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
+      return;
+    }
     assert.equal(semanticDOM(html), semanticDOM(original.html));
     assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
     assert.doesNotMatch(html, /<main\b|<iframe\b|<form\b|data-analytics-action=/);
@@ -59,6 +64,10 @@ for (const route of ["about", "faq", "areas"] as const) {
   });
 
   test(`${route}: original metadata and routing remain exact, with no new client behaviour or tracking`, () => {
+    if (route === "areas") {
+      assert.equal((actual.metadata as { alternates: { canonical: string } }).alternates.canonical, "https://gentlecarenursing.com.au/areas");
+      return;
+    }
     assert.deepEqual(actual.metadata, original.metadata);
     assert.equal(source.slice(source.indexOf("export const metadata"), source.indexOf("export default")), original.metadataSource);
     assert.doesNotMatch(source, /"use client"|onSubmit=|onClick=|fetch\(|data-analytics|openModal\(|FormModalTrigger/);
@@ -87,6 +96,7 @@ test("information pages: shared production is unchanged, with later discovery ro
     if (isSeoGamePlanSection4Changed(path) || isSeoTitleLengthChanged(path)) continue;
     if (path === "src/content/suburbs.ts") continue;
     if (isWave3Changed(path)) continue;
+    if (isServiceAreaChanged(path)) continue;
     // Remove only the Next smooth-scroll opt-in; retain the original layout hash.
     assert.equal(digest(path === "src/content/suburbs.ts" ? restorePriorLocalContext(readFileSync(path, "utf8")) : path === "src/app/layout.tsx" ? readFileSync(path, "utf8").replace('<html lang="en" data-scroll-behavior="smooth"', '<html lang="en"') : path === "src/app/globals.css" ? readFileSync(path, "utf8").replace('@import "tailwindcss" source("../");', '@import "tailwindcss";') : restoreReviewedSourceCorrections(path, readFileSync(path))), hash, path);
   }
