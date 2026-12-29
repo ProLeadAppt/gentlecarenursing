@@ -7,6 +7,8 @@ import { EvidencePanel } from "./EvidencePanel";
 import { FaqAccordion } from "./FaqAccordion";
 import { ServiceCtaWithModal } from "./ServiceCtaWithModal";
 import { NDIS_PAGE, DVA_PAGE, AGED_CARE_PAGE, PRIVATE_NURSING_PAGE } from "@/content/services";
+import { PRIVATE_NURSING_HOME_ANSWER } from "@/content/nursing-answers";
+import { AREAS_CONTENT } from "@/content/areas-content";
 import { CTA_LINKS, SITE_LAST_UPDATED } from "@/lib/constants";
 import { getServiceSchema, getFaqSchema, getMedicalProcedureSchema } from "@/lib/schema";
 
@@ -56,6 +58,7 @@ export function PremiumFundingCare({ pathway }: { pathway: keyof typeof pageData
             <div>
               <p className="care-eyebrow">Personalised Clinical Care</p>
               <h1 id={`${pathway}-title`}>{data.title}</h1>
+              {pathway === "private-nursing" && <h2 id="private-nursing-answer-title">{PRIVATE_NURSING_HOME_ANSWER.question}</h2>}
               {data.snippetAnswer && <p className="funding-answer">{data.snippetAnswer}</p>}
               <p className="care-lead">{data.intro}</p>
               <p className="care-updated">Last updated {data.reviewedAt ?? SITE_LAST_UPDATED}{data.reviewer ? ` · Reviewed by ${data.reviewer.name}${data.reviewer.role ? `, ${data.reviewer.role}` : ""}` : ""}</p>
@@ -112,6 +115,14 @@ export function PremiumFundingCare({ pathway }: { pathway: keyof typeof pageData
         <div className="care-wrap">
           <div className="care-section-head"><h2 id={`${pathway}-related-title`}>Related pages that help families move faster</h2><p>Useful next steps, reading, and referral paths for people comparing options.</p></div>
           <div className="care-three-columns">{data.relatedLinks!.map(link => <article className="care-related" key={link.href}><h3>{link.title}</h3>{link.description && <p>{link.description}</p>}<Link className="care-text-link" href={link.href}>Explore {link.title}<ArrowRight aria-hidden="true" /></Link></article>)}</div>
+        </div>
+      </section>}
+
+      {pathway === "dva" && <section className="care-section" aria-labelledby="dva-region-title">
+        <div className="care-wrap">
+          <p className="care-eyebrow">Sydney regions</p>
+          <div className="care-section-head"><h2 id="dva-region-title">DVA community nursing by Sydney region</h2><p>These pages cover DVA community nursing in each Sydney region. The main DVA page is the starting point for eligibility and referrals.</p></div>
+          <div className="care-three-columns">{AREAS_CONTENT.map(area => <article className="care-related" key={area.slug}><h3>{area.region}</h3><p>DVA community nursing information for {area.region}.</p><Link className="care-text-link" href={`/services/dva-community-nursing/${area.slug}`}>DVA community nursing in {area.region}<ArrowRight aria-hidden="true" /></Link></article>)}</div>
         </div>
       </section>}
 

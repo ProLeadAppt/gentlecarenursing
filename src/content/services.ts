@@ -544,7 +544,7 @@ export const PRIVATE_NURSING_PAGE: ServicePageData = {
     caption: "Private in-home nursing tailored around the person, the family, and the day-to-day routine.",
   },
   snippetAnswer:
-    "Private in-home nursing is nursing and personal care you pay for yourself (not NDIS, DVA, or aged care funded), with suitability, availability and costs confirmed before care is arranged.",
+    "Private nursing at home is nursing and personal care in a person's home that they pay for themselves, rather than through NDIS, DVA or aged care funding. Gentle Care Nursing Services provides this care across Sydney. Suitability, availability and costs are confirmed before care is arranged.",
   intro:
     "When you need nursing or personal care outside of funded programs, Gentle Care Nursing Services provides private in-home services tailored to your needs. Contact the team to discuss your care needs, location, preferred schedule and costs. Care can be arranged only once suitability and availability are confirmed. Clinical care is delivered or supervised by AHPRA-registered nurses.",
 
@@ -677,6 +677,11 @@ export const PRIVATE_NURSING_PAGE: ServicePageData = {
       href: "/blog/choosing-the-right-home-care-provider",
       description: "A guide to comparing providers and asking the right questions.",
     },
+    {
+      title: "Parkinson's disease nursing",
+      href: "/conditions/parkinsons-disease",
+      description: "In-home nursing and personal care for people living with Parkinson's.",
+    },
   ],
 };
 
@@ -684,7 +689,7 @@ export const POST_HOSPITAL_PAGE: ServicePageData = {
   title: "Post-Hospital Nursing & Care at Home",
   href: "/services/post-hospital-care",
   snippetAnswer:
-    "Post-hospital in-home nursing is support from qualified nurses and carers after someone leaves hospital, so recovery continues safely at home. Contact the team to discuss your discharge plan, care needs and availability before arranging support.",
+    "Post-hospital nursing at home is nursing and personal care after a person leaves hospital, so support continues in the home. In Sydney, this can include wound care, medication support, observations and help with daily routines, depending on the discharge plan. Suitability, visit frequency and a start date are confirmed with the team before care is arranged.",
   intro:
     "Leaving hospital can feel overwhelming. Our post-hospital nursing and care at home service helps you or your loved one recover safely and comfortably, with skilled support and clear communication from day one. Ask your treating team what referral information and care plan are needed, then confirm suitable support and a start date with us.",
   evidence: {
@@ -811,6 +816,11 @@ export const POST_HOSPITAL_PAGE: ServicePageData = {
       title: "DVA Community Nursing",
       href: "/dva",
       description: "Information to discuss with your treating team and funding body.",
+    },
+    {
+      title: "Parkinson's disease nursing",
+      href: "/conditions/parkinsons-disease",
+      description: "In-home nursing and personal care for people living with Parkinson's.",
     },
   ],
   testimonials: [],

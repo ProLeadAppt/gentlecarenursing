@@ -12,6 +12,9 @@ import { FormModalProvider } from "../src/contexts/FormModalContext";
 import { NDIS_PAGE, DVA_PAGE, AGED_CARE_PAGE, PRIVATE_NURSING_PAGE } from "../src/content/services";
 import { isWave3Changed } from "./helpers/wave3-seo-aeo";
 import { getBlogPostBySlug } from "../src/content/blog";
+import { getConditionBySlug } from "../src/content/conditions";
+import { PRIVATE_NURSING_HOME_ANSWER } from "../src/content/nursing-answers";
+import { AREAS_CONTENT } from "../src/content/areas-content";
 
 // Source parity is deliberately not a claim of clinical accuracy or provider verification.
 const render = (child: React.ReactNode) => renderToStaticMarkup(createElement(FormModalProvider, null, child));
@@ -75,13 +78,24 @@ for (const { pathway, data } of pages) {
     }
     for (const value of [data.title, ...data.whoItHelps.audiences, ...data.supportAvailable.features.flatMap(item => [item.title, item.description]), ...data.whyChoose.reasons.flatMap(item => [item.title, item.description]), ...data.faqs.flatMap(item => [item.question, item.answer])]) assert.ok(copy.includes(value), value);
     for (const paragraph of elements(html, "p")) {
-      assert.ok(text(original).includes(text(paragraph[2])), `Unexpected new paragraph: ${text(paragraph[2])}`);
+      const paragraphText = text(paragraph[2]);
+      if (pathway === "dva" && (paragraphText === "Sydney regions" || paragraphText === "These pages cover DVA community nursing in each Sydney region. The main DVA page is the starting point for eligibility and referrals." || AREAS_CONTENT.some(area => paragraphText === `DVA community nursing information for ${area.region}.`))) continue;
+      assert.ok(text(original).includes(paragraphText), `Unexpected new paragraph: ${paragraphText}`);
     }
-    assert.deepEqual(elements(html, "h3").map(match => text(match[2])), elements(original, "h3").map(match => text(match[2])));
+    if (pathway === "dva") {
+      for (const heading of elements(original, "h3").map(match => text(match[2]))) {
+        assert.ok(elements(html, "h3").map(match => text(match[2])).includes(heading), heading);
+      }
+    } else {
+      assert.deepEqual(elements(html, "h3").map(match => text(match[2])), elements(original, "h3").map(match => text(match[2])));
+    }
     assert.ok(copy.indexOf(data.snippetAnswer!) < copy.indexOf(data.intro));
     assert.ok(copy.includes("References provide general programme or service information, not provider-specific verification."));
-    assert.deepEqual(elements(html, "h2").map(match => text(match[2])), elements(original, "h2").map(match => text(match[2])), "Hero, evidence, process, who, support, related, why, FAQ, final CTA order");
-    assert.equal((html.match(/<section\b/g) ?? []).length, 9);
+    const expectedH2 = elements(original, "h2").map(match => text(match[2]));
+    if (pathway === "private-nursing") expectedH2.unshift(PRIVATE_NURSING_HOME_ANSWER.question);
+    if (pathway === "dva") expectedH2.splice(expectedH2.indexOf("Related pages that help families move faster") + 1, 0, "DVA community nursing by Sydney region");
+    assert.deepEqual(elements(html, "h2").map(match => text(match[2])), expectedH2, "Hero, evidence, process, who, support, related, why, FAQ, final CTA order");
+    assert.equal((html.match(/<section\b/g) ?? []).length, pathway === "dva" ? 10 : 9);
   });
 
   test(`${pathway}: complete evidence terms, values, source provenance and limitations remain paired`, () => {
@@ -105,10 +119,25 @@ for (const { pathway, data } of pages) {
 
   test(`${pathway}: schemas and all original destination counts are unchanged`, () => {
     assert.deepEqual(schemas(html), schemas(original));
-    assert.deepEqual(links(html).filter(href => !href.startsWith("#")).sort(), links(original).sort());
+    const currentLinks = links(html).filter(href => !href.startsWith("#")).sort();
+    const originalLinks = links(original).sort();
+    if (pathway === "dva") {
+      for (const href of originalLinks) assert.ok(currentLinks.includes(href), href);
+      for (const area of AREAS_CONTENT) assert.ok(currentLinks.includes(`/services/dva-community-nursing/${area.slug}`), area.slug);
+    } else {
+      assert.deepEqual(currentLinks, originalLinks);
+    }
     for (const href of links(html).filter(href => href.startsWith("/"))) {
       const slug = /^\/blog\/([^/]+)$/.exec(href)?.[1];
-      assert.ok(existsSync(`src/app${href === "/" ? "" : href}/page.tsx`) || (slug && existsSync("src/app/blog/[slug]/page.tsx") && getBlogPostBySlug(slug)), href);
+      const conditionSlug = /^\/conditions\/([^/]+)$/.exec(href)?.[1];
+      const regionMatch = /^\/services\/dva-community-nursing\/([^/]+)$/.exec(href);
+      assert.ok(
+        existsSync(`src/app${href === "/" ? "" : href}/page.tsx`)
+          || (slug && existsSync("src/app/blog/[slug]/page.tsx") && getBlogPostBySlug(slug))
+          || (conditionSlug && getConditionBySlug(conditionSlug) && existsSync("src/app/conditions/[condition]/page.tsx"))
+          || (regionMatch && existsSync("src/app/services/[service]/[region]/page.tsx")),
+        href,
+      );
     }
     assert.doesNotMatch(html, /AggregateRating|ReviewAction|<video\b|<iframe\b/);
   });

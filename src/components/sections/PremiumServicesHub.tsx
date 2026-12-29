@@ -111,7 +111,7 @@ export function PremiumServicesHub() {
                 <p className="care-kicker">{item.kicker}</p>
                 <h3>{item.title}</h3>
                 <p>{item.body}</p>
-                <Link className="care-text-link" href={item.href}>Explore {item.title}<ArrowRight aria-hidden="true" /></Link>
+                <Link className="care-text-link" href={item.href}>{item.href === "/private-nursing" ? "private nursing at home" : <>Explore {item.title}</>}<ArrowRight aria-hidden="true" /></Link>
               </article>
             ))}
           </div>
