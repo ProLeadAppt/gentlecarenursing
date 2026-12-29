@@ -7,10 +7,11 @@ import { focusableElements } from "@/lib/enquiry-dialog";
 import { X } from "lucide-react";
 import { useFormModal } from "@/contexts/FormModalContext";
 import { ContactForm } from "@/components/forms/ContactForm";
+import { SimpleContactForm } from "@/components/forms/SimpleContactForm";
 import { ReferralConcierge } from "@/components/forms/ReferralConcierge";
 
 export function FormModal() {
-  const { activeForm, enquirySurface, setEnquiryHost, closeModal, returnFocusRef } = useFormModal();
+  const { activeForm, enquirySurface, setEnquiryHost, closeModal, returnFocusRef, hasHomepageEnquiry } = useFormModal();
   const [retainReferralSession, setRetainReferralSession] = useState(false);
   const [retainContactSession, setRetainContactSession] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -202,7 +203,9 @@ export function FormModal() {
               <ReferralConcierge active={activeForm === "referral"} onRetainSessionChange={setRetainReferralSession} />
             )}
           </div>
-          <div data-modal-form="homepage" hidden={!homepageEnquiry} ref={homepageHostRef} />
+          <div data-modal-form="homepage" hidden={!homepageEnquiry} ref={homepageHostRef}>
+            {homepageEnquiry && hasHomepageEnquiry === false && <SimpleContactForm />}
+          </div>
           <div data-modal-form="contact" hidden={activeForm !== "contact" || homepageEnquiry}>
             {(activeForm === "contact" || retainContactSession) && !homepageEnquiry && (
               <ContactForm active={activeForm === "contact"} onRetainSessionChange={setRetainContactSession} />

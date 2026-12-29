@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container } from "./Container";
 import { SITE } from "@/lib/constants";
+import { REQUEST_CARE_FALLBACK_HREF } from "@/lib/enquiry-dialog";
 import { Phone, Mail, MapPin, Facebook, Instagram, Star } from "lucide-react";
 
 export interface FooterLink {
@@ -75,7 +76,7 @@ export function Footer({
             {/* Social + care CTA */}
             <div className="flex flex-wrap items-center gap-3">
               <Link
-                href="/referral"
+                href={REQUEST_CARE_FALLBACK_HREF}
                 className="inline-flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm font-semibold text-white hover:bg-primary hover:border-primary transition-all"
               >
                 <Star className="h-4 w-4 fill-accent text-accent" />

@@ -7,7 +7,13 @@ import { useOptionalFormModal } from "@/contexts/FormModalContext";
 
 /** One homepage enquiry form. It stays in the page without JavaScript, and moves into the dialog when Request Care opens it. */
 export function HomepageEnquiryForm() {
-  const enquiryHost = useOptionalFormModal()?.enquiryHost ?? null;
+  const modal = useOptionalFormModal();
+  const enquiryHost = modal?.enquiryHost ?? null;
+  const registerHomepageEnquiry = modal?.registerHomepageEnquiry;
+
+  useEffect(() => {
+    return registerHomepageEnquiry?.();
+  }, [registerHomepageEnquiry]);
   const [pageHost, setPageHost] = useState<HTMLDivElement | null>(null);
   const target = enquiryHost ?? pageHost;
 

@@ -23,6 +23,8 @@ interface FormModalContextValue {
   enquirySurface: EnquirySurface;
   enquiryHost: HTMLElement | null;
   setEnquiryHost: (host: HTMLElement | null) => void;
+  hasHomepageEnquiry?: boolean;
+  registerHomepageEnquiry?: () => () => void;
   openModal: (type: "referral" | "contact", ctaLocation?: string, returnFocus?: ReturnFocus | null, surface?: EnquirySurface) => void;
   returnFocusRef: RefObject<ReturnFocus | null>;
   closeModal: () => void;
@@ -34,7 +36,13 @@ export function FormModalProvider({ children }: { children: ReactNode }) {
   const [activeForm, setActiveForm] = useState<FormModalType>(null);
   const [enquirySurface, setEnquirySurface] = useState<EnquirySurface>("contact");
   const [enquiryHost, setEnquiryHost] = useState<HTMLElement | null>(null);
+  const [homepageEnquiryCount, setHomepageEnquiryCount] = useState(0);
   const returnFocusRef = useRef<ReturnFocus | null>(null);
+
+  const registerHomepageEnquiry = useCallback(() => {
+    setHomepageEnquiryCount((count) => count + 1);
+    return () => setHomepageEnquiryCount((count) => count - 1);
+  }, []);
 
   const openModal = useCallback((type: "referral" | "contact", ctaLocation?: string, returnFocus?: ReturnFocus | null, surface: EnquirySurface = "contact") => {
     // Only an explicit modal request may navigate to the existing full form.
@@ -77,6 +85,21 @@ export function FormModalProvider({ children }: { children: ReactNode }) {
               cta_location: interactive.dataset.analyticsLocation,
             });
           }
+          const header = interactive.closest("header");
+          if (header && kind === "homepage") {
+            const mobilePanel = interactive.closest<HTMLElement>("[data-mobile-navigation]");
+            const mobileToggle = mobilePanel?.id
+              ? [...header.querySelectorAll<HTMLElement>("button[aria-controls]")].find(
+                  (button) => button.getAttribute("aria-controls") === mobilePanel.id
+                )
+              : undefined;
+            if (mobileToggle) {
+              openModal("contact", "mobile_navigation", mobileToggle, kind);
+              return;
+            }
+            openModal("contact", interactive.dataset.analyticsLocation ?? "desktop_navigation", interactive, kind);
+            return;
+          }
           openModal("contact", interactive.dataset.analyticsLocation, interactive, kind);
           return;
         }
@@ -108,7 +131,7 @@ export function FormModalProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <FormModalContext.Provider value={{ activeForm, enquirySurface, enquiryHost, setEnquiryHost, openModal, closeModal, returnFocusRef }}>
+    <FormModalContext.Provider value={{ activeForm, enquirySurface, enquiryHost, setEnquiryHost, hasHomepageEnquiry: homepageEnquiryCount > 0, registerHomepageEnquiry, openModal, closeModal, returnFocusRef }}>
       {children}
     </FormModalContext.Provider>
   );

@@ -4,6 +4,11 @@
  * service-area-redirects.test.ts and the updated route assertions.
  */
 export const SERVICE_AREA_CHANGED = [
+  "src/components/layout/Nav.tsx",
+  "src/components/layout/MobileCta.tsx",
+  "src/components/forms/HomepageEnquiryForm.tsx",
+  "src/components/ui/FormModalTrigger.tsx",
+  "src/lib/enquiry-dialog.ts",
   "next.config.ts",
   "public/ai-index.json",
   "public/llms-full.txt",

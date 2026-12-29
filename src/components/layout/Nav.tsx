@@ -8,6 +8,7 @@ import { Menu, X, ChevronDown, Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SITE, CTA_LINKS } from "@/lib/constants";
 import { useFormModal } from "@/contexts/FormModalContext";
+import { REQUEST_CARE_FALLBACK_HREF } from "@/lib/enquiry-dialog";
 import type { NavItem } from "@/types";
 
 interface NavProps {
@@ -206,12 +207,12 @@ function Navigation({ links, cta, className, pathname }: NavProps & { pathname: 
         )}
         {cta && (
           <Button 
-            href={cta.label === CTA_LINKS.requestCare.label || cta.label === CTA_LINKS.makeReferral.label ? undefined : cta.href} 
+            href={cta.label === CTA_LINKS.requestCare.label ? REQUEST_CARE_FALLBACK_HREF : cta.label === CTA_LINKS.makeReferral.label ? undefined : cta.href} 
             size="sm" 
             variant="secondary"
             onClick={
               cta.label === CTA_LINKS.requestCare.label 
-                ? () => openModal("contact", "desktop_navigation")
+                ? undefined
                 : cta.label === CTA_LINKS.makeReferral.label 
                 ? () => openModal("referral", "desktop_navigation")
                 : undefined
@@ -238,6 +239,7 @@ function Navigation({ links, cta, className, pathname }: NavProps & { pathname: 
       {/* Mobile panel */}
       <div
         id={mobilePanelId}
+        data-mobile-navigation
         className={cn(
           "fixed inset-x-0 top-[64px] z-40 overflow-y-auto border-t border-border/40 bg-white transition-all duration-200 xl:hidden",
           mobileOpen
@@ -318,12 +320,12 @@ function Navigation({ links, cta, className, pathname }: NavProps & { pathname: 
             )}
             {cta && (
               <Button
-                href={cta.label === CTA_LINKS.requestCare.label || cta.label === CTA_LINKS.makeReferral.label ? undefined : cta.href}
+                href={cta.label === CTA_LINKS.requestCare.label ? REQUEST_CARE_FALLBACK_HREF : cta.label === CTA_LINKS.makeReferral.label ? undefined : cta.href}
                 size="md"
                 className="w-full"
                 onClick={() => {
                   closeMobile();
-                  if (cta.label === CTA_LINKS.requestCare.label) openModal("contact", "mobile_navigation", mobileToggleRef.current);
+                  if (cta.label === CTA_LINKS.requestCare.label) return;
                   else if (cta.label === CTA_LINKS.makeReferral.label) openModal("referral", "mobile_navigation", mobileToggleRef.current);
                 }}
               >

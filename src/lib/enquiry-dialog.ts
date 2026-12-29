@@ -1,7 +1,9 @@
 /** Request Care links that should open the enquiry dialog when JavaScript can. */
+export const REQUEST_CARE_FALLBACK_HREF = "/#get-in-touch";
+
 export function enquiryDialogKind(href: string, label: string): "homepage" | "contact" | null {
   const text = label.replace(/\s+/g, " ").trim();
-  if (!/^Request Care\b/.test(text)) return null;
+  if (!/^Request Care\b/i.test(text)) return null;
 
   let url: URL;
   try {
@@ -11,7 +13,7 @@ export function enquiryDialogKind(href: string, label: string): "homepage" | "co
   }
 
   if (url.hash === "#get-in-touch") return "homepage";
-  if (url.pathname === "/referral" || url.pathname === "/contact") return "contact";
+  if (url.pathname === "/referral" || url.pathname === "/contact") return "homepage";
   return null;
 }
 

@@ -3,12 +3,11 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Phone } from "lucide-react";
 import { SITE } from "@/lib/constants";
-import { useFormModal } from "@/contexts/FormModalContext";
+import { REQUEST_CARE_FALLBACK_HREF } from "@/lib/enquiry-dialog";
 import { cn } from "@/lib/utils";
 
 export function MobileCta() {
   const [visible, setVisible] = useState(false);
-  const { openModal } = useFormModal();
   const lastScrollY = useRef(0);
 
   const updateVisibility = useCallback(() => {
@@ -48,15 +47,14 @@ export function MobileCta() {
             <Phone className="h-5 w-5" />
           </a>
         )}
-        <button
-          type="button"
-          onClick={() => openModal("contact", "mobile_sticky_cta")}
+        <a
+          href={REQUEST_CARE_FALLBACK_HREF}
           data-analytics-action="request_care"
           data-analytics-location="mobile_sticky_cta"
           className="flex h-12 flex-1 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-[#6b2028] font-semibold text-white shadow-[0_4px_16px_rgba(132,40,51,0.25)] transition-all duration-200 hover:shadow-[0_8px_24px_rgba(132,40,51,0.3)] active:scale-[0.98]"
         >
           Request Care
-        </button>
+        </a>
       </div>
     </div>
   );
