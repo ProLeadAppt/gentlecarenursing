@@ -8,7 +8,9 @@ import HomePageContent from "../src/components/sections/HomePageContent";
 import { PremiumFundingCare } from "../src/components/sections/PremiumFundingCare";
 import { FormModalProvider } from "../src/contexts/FormModalContext";
 import { HOMEPAGE_FAQS } from "../src/content/homepage";
-import { DVA_PAGE, PRIVATE_NURSING_PAGE } from "../src/content/services";
+import { PRIVATE_NURSING_PAGE } from "../src/content/services";
+import { DvaHubPage } from "../src/components/sections/DvaHubPage";
+import { DVA_HUB_FAQS } from "../src/content/dva-pages";
 import { getFaqSchema, getLocalBusinessSchema } from "../src/lib/schema";
 import sitemap from "../src/app/sitemap";
 
@@ -54,15 +56,21 @@ test("homepage FAQ schema matches the visible AHPRA-safe questions", () => {
 });
 
 test("DVA and private nursing pages already publish matching FAQPage schema", () => {
-  for (const [pathway, data] of [["dva", DVA_PAGE], ["private-nursing", PRIVATE_NURSING_PAGE]] as const) {
-    const html = renderToStaticMarkup(createElement(FormModalProvider, null, createElement(PremiumFundingCare, { pathway })));
-    const faq = schemas(html).find((node) => node["@type"] === "FAQPage");
-    assert.ok(faq, pathway);
-    assert.deepEqual(faq.mainEntity.map((item: { name: string }) => item.name), data.faqs.map((item) => item.question));
-    for (const item of data.faqs) {
-      assert.ok(html.includes(item.question), item.question);
-      assert.doesNotMatch(item.answer, /\$\d|24\u002f7|0401\s*670\s*374|0485\s*014\s*841/);
-    }
+  const dvaHtml = renderToStaticMarkup(createElement(FormModalProvider, null, createElement(DvaHubPage)));
+  const dvaFaq = schemas(dvaHtml).find((node) => node["@type"] === "FAQPage");
+  assert.ok(dvaFaq);
+  assert.deepEqual(dvaFaq.mainEntity.map((item: { name: string }) => item.name), DVA_HUB_FAQS.map((item) => item.question));
+  for (const item of DVA_HUB_FAQS) {
+    assert.ok(dvaHtml.includes(item.question), item.question);
+    assert.doesNotMatch(item.answer, /\$\d|24\u002f7|0401\s*670\s*374|0485\s*014\s*841/);
+  }
+  const html = renderToStaticMarkup(createElement(FormModalProvider, null, createElement(PremiumFundingCare, { pathway: "private-nursing" })));
+  const faq = schemas(html).find((node) => node["@type"] === "FAQPage");
+  assert.ok(faq);
+  assert.deepEqual(faq.mainEntity.map((item: { name: string }) => item.name), PRIVATE_NURSING_PAGE.faqs.map((item) => item.question));
+  for (const item of PRIVATE_NURSING_PAGE.faqs) {
+    assert.ok(html.includes(item.question), item.question);
+    assert.doesNotMatch(item.answer, /\$\d|24\u002f7|0401\s*670\s*374|0485\s*014\s*841/);
   }
 });
 

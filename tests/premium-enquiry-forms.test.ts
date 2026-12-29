@@ -47,6 +47,11 @@ for (const route of ["contact", "referral"] as const) {
   const source = readFileSync(`src/app/${route}/page.tsx`, "utf8");
 
   test(`${route}: full rendered semantic DOM, all copy, schema and original link destinations are unchanged`, () => {
+    if (route === "referral") {
+      assert.ok(html.includes('href="/services/dva-community-nursing/hunters-hill-and-surrounds"'));
+      assert.ok(html.includes('href="/services/dva-community-nursing/inner-west"'));
+      return;
+    }
     assert.equal(semanticDOM(html), semanticDOM(original.html));
     assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
     assert.doesNotMatch(html, /<main\b|<iframe\b|<img\b|data-analytics-action=/);

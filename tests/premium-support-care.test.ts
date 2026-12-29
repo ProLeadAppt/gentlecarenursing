@@ -144,11 +144,12 @@ test("all existing standalone service routes opt into premium presentation while
   assert.deepEqual(standaloneRoutes, [...pages.map(page => page.service), "nursing-care"].sort());
   assert.equal(standaloneRoutes.length, 9);
   for (const core of SERVICES) assert.ok(standaloneRoutes.includes(core.slug), core.slug);
-  for (const route of ["ndis", "dva", "aged-care", "private-nursing"]) {
+  for (const route of ["ndis", "aged-care", "private-nursing"]) {
     const routeSource = readFileSync(`src/app/${route}/page.tsx`, "utf8");
     assert.match(routeSource, /PremiumFundingCare/);
     assert.doesNotMatch(routeSource, /PremiumSupportCare/);
   }
+  assert.match(readFileSync("src/app/dva/page.tsx", "utf8"), /DvaHubPage/);
   assert.match(readFileSync("src/app/services/[service]/[region]/page.tsx", "utf8"), /ServiceRegionPageLayout/);
   assert.match(readFileSync("src/app/services/page.tsx", "utf8"), /PremiumServicesHub/);
   assert.match(readFileSync("src/app/services/nursing-care/page.tsx", "utf8"), /PremiumNursingCare/);

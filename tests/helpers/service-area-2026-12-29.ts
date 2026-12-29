@@ -38,12 +38,23 @@ export const SERVICE_AREA_CHANGED = [
   "src/content/topical-map.ts",
   "src/lib/schema.ts",
   "src/lib/sitemap-dates.ts",
+  "src/app/dva/page.tsx",
+  "src/app/referral/page.tsx",
+  "src/app/sitemap.ts",
+  "src/app/services/[service]/[region]/page.tsx",
+  "src/components/sections/ServiceRegionPageLayout.tsx",
+  "src/components/sections/FaqAccordion.tsx",
+  "src/components/sections/FaqPreview.tsx",
 ] as const;
 
 export const SERVICE_AREA_ADDED = [
   "src/content/out-of-area-redirects.ts",
   "src/components/forms/HomepageEnquiryForm.tsx",
   "src/lib/enquiry-dialog.ts",
+  "src/content/dva-pages.ts",
+  "src/components/sections/DvaHubPage.tsx",
+  "src/components/sections/DvaAreaPage.tsx",
+  "src/app/dva/dva-pages.css",
 ] as const;
 
 export function isServiceAreaChanged(path: string) {

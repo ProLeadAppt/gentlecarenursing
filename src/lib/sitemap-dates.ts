@@ -14,7 +14,7 @@ export const SITEMAP_LASTMOD = {
   "/services/overnight-support": "2026-12-14",
   "/services/community-participation": "2026-12-14",
   "/ndis": "2026-12-14",
-  "/dva": "2026-12-14",
+  "/dva": "2026-12-29",
   "/aged-care": "2026-12-14",
   "/private-nursing": "2026-12-14",
   "/community-nursing": "2026-12-12",

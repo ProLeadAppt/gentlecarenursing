@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { SectionHeader } from "./SectionHeader";
@@ -8,7 +9,7 @@ import { Button } from "@/components/ui/Button";
 interface FaqPreviewProps {
   title?: string;
   subtitle?: string;
-  items: readonly { id: string; question: string; answer: string }[];
+  items: readonly { id: string; question: string; answer: ReactNode }[];
   viewAllHref?: string;
   viewAllLabel?: string;
   /** Optional section background variant (used by homepage for alternation) */

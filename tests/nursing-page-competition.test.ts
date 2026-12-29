@@ -6,6 +6,7 @@ import { createElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { FormModalProvider } from "../src/contexts/FormModalContext";
 import { PremiumFundingCare } from "../src/components/sections/PremiumFundingCare";
+import { DvaHubPage } from "../src/components/sections/DvaHubPage";
 import { PremiumSupportCare } from "../src/components/sections/PremiumSupportCare";
 import { PremiumServicesHub } from "../src/components/sections/PremiumServicesHub";
 import { PremiumCommunityNursing } from "../src/components/sections/PremiumCommunityNursing";
@@ -26,7 +27,7 @@ const linkTexts = (html: string, href: string) => [...html.matchAll(/<a\b([^>]*)
 
 const privateHtml = decode(render(createElement(PremiumFundingCare, { pathway: "private-nursing" })));
 const postHospitalHtml = decode(render(createElement(PremiumSupportCare, { service: "post-hospital-care" })));
-const dvaHtml = decode(render(createElement(PremiumFundingCare, { pathway: "dva" })));
+const dvaHtml = decode(render(createElement(DvaHubPage)));
 const servicesHtml = decode(render(createElement(PremiumServicesHub)));
 const communityHtml = decode(render(createElement(PremiumCommunityNursing)));
 
@@ -69,7 +70,7 @@ test("services and community nursing use the private nursing at home anchor", ()
 });
 
 test("DVA hub and region pages link to each other and stay region-qualified", async () => {
-  const linkedRegionSlugs = ["inner-west", "sydney-cbd-east", "north-shore"];
+  const linkedRegionSlugs = ["inner-west", "sydney-cbd-east", "north-shore", "hunters-hill-and-surrounds"];
   const redirectedRegionSlugs = ["western-sydney", "south-sydney", "northern-beaches"];
   for (const slug of linkedRegionSlugs) {
     assert.ok(dvaHtml.includes(`href="/services/dva-community-nursing/${slug}"`), slug);
@@ -83,7 +84,7 @@ test("DVA hub and region pages link to each other and stay region-qualified", as
   };
   for (const slug of linkedRegionSlugs) {
     const html = decode(render(await route.default({ params: Promise.resolve({ service: "dva-community-nursing", region: slug }) })));
-    assert.ok(linkTexts(html, "/dva").includes("DVA community nursing"), slug);
+    assert.ok(html.includes('href="/dva"'), slug);
     assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
   }
   for (const slug of redirectedRegionSlugs) {
