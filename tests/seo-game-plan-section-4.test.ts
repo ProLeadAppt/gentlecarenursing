@@ -88,7 +88,7 @@ test("community nursing schema, funding paths, regions and visible questions are
   assert.ok(service);
   assert.equal(service.provider["@id"], "https://gentlecarenursing.com.au/#organization");
   assert.equal(service.url, "https://gentlecarenursing.com.au/community-nursing");
-  for (const name of ["Sydney", "Inner West", "Sydney CBD & East", "North Shore", "Western Sydney", "South Sydney", "Northern Beaches"]) {
+  for (const name of ["Sydney", "Lower North Shore", "Hunters Hill and surrounding areas", "Inner West", "Eastern Suburbs"]) {
     assert.ok(service.areaServed.some((area: { name: string }) => area.name === name), name);
   }
   assert.deepEqual(faq.mainEntity.map((item: { name: string }) => item.name), COMMUNITY_NURSING_FAQS.map((item) => item.question));
@@ -98,17 +98,18 @@ test("community nursing schema, funding paths, regions and visible questions are
     assert.ok(text(communityHtml).includes(item.answer));
   }
   for (const href of ["/ndis", "/dva", "/aged-care"]) assert.ok(communityHtml.includes(`href="${href}"`), href);
-  assert.deepEqual(AREAS_CONTENT.map((area) => area.slug), ["inner-west", "sydney-cbd-east", "north-shore", "western-sydney", "south-sydney", "northern-beaches"]);
+  assert.deepEqual(AREAS_CONTENT.map((area) => area.slug), ["north-shore", "hunters-hill-and-surrounds", "inner-west", "sydney-cbd-east"]);
   for (const area of AREAS_CONTENT) assert.ok(communityHtml.includes(`href="/areas/${area.slug}"`), area.slug);
   const urls = sitemap().map((entry) => new URL(entry.url).pathname);
   assert.ok(urls.includes("/community-nursing"));
 });
 
 test("home, nursing care, regional pages and Strathfield link the new pathways", async () => {
-  assert.deepEqual(linkTexts(homeHtml, "/community-nursing"), ["Community nursing in Sydney"]);
-  assert.deepEqual(linkTexts(homeHtml, "/suburbs/strathfield"), ["Community nursing in Strathfield"]);
+  assert.equal(linkTexts(homeHtml, "/community-nursing").length, 0);
+  assert.equal(linkTexts(homeHtml, "/suburbs/strathfield").length, 0);
+  assert.match(readFileSync("src/components/layout/Footer.tsx", "utf8"), /href: "\/community-nursing"/);
   assert.deepEqual(linkTexts(homeHtml, "/ndis"), ["Explore NDIS nursing and support"]);
-  assert.deepEqual(linkTexts(homeHtml, "/private-nursing"), ["Private nursing and personal care", "Explore private nursing at home"]);
+  assert.deepEqual(linkTexts(homeHtml, "/private-nursing"), ["Explore private nursing at home"]);
   assert.match(nursingPage, /href="\/private-nursing"/);
   assert.match(nursingPage, /href="\/community-nursing"/);
   assert.match(nursingPage, /Private nursing at home/);

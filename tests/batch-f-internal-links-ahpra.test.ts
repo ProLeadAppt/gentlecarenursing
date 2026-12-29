@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import HomePageContent from "../src/components/sections/HomePageContent";
+import { PremiumCommunityNursing } from "../src/components/sections/PremiumCommunityNursing";
 import { PremiumServicesHub } from "../src/components/sections/PremiumServicesHub";
 import { PremiumNursingCare } from "../src/components/sections/PremiumNursingCare";
 import { PremiumSupportCare } from "../src/components/sections/PremiumSupportCare";
@@ -55,9 +55,9 @@ test("nursing care and complex care publish followed links to every condition pa
   }
 });
 
-test("homepage, services hub and nursing care publish the three factual answer blocks", () => {
+test("community nursing, services hub and nursing care publish the three factual answer blocks", () => {
   const pages = [
-    decode(renderToStaticMarkup(createElement(HomePageContent))),
+    decode(render(createElement(PremiumCommunityNursing))),
     decode(render(createElement(PremiumServicesHub))),
     decode(render(createElement(PremiumNursingCare))),
   ];

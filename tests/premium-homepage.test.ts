@@ -17,7 +17,7 @@ const hash = (path: string) => createHash("sha256").update(readFileSync(path)).d
 test("premium homepage has one h1, named sections and no nested main landmark", () => {
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
   assert.doesNotMatch(html, /<main\b/);
-  assert.equal((html.match(/<section\b/g) ?? []).length, 9);
+  assert.equal((html.match(/<section\b/g) ?? []).length, 8);
   for (const match of html.matchAll(/<section[^>]*aria-labelledby="([^"]+)"/g)) {
     assert.equal((html.match(new RegExp(`id="${match[1]}"`, "g")) ?? []).length, 1);
   }
@@ -27,16 +27,16 @@ test("premium homepage has one h1, named sections and no nested main landmark", 
   for (let i = 1; i < headings.length; i++) assert.ok(headings[i] <= headings[i - 1] + 1);
 });
 
-test("both hero actions preserve inline enquiry destination and analytics hooks", () => {
+test("hero keeps one Request Care button and a Make a Referral text link", () => {
   const hero = html.slice(html.indexOf('<section'), html.indexOf('</section>'));
   const links = [...hero.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
   assert.equal(links.length, 2);
-  for (const [i, match] of links.entries()) {
-    assert.match(match[1], /href="#get-in-touch"/);
-    assert.match(match[1], /data-analytics-location="hero"/);
-    assert.ok(match[1].includes(`data-analytics-action="${i ? 'make_referral' : 'request_care'}"`));
-    assert.equal(textOnly(match[2]), i ? "Make a Referral" : "Request Care");
-  }
+  assert.match(links[0][1], /href="#get-in-touch"/);
+  assert.match(links[0][1], /data-analytics-action="request_care"/);
+  assert.equal(textOnly(links[0][2]), "Request Care");
+  assert.match(links[1][1], /href="\/referral"/);
+  assert.match(links[1][1], /data-analytics-action="make_referral"/);
+  assert.equal(textOnly(links[1][2]), "Make a Referral");
   assert.match(html, /id="get-in-touch"[^>]*aria-labelledby="get-in-touch-title"/);
   assert.match(css, /scroll-margin-top: 8rem/);
 });
@@ -53,7 +53,8 @@ test("one audience gateway retains full caveats and existing private-care route"
   assert.equal(WHO_WE_SUPPORT.items[3].href, "/private-nursing");
   assert.match(readFileSync("src/content/services.ts", "utf8"), /Private in-home nursing is nursing and personal care you pay for yourself/);
   for (const item of OUR_SERVICES.items) assert.ok(html.includes(`href="${item.href}"`));
-  for (const href of ["/services", "/areas", "/faq", "/referrers", "/blog/choosing-the-right-home-care-provider"]) assert.ok(html.includes(`href="${href}"`));
+  for (const href of ["/services", "/areas", "/faq", "/referrers", "/referral"]) assert.ok(html.includes(`href="${href}"`));
+  assert.doesNotMatch(html, /Care-Needs Guide|Not sure which page fits your situation|Plain answers/);
 });
 
 test("the actual existing enquiry form renders once with its five labelled required fields", () => {

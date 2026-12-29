@@ -69,12 +69,12 @@ test("DVA and private nursing pages already publish matching FAQPage schema", ()
 test("homepage keeps extra contextual links to DVA and private nursing", () => {
   assert.match(homeHtml, /href="\/dva"/);
   assert.match(homeHtml, /href="\/private-nursing"/);
-  assert.match(homeHtml, /DVA community nursing for eligible veterans/);
-  assert.match(homeHtml, /Private nursing and personal care/);
+  assert.match(homeHtml, /Explore DVA community nursing/);
+  assert.match(homeHtml, /Explore private nursing at home/);
 });
 
-test("built sitemap source covers 89 dated URLs", () => {
+test("built sitemap source covers 72 dated URLs", () => {
   const entries = sitemap();
-  assert.equal(entries.length, 89);
-  assert.equal(entries.filter((entry) => entry.lastModified instanceof Date).length, 89);
+  assert.equal(entries.length, 72);
+  assert.equal(entries.filter((entry) => entry.lastModified instanceof Date).length, 72);
 });

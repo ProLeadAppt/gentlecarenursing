@@ -45,7 +45,7 @@ test("fallback stays inside the explicit modal request and uses existing form pa
 test("Gemma's homepage CTAs keep their same-page form targets", () => {
   const homepage = readFileSync("src/components/sections/HomePageContent.tsx", "utf8");
   assert.match(homepage, /const REQUEST_CARE_CTA = \{ href: "#get-in-touch"/);
-  assert.match(homepage, /const REFERRAL_CTA = \{ href: "#get-in-touch"/);
+  assert.match(homepage, /const REFERRAL_CTA = \{ href: "\/referral"/);
   assert.match(homepage, /id="get-in-touch"/);
   assert.doesNotMatch(homepage, /openModal/);
 });

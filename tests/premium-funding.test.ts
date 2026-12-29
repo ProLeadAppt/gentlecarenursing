@@ -11,6 +11,7 @@ import { ServicePageLayout } from "../src/components/sections/ServicePageLayout"
 import { FormModalProvider } from "../src/contexts/FormModalContext";
 import { NDIS_PAGE, DVA_PAGE, AGED_CARE_PAGE, PRIVATE_NURSING_PAGE } from "../src/content/services";
 import { isWave3Changed } from "./helpers/wave3-seo-aeo";
+import { isServiceAreaChanged } from "./helpers/service-area-2026-12-29";
 import { getBlogPostBySlug } from "../src/content/blog";
 
 // Source parity is deliberately not a claim of clinical accuracy or provider verification.
@@ -56,6 +57,7 @@ test("funding presentation leaves shared data, schemas, analytics, modal/FAQ cod
     // sameAs cleanup is covered in schema.test.ts.
     if (path === "src/lib/schema.ts") continue;
     if (isWave3Changed(path)) continue;
+    if (isServiceAreaChanged(path)) continue;
     assert.equal(digest(path === "src/app/globals.css" ? readFileSync(path, "utf8").replace('@import "tailwindcss" source("../");', '@import "tailwindcss";') : restoreReviewedSourceCorrections(path, readFileSync(path))), hash, path);
   }
 });
