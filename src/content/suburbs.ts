@@ -385,7 +385,7 @@ export const SUBURBS: readonly SuburbEntry[] = [
       {
         heading: "What local facts does the Chatswood page use?",
         body:
-          "Chatswood (2067) is in Willoughby City Council and is grouped with the North Shore on this website. The published local context describes Chatswood as a major North Shore commercial and residential centre with a strong multicultural population, particularly Chinese and Korean. Neighbouring suburbs named here are Willoughby, Lane Cove and North Sydney. North Sydney, Lane Cove, Willoughby and Neutral Bay are also on the North Shore region page.",
+          "Chatswood (2067) is in Willoughby City Council and is grouped with the Lower North Shore on this website. The published local context describes Chatswood as a major North Shore commercial and residential centre with a strong multicultural population, particularly Chinese and Korean. Neighbouring suburbs named here are Willoughby, Lane Cove and North Sydney. North Sydney, Lane Cove, Willoughby and Neutral Bay are also on the Lower North Shore region page.",
       },
       {
         heading: "Which hospitals are named for Chatswood residents?",
@@ -395,12 +395,12 @@ export const SUBURBS: readonly SuburbEntry[] = [
       {
         heading: "How can a Chatswood family ask about NDIS or aged care at home?",
         body:
-          "A Chatswood enquiry can ask about NDIS in-home nursing, aged care at home, DVA Community Nursing or private nursing. Share the suburb, the support requested and the preferred timing. The North Shore region page is the wider page if care is needed in Lane Cove, Willoughby or North Sydney rather than Chatswood itself. A Chatswood enquiry should still name Chatswood when that is the suburb where visits would happen.",
+          "A Chatswood enquiry can ask about NDIS in-home nursing, aged care at home, DVA Community Nursing or private nursing. Share the suburb, the support requested and the preferred timing. The Lower North Shore region page is the wider page if care is needed in Lane Cove, Willoughby or North Sydney rather than Chatswood itself. A Chatswood enquiry should still name Chatswood when that is the suburb where visits would happen.",
       },
       {
-        heading: "Which North Shore pages can I open from Chatswood?",
+        heading: "Which Lower North Shore pages can I open from Chatswood?",
         body:
-          "Mosman is the other North Shore suburb with its own page. Willoughby, Lane Cove and North Sydney are named as Chatswood neighbours. Neutral Bay is on the North Shore region page. If care is needed in Willoughby, Lane Cove, North Sydney or Neutral Bay, name that suburb. Chatswood remains the page for Chatswood addresses in Willoughby City Council.",
+          "Mosman is the other Lower North Shore suburb with its own page. Willoughby, Lane Cove and North Sydney are named as Chatswood neighbours. Neutral Bay is on the Lower North Shore region page. If care is needed in Willoughby, Lane Cove, North Sydney or Neutral Bay, name that suburb. Chatswood remains the page for Chatswood addresses in Willoughby City Council.",
       },
     ],
     faqs: [
@@ -408,7 +408,7 @@ export const SUBURBS: readonly SuburbEntry[] = [
         id: "chatswood-council",
         question: "Which council is Chatswood in?",
         answer:
-          "Chatswood (2067) is in Willoughby City Council. On this website it is grouped with the North Shore, alongside suburb pages for Mosman and region coverage that includes North Sydney, Lane Cove, Willoughby and Neutral Bay.",
+          "Chatswood (2067) is in Willoughby City Council. On this website it is grouped with the Lower North Shore, alongside suburb pages for Mosman and region coverage that includes North Sydney, Lane Cove, Willoughby and Neutral Bay.",
       },
       {
         id: "chatswood-hospitals",
@@ -450,12 +450,12 @@ export const SUBURBS: readonly SuburbEntry[] = [
       {
         heading: "Which hospitals are named on the Mosman page?",
         body:
-          "This page names Royal North Shore Hospital (RNSH), North Shore Private Hospital and Mater Hospital. The existing local context says many residents access private hospitals (Mater, North Shore Private) alongside public services at RNSH. Those names help people place Mosman on the North Shore. They are not a partnership claim.",
+          "This page names Royal North Shore Hospital (RNSH), North Shore Private Hospital and Mater Hospital. The existing local context says many residents access private hospitals (Mater, North Shore Private) alongside public services at RNSH. Those names help people place Mosman on the Lower North Shore. They are not a partnership claim.",
       },
       {
         heading: "Which nearby suburbs sit with Mosman?",
         body:
-          "Neighbouring suburbs named on this page are Neutral Bay, Cremorne and North Sydney. Neutral Bay and North Sydney are also listed on the North Shore region page. Cremorne does not have its own suburb page. If care is needed in one of those suburbs, name that suburb in the enquiry rather than only naming Mosman. Mosman remains the suburb page for Mosman Council addresses.",
+          "Neighbouring suburbs named on this page are Neutral Bay, Cremorne and North Sydney. Neutral Bay and North Sydney are also listed on the Lower North Shore region page. Cremorne does not have its own suburb page. If care is needed in one of those suburbs, name that suburb in the enquiry rather than only naming Mosman. Mosman remains the suburb page for Mosman Council addresses.",
       },
       {
         heading: "How is Mosman different from Chatswood on this website?",
@@ -474,7 +474,7 @@ export const SUBURBS: readonly SuburbEntry[] = [
         id: "mosman-council",
         question: "Is Mosman part of Willoughby City Council?",
         answer:
-          "No. Mosman (2088) is in Mosman Council. Chatswood, the other North Shore suburb with its own page, is in Willoughby City Council. Both sit in the North Shore region used on this website.",
+          "No. Mosman (2088) is in Mosman Council. Chatswood, the other Lower North Shore suburb with its own page, is in Willoughby City Council. Both sit in the Lower North Shore region used on this website.",
       },
       {
         id: "mosman-hospitals",

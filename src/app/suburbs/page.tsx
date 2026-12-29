@@ -92,7 +92,7 @@ export default function SuburbsIndexPage() {
       <Section size="md" variant="default" className="discovery-directory">
         <Container size="md" className="space-y-10">
           {AREAS_SERVED.map((area) => {
-            const suburbsInRegion = servedPages.filter((s) => s.region === area.region || (area.slug === "north-shore" && s.region === "North Shore") || (area.slug === "inner-west" && s.region === "Inner West"));
+            const suburbsInRegion = servedPages.filter((s) => s.region === area.region || (area.slug === "inner-west" && s.region === "Inner West"));
             if (suburbsInRegion.length === 0) return null;
             return (
               <section
