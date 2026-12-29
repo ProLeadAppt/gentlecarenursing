@@ -9,6 +9,7 @@ import { ServiceCtaWithModal } from "./ServiceCtaWithModal";
 import { NDIS_PAGE, DVA_PAGE, AGED_CARE_PAGE, PRIVATE_NURSING_PAGE } from "@/content/services";
 import { PRIVATE_NURSING_HOME_ANSWER } from "@/content/nursing-answers";
 import { AREAS_CONTENT } from "@/content/areas-content";
+import { AREA_LINK_PHRASES, AREAS_SERVED } from "@/content/areas-served";
 import { CTA_LINKS, SITE_LAST_UPDATED } from "@/lib/constants";
 import { getServiceSchema, getFaqSchema, getMedicalProcedureSchema } from "@/lib/schema";
 
@@ -113,6 +114,13 @@ export function PremiumFundingCare({ pathway }: { pathway: keyof typeof pageData
           <div className="care-feature-grid">{data.supportAvailable.features.map((feature, index) => <article className="care-feature" key={feature.title}><span className="care-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><h3>{feature.title}</h3><p>{feature.description}</p></article>)}</div>
         </div>
       </section>
+
+      {pathway === "ndis" && <section className="care-section" aria-labelledby="ndis-area-title">
+        <div className="care-wrap">
+          <div className="care-section-head"><h2 id="ndis-area-title">NDIS support by area</h2></div>
+          <ul className="care-audiences">{AREAS_SERVED.map(area => <li key={area.slug}><Link className="care-text-link" href={`/services/ndis-services/${area.slug}`}>NDIS nursing in {AREA_LINK_PHRASES[area.slug]}<ArrowRight aria-hidden="true" /></Link></li>)}</ul>
+        </div>
+      </section>}
 
       {(data.relatedLinks?.length ?? 0) > 0 && <section className="care-section" aria-labelledby={`${pathway}-related-title`}>
         <div className="care-wrap">

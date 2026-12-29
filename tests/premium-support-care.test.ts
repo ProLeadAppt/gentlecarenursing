@@ -73,7 +73,8 @@ for (const { service, data } of pages) {
       const generatedBlogRoute = blogSlug && existsSync("src/app/blog/[slug]/page.tsx") && getBlogPostBySlug(blogSlug);
       const conditionSlug = /^\/conditions\/([^/]+)$/.exec(href)?.[1];
       const generatedConditionRoute = Boolean(conditionSlug && getConditionBySlug(conditionSlug) && existsSync("src/app/conditions/[condition]/page.tsx"));
-      assert.ok(staticRoute || generatedBlogRoute || generatedConditionRoute, href);
+      const regionRoute = /^\/services\/[^/]+\/[^/]+$/.test(href) && existsSync("src/app/services/[service]/[region]/page.tsx");
+      assert.ok(staticRoute || generatedBlogRoute || generatedConditionRoute || regionRoute, href);
     }
     assert.equal(data.image, undefined, "Existing service images need explicit presentation and parity coverage if introduced later");
     assert.doesNotMatch(html, /AggregateRating|ReviewAction|<img\b|<video\b|<iframe\b/);

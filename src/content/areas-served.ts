@@ -19,6 +19,14 @@ export const SERVICE_AREA_FAQ_ANSWER =
   "Gentle Care Nursing Services provides in-home nursing and personal care across the Lower North Shore, Hunters Hill and surrounding areas, the Inner West, and the Eastern Suburbs. Served suburbs include Randwick, Bondi, Sydney CBD and Surry Hills in the Eastern Suburbs, and Ashfield, Homebush and Croydon in the Inner West. If you are not sure whether we cover your suburb, please call 1300 004 267 and our team will confirm.";
 
 
+/** Area names used in Tessa's 29 December 2026 internal-link anchors. */
+export const AREA_LINK_PHRASES: Record<string, string> = {
+  "north-shore": "the Lower North Shore",
+  "hunters-hill-and-surrounds": "Hunters Hill and surrounding areas",
+  "inner-west": "the Inner West",
+  "sydney-cbd-east": "the Eastern Suburbs",
+};
+
 export const AREAS_SERVED: readonly AreaGroup[] = [
   {
     region: "Lower North Shore",

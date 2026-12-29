@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import type { ServiceRegionPageData } from "@/content/service-regions";
 import { SERVICES as SERVICE_REGION_SERVICES } from "@/content/service-regions";
-import { AreaSiblingServices } from "./AreaSiblingServices";
+import { AREA_LINK_PHRASES } from "@/content/areas-served";
 
 interface Props {
   data: ServiceRegionPageData;
@@ -444,17 +444,23 @@ export function ServiceRegionPageLayout({ data }: Props) {
                 label={`${s.shortTitle} in ${region.region}`}
               />
             ))}
+            {service.slug === "in-home-nursing-care" && (
+              <RelatedLink
+                href={`/services/ndis-services/${region.slug}`}
+                label={`NDIS in-home nursing in ${AREA_LINK_PHRASES[region.slug]}`}
+              />
+            )}
+            {service.slug === "complex-care-support" && (
+              <RelatedLink
+                href={`/services/personal-care-daily-living/${region.slug}`}
+                label={`Personal care and daily living in ${AREA_LINK_PHRASES[region.slug]}`}
+              />
+            )}
             <RelatedLink href="/about" label="About Gentle Care Nursing" />
             <RelatedLink href="/contact" label="Contact us" />
           </div>
         </Container>
       </Section>
-
-      <AreaSiblingServices
-        serviceSlug={service.slug}
-        regionSlug={region.slug}
-        regionName={region.region}
-      />
 
       <div className="region-cta">
         <ServiceCtaWithModal

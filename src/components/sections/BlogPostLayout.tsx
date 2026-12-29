@@ -110,6 +110,15 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
                 <BlogCard key={p.slug} post={p} />
               ))}
             </div>
+            {post.slug === "supporting-a-loved-one-after-hospital" && (
+              <p className="mt-8 text-center text-muted-foreground font-medium">
+                Read{" "}
+                <Link href="/blog/tips-for-family-carers-avoiding-burnout" className="font-semibold text-primary underline underline-offset-4">
+                  tips for family carers to avoid burnout
+                </Link>
+                .
+              </p>
+            )}
           </Container>
         </Section>
       )}

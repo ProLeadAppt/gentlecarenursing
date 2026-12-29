@@ -257,7 +257,13 @@ export default async function AreaRegionPage({ params }: Props) {
               {SERVICE_REGION_PAGES.filter((page) => page.regionSlug === area.slug).map((page) => (
                 <li key={page.path}>
                   <Link href={page.path} className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">
-                    {page.serviceSlug === "dva-community-nursing" ? AREA_DVA_ANCHORS[area.slug] : page.service.shortTitle}
+                    {page.serviceSlug === "dva-community-nursing"
+                      ? AREA_DVA_ANCHORS[area.slug]
+                      : page.serviceSlug === "ndis-services"
+                        ? `NDIS services in ${area.region}`
+                        : page.serviceSlug === "personal-care-daily-living"
+                          ? `Personal care in ${area.region}`
+                          : page.service.shortTitle}
                   </Link>
                 </li>
               ))}

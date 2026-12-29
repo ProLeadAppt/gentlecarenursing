@@ -709,15 +709,6 @@ export function getAllServiceRegionParams(): { service: string; region: string }
   }));
 }
 
-export function getSiblingServiceRegionPages(
-  serviceSlug: string,
-  regionSlug: string
-): ServiceRegionPageData[] {
-  return SERVICE_REGION_PAGES.filter(
-    (page) => page.regionSlug === regionSlug && page.serviceSlug !== serviceSlug
-  );
-}
-
 export function getServiceBySlug(slug: string): ServiceDefinition | undefined {
   return SERVICES.find((s) => s.slug === slug);
 }

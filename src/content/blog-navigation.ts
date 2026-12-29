@@ -34,6 +34,10 @@ const PLACE_LINKS: Record<BlogPost["category"], { title: string; href: string }[
     { title: "Strathfield", href: "/suburbs/strathfield" },
     { title: "Burwood", href: "/suburbs/burwood" },
     { title: "Concord", href: "/suburbs/concord" },
+    { title: "NDIS nursing in the Lower North Shore", href: "/services/ndis-services/north-shore" },
+    { title: "NDIS nursing in Hunters Hill and surrounding areas", href: "/services/ndis-services/hunters-hill-and-surrounds" },
+    { title: "NDIS nursing in the Inner West", href: "/services/ndis-services/inner-west" },
+    { title: "NDIS nursing in the Eastern Suburbs", href: "/services/ndis-services/sydney-cbd-east" },
   ],
   "aged-care": [
     { title: "Lower North Shore", href: "/areas/north-shore" },

@@ -532,11 +532,6 @@ export const AGED_CARE_PAGE: ServicePageData = {
       href: "/services/nursing-care",
       description: "Clinical support for medication, wound care, and routine observations.",
     },
-    {
-      title: "Support for family carers",
-      href: "/blog/tips-for-family-carers-avoiding-burnout",
-      description: "Signs of carer strain and practical steps families can take at home.",
-    },
   ],
 };
 
@@ -826,11 +821,6 @@ export const POST_HOSPITAL_PAGE: ServicePageData = {
       title: "Parkinson's disease nursing",
       href: "/conditions/parkinsons-disease",
       description: "In-home nursing and personal care for people living with Parkinson's.",
-    },
-    {
-      title: "Support for family carers",
-      href: "/blog/tips-for-family-carers-avoiding-burnout",
-      description: "Signs of carer strain and practical steps families can take after discharge.",
     },
   ],
   testimonials: [],

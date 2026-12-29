@@ -48,8 +48,9 @@ export const SERVICE_AREA_CHANGED = [
   "src/content/blog.ts",
   "src/app/blog/[slug]/page.tsx",
   "src/components/sections/DvaAreaPage.tsx",
-  "package.json",
-  "netlify.toml",
+  "src/components/sections/PremiumFundingCare.tsx",
+  "src/components/sections/PremiumSupportCare.tsx",
+  "src/components/sections/BlogPostLayout.tsx",
 ] as const;
 
 export const SERVICE_AREA_ADDED = [
@@ -60,7 +61,6 @@ export const SERVICE_AREA_ADDED = [
   "src/components/sections/DvaHubPage.tsx",
   "src/components/sections/DvaAreaPage.tsx",
   "src/app/dva/dva-pages.css",
-  "src/components/sections/AreaSiblingServices.tsx",
 ] as const;
 
 export function isServiceAreaChanged(path: string) {
