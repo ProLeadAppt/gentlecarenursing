@@ -129,7 +129,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col antialiased" suppressHydrationWarning>
+      <body className="flex flex-col antialiased" suppressHydrationWarning>
         <FormModalProvider>
           <a
             href="#main-content"

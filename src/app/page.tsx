@@ -30,7 +30,7 @@ export default function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(getFaqSchema([...HOMEPAGE_FAQS], { dateModified: "2026-12-19" })),
+          __html: JSON.stringify(getFaqSchema([...HOMEPAGE_FAQS], { dateModified: "2026-12-29" })),
         }}
       />
       <HomePageContent />

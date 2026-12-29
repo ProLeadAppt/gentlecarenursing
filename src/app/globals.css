@@ -118,6 +118,15 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  min-height: 0;
+}
+
+#main-content {
+  flex: 1 0 auto;
+}
+
+#site-footer {
+  margin-top: 0;
 }
 
 /* Focus states — accessibility (ring for consistency with design system) */

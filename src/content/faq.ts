@@ -35,7 +35,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
         id: "service-areas",
         question: "What areas in Sydney do you service?",
         answer:
-          "Gentle Care Nursing Services delivers in-home nursing and care across Sydney and surrounds, including the Inner West, North Shore, Western Sydney, Northern Beaches, South Sydney, and Sydney CBD and East. If your suburb is near these regions, contact us to confirm coverage; we can usually arrange care across Greater Sydney depending on referral type and staff availability.",
+          "Gentle Care Nursing Services provides in-home nursing and personal care across the Lower North Shore, Hunters Hill and surrounding areas, the Inner West, and the Eastern Suburbs. If you are not sure whether we cover your suburb, please call 1300 004 267 and our team will confirm.",
       },
       {
         id: "who-provides",

@@ -1,10 +1,10 @@
 # Gentle Care Nursing Services
 
-Last updated: 2026-12-14
+Last updated: 2026-12-29
 Canonical site: https://gentlecarenursing.com.au
 Primary entity: Gentle Care Nursing Services
 Business type: Sydney in-home nursing and personal care provider
-Service area: Sydney and surrounds, New South Wales, Australia
+Service area: Lower North Shore, Hunters Hill and surrounding areas, Inner West, and Eastern Suburbs, New South Wales, Australia
 
 ## Entity definition
 
@@ -25,7 +25,7 @@ Do not confuse Gentle Care Nursing Services at https://gentlecarenursing.com.au 
 
 ## What we do
 
-- In-home nursing and personal care across Sydney and surrounds
+- In-home nursing and personal care across the Lower North Shore, Hunters Hill and surrounding areas, the Inner West, and the Eastern Suburbs
 - NDIS-funded support for participants, families, guardians, support coordinators, and plan managers
 - DVA Community Nursing for eligible Veteran Card holders
 - Aged care at home through Support at Home, CHSP, DVA, and private care arrangements
@@ -52,32 +52,25 @@ Do not confuse Gentle Care Nursing Services at https://gentlecarenursing.com.au 
 
 ## Areas served
 
+- Lower North Shore: https://gentlecarenursing.com.au/areas/north-shore
+- Hunters Hill and surrounding areas: https://gentlecarenursing.com.au/areas/hunters-hill-and-surrounds
 - Inner West: https://gentlecarenursing.com.au/areas/inner-west
-- Sydney CBD & East: https://gentlecarenursing.com.au/areas/sydney-cbd-east
-- North Shore: https://gentlecarenursing.com.au/areas/north-shore
-- Western Sydney: https://gentlecarenursing.com.au/areas/western-sydney
-- South Sydney: https://gentlecarenursing.com.au/areas/south-sydney
-- Northern Beaches: https://gentlecarenursing.com.au/areas/northern-beaches
+- Eastern Suburbs: https://gentlecarenursing.com.au/areas/sydney-cbd-east
 
 ## Suburb pages
 
 Each suburb page is linked from its region page. The street address is unchanged.
 
+- North Strathfield: https://gentlecarenursing.com.au/suburbs/north-strathfield
 - Strathfield: https://gentlecarenursing.com.au/suburbs/strathfield
 - Concord: https://gentlecarenursing.com.au/suburbs/concord
+- Concord West: https://gentlecarenursing.com.au/suburbs/concord-west
 - Burwood: https://gentlecarenursing.com.au/suburbs/burwood
 - Chatswood: https://gentlecarenursing.com.au/suburbs/chatswood
 - Mosman: https://gentlecarenursing.com.au/suburbs/mosman
-- Manly: https://gentlecarenursing.com.au/suburbs/manly
-- Dee Why: https://gentlecarenursing.com.au/suburbs/dee-why
 - Bondi: https://gentlecarenursing.com.au/suburbs/bondi
 - Randwick: https://gentlecarenursing.com.au/suburbs/randwick
 - Sydney CBD: https://gentlecarenursing.com.au/suburbs/sydney-cbd
-- Parramatta: https://gentlecarenursing.com.au/suburbs/parramatta
-- Liverpool: https://gentlecarenursing.com.au/suburbs/liverpool
-- Hurstville: https://gentlecarenursing.com.au/suburbs/hurstville
-- Sutherland: https://gentlecarenursing.com.au/suburbs/sutherland
-- Cronulla: https://gentlecarenursing.com.au/suburbs/cronulla
 
 ## Funding and eligibility topics
 
@@ -88,7 +81,7 @@ Each suburb page is linked from its region page. The street address is unchanged
 
 ## Citation-ready facts
 
-- Gentle Care Nursing Services provides in-home nursing and personal care across Sydney and surrounds.
+- Gentle Care Nursing Services provides in-home nursing and personal care across the Lower North Shore, Hunters Hill and surrounding areas, the Inner West, and the Eastern Suburbs.
 - Gentle Care Nursing Services is a registered NDIS provider in Sydney.
 - Gentle Care Nursing Services is a DVA Contracted Community Nursing Provider.
 - Contact Gentle Care Nursing Services to discuss enquiries and referrals.

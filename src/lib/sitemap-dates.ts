@@ -5,7 +5,7 @@
  */
 
 export const SITEMAP_LASTMOD = {
-  "/": "2026-12-19",
+  "/": "2026-12-29",
   "/about": "2026-12-12",
   "/services": "2026-12-12",
   "/services/nursing-care": "2026-12-14",
@@ -28,15 +28,15 @@ export const SITEMAP_LASTMOD = {
   "/faq": "2026-12-12",
   "/privacy": "2026-11-27",
   "/terms": "2026-11-27",
-  "/areas": "2026-12-14",
-  "/suburbs": "2026-12-12",
+  "/areas": "2026-12-29",
+  "/suburbs": "2026-12-29",
   "/conditions": "2026-12-12",
   "/blog": "2026-12-17",
 } as const;
 
-export const AREA_LASTMOD = "2026-12-14";
-export const SUBURB_LASTMOD = "2026-12-20";
-export const SERVICE_REGION_LASTMOD = "2026-12-14";
+export const AREA_LASTMOD = "2026-12-29";
+export const SUBURB_LASTMOD = "2026-12-29";
+export const SERVICE_REGION_LASTMOD = "2026-12-29";
 export const CONDITION_LASTMOD = "2026-12-12";
 
 export function sitemapDate(isoDate: string): Date {

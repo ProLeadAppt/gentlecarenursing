@@ -106,7 +106,7 @@ export const NDIS_PAGE: ServicePageData = {
     intro: "Citable facts for NDIS participants, support coordinators, plan managers, and families looking at providers in Sydney.",
     items: [
       { label: "Registration", value: "Registered NDIS provider, compliant with the NDIS Quality and Safeguards Commission.", icon: "registration", references: [NDIS_SOURCE] },
-      { label: "Service area", value: "Sydney and surrounds, including Inner West, North Shore, Northern Beaches, Western Sydney, South Sydney, CBD and East.", icon: "area", references: [INTERNAL_SOURCE] },
+      { label: "Service area", value: "The Lower North Shore, Hunters Hill and surrounding areas, the Inner West, and the Eastern Suburbs.", icon: "area", references: [INTERNAL_SOURCE] },
       { label: "Enquiries and referrals", value: "Contact us to discuss NDIS support. Urgent referrals are prioritised.", icon: "response", references: [NDIS_SOURCE] },
       { label: "Plan management", value: "We work with NDIA-managed, plan-managed, and self-managed participants.", icon: "funding", references: [INTERNAL_SOURCE] },
       { label: "Funding categories", value: "Core Supports (Assistance with Daily Life) and Capacity Building line items, where applicable.", icon: "funding", references: [INTERNAL_SOURCE] },
@@ -256,7 +256,7 @@ export const DVA_PAGE: ServicePageData = {
       { label: "Contract status", value: "DVA Contracted Community Nursing Provider, delivering services under the DVA Community Nursing programme.", icon: "registration", references: [DVA_SOURCE] },
       { label: "Eligibility", value: "Eligible Veteran Card holders (Gold Card; White Card in some cases) with a referral from a GP or treating doctor.", icon: "credential" },
       { label: "Out-of-pocket cost", value: "No out-of-pocket cost for clinically required, DVA-approved care, and claims are submitted directly to DVA.", icon: "funding", references: [DVA_SOURCE] },
-      { label: "Service area", value: "Sydney and surrounds, with visits coordinated around real driving distances and household preferences.", icon: "area", references: [INTERNAL_SOURCE] },
+      { label: "Service area", value: "The Lower North Shore, Hunters Hill and surrounding areas, the Inner West, and the Eastern Suburbs.", icon: "area", references: [INTERNAL_SOURCE] },
       { label: "Enquiries and referrals", value: "Contact us to discuss a referral. Post-hospital referrals are prioritised.", icon: "response", references: [INTERNAL_SOURCE] },
       { label: "Scope of support", value: "Wound care, medication management, continence and catheter care, chronic disease monitoring, and personal care where part of approved care.", icon: "scope", references: [INTERNAL_SOURCE] },
     ],
@@ -407,7 +407,7 @@ export const AGED_CARE_PAGE: ServicePageData = {
     intro: "Citable facts for older Australians, families, hospital discharge planners, and GPs arranging in-home aged care across Sydney.",
     items: [
       { label: "Funding accepted", value: "Support at Home, Commonwealth Home Support Programme (CHSP), DVA Community Nursing, and private fee-for-service.", icon: "funding", references: [DVA_SOURCE, AGED_CARE_SOURCE] },
-      { label: "Service area", value: "Sydney and surrounds, including the Inner West, North Shore, Northern Beaches, Western Sydney, and CBD and East.", icon: "area", references: [INTERNAL_SOURCE] },
+      { label: "Service area", value: "The Lower North Shore, Hunters Hill and surrounding areas, the Inner West, and the Eastern Suburbs.", icon: "area", references: [INTERNAL_SOURCE] },
       { label: "Enquiries and referrals", value: "Contact us to discuss your care needs. Hospital-discharge referrals are prioritised.", icon: "response", references: [INTERNAL_SOURCE] },
       { label: "Assessment pathway", value: "We can work with My Aged Care assessment outcomes (ACAT/ACAS) and existing aged care packages.", icon: "credential", references: [AGED_CARE_SOURCE] },
       { label: "Scope of support", value: "In-home nursing, personal care, medication support, post-hospital recovery, and wellness checks.", icon: "scope", references: [INTERNAL_SOURCE] },
@@ -552,7 +552,7 @@ export const PRIVATE_NURSING_PAGE: ServicePageData = {
     heading: "Quick facts: private nursing with Gentle Care",
     intro: "Citable facts for people wanting fee-for-service nursing or personal care at home across Sydney.",
     items: [
-      { label: "Service area", value: "Sydney and surrounds. Contact the team to confirm availability for your suburb and preferred visit times.", icon: "area", references: [INTERNAL_SOURCE] },
+      { label: "Service area", value: "The Lower North Shore, Hunters Hill and surrounding areas, the Inner West, and the Eastern Suburbs. Contact the team to confirm availability for your suburb and preferred visit times.", icon: "area", references: [INTERNAL_SOURCE] },
       { label: "Enquiries and availability", value: "Tell us your care needs, suburb and preferred start date so the team can confirm suitability and availability.", icon: "response" },
       { label: "Funding model", value: "Fee-for-service private care, with optional support to supplement funded services.", icon: "funding" },
       { label: "Scope of support", value: "Nursing, personal care, post-surgical recovery, respite, and short-term or ongoing support.", icon: "scope", references: [INTERNAL_SOURCE] },
@@ -691,7 +691,7 @@ export const POST_HOSPITAL_PAGE: ServicePageData = {
     heading: "Quick facts: post-hospital care at home with Gentle Care",
     intro: "Citable facts for hospital discharge planners, GPs, families, and NDIS or DVA referrers arranging in-home recovery support across Sydney.",
     items: [
-      { label: "Service area", value: "Sydney and surrounds, including Inner West, North Shore, Northern Beaches, Western Sydney, South Sydney, CBD and East.", icon: "area", references: [INTERNAL_SOURCE] },
+      { label: "Service area", value: "The Lower North Shore, Hunters Hill and surrounding areas, the Inner West, and the Eastern Suburbs.", icon: "area", references: [INTERNAL_SOURCE] },
       { label: "Discharge planning", value: "Ask your treating team what referral information is needed. Confirm suitable support and availability before discharge.", icon: "credential" },
       { label: "Enquiries and availability", value: "Tell us your care needs, suburb and preferred start date so the team can confirm suitability and availability.", icon: "response", references: [INTERNAL_SOURCE] },
       { label: "Funding and access", value: "Confirm eligibility, provider requirements, service availability and any costs with the team and your funding body or care partner before arranging care.", icon: "funding", references: [INTERNAL_SOURCE] },
@@ -980,12 +980,12 @@ export const HOSPITAL_AT_HOME_PAGE: ServicePageData = {
   snippetAnswer:
     "Hospital-at-home and step-down care means receiving hospital-level nursing and personal care at home after an admission, so you can leave hospital sooner while your recovery continues safely with skilled support. Gentle Care Nursing Services delivers step-down support across Sydney that complements NSW Health Hospital in the Home (HITH) and Out of Hospital Care pathways, in coordination with discharge teams at major Sydney hospitals.",
   intro:
-    "Some people are ready to leave hospital but still need more support than a standard discharge offers. Our hospital-at-home and step-down care service brings experienced nurses and carers to you across Sydney and surrounds, working alongside discharge planners at major Sydney hospitals (RPA, Westmead, Royal North Shore, St Vincent's, Concord) and complementing NSW Health Hospital in the Home (HITH) and Out of Hospital Care frameworks, so you can keep recovering in the comfort of your own home.",
+    "Some people are ready to leave hospital but still need more support than a standard discharge offers. Our hospital-at-home and step-down care service brings experienced nurses and carers to you across the Lower North Shore, Hunters Hill and surrounding areas, the Inner West, and the Eastern Suburbs, working alongside discharge planners at major Sydney hospitals (RPA, Westmead, Royal North Shore, St Vincent's, Concord) and complementing NSW Health Hospital in the Home (HITH) and Out of Hospital Care frameworks, so you can keep recovering in the comfort of your own home.",
   evidence: {
     heading: "Quick facts: hospital-at-home & step-down care with Gentle Care",
     intro: "Citable facts for hospital discharge planners, GPs, families, and case managers arranging step-down care across Sydney.",
     items: [
-      { label: "Service area", value: "Sydney and surrounds — Inner West, North Shore, Northern Beaches, Western Sydney, South Sydney, CBD and East.", icon: "area", references: [INTERNAL_SOURCE] },
+      { label: "Service area", value: "The Lower North Shore, Hunters Hill and surrounding areas, the Inner West, and the Eastern Suburbs.", icon: "area", references: [INTERNAL_SOURCE] },
       { label: "Hospitals coordinated with", value: "Discharge planners at RPA, Westmead, Royal North Shore, St Vincent's, and Concord — among other Sydney metropolitan hospitals.", icon: "credential" },
       { label: "Care framework", value: "Step-down support that complements NSW Health Hospital in the Home (HITH) and Out of Hospital Care pathways, not a replacement for hospital-led HITH services.", icon: "credential" },
       { label: "Response window", value: "Discharge referrals prioritised, with structured visit schedules confirmed before discharge wherever possible.", icon: "response", references: [INTERNAL_SOURCE] },
@@ -1115,12 +1115,12 @@ export const PALLIATIVE_CARE_PAGE: ServicePageData = {
   snippetAnswer:
     "Palliative and end-of-life care at home is in-home nursing focused on comfort, symptom management, and family support, delivered across Sydney by experienced nurses in coordination with specialist palliative teams at services like Sacred Heart Health Service (St Vincent's), RPA, and Sydney Local Health District community palliative care.",
   intro:
-    "Facing a serious illness or the end of life is never easy. Our palliative and end-of-life support at home focuses on comfort, dignity, and calm, delivered across Sydney and surrounds in coordination with specialist palliative care teams — including Sacred Heart Palliative Care at St Vincent's, RPA Palliative Care, and Sydney Local Health District community palliative services — so more of your energy can go into being together.",
+    "Facing a serious illness or the end of life is never easy. Our palliative and end-of-life support at home focuses on comfort, dignity, and calm, delivered across the Lower North Shore, Hunters Hill and surrounding areas, the Inner West, and the Eastern Suburbs in coordination with specialist palliative care teams, including Sacred Heart Palliative Care at St Vincent's, RPA Palliative Care, and Sydney Local Health District community palliative services, so more of your energy can go into being together.",
   evidence: {
     heading: "Quick facts: palliative care at home with Gentle Care",
     intro: "Citable facts for families, GPs, specialist palliative care teams, and hospital discharge planners arranging in-home palliative support across Sydney.",
     items: [
-      { label: "Service area", value: "Sydney and surrounds — Inner West, North Shore, Northern Beaches, Western Sydney, South Sydney, CBD and East.", icon: "area", references: [INTERNAL_SOURCE] },
+      { label: "Service area", value: "The Lower North Shore, Hunters Hill and surrounding areas, the Inner West, and the Eastern Suburbs.", icon: "area", references: [INTERNAL_SOURCE] },
       { label: "Coordination", value: "We work alongside specialist palliative care teams (e.g. Sacred Heart at St Vincent's, RPA, SLHD community palliative care) and treating GPs.", icon: "credential" },
       { label: "Enquiries and referrals", value: "Referrals from palliative care teams and hospital discharge planners are prioritised.", icon: "response", references: [INTERNAL_SOURCE] },
       { label: "Funding accepted", value: "Aged care (Support at Home, CHSP), DVA, NDIS where palliative needs are funded under the plan, and private fee-for-service.", icon: "funding", references: [NDIS_SOURCE, DVA_SOURCE, AGED_CARE_SOURCE] },
@@ -1259,7 +1259,7 @@ export const NURSING_CARE_PAGE: ServicePageData = {
     items: [
       { label: "Clinical staffing", value: "Clinical care delivered or supervised by AHPRA-registered nurses with significant Australian healthcare experience.", icon: "credential", references: [INTERNAL_SOURCE] },
       { label: "Registration", value: "Registered NDIS provider and DVA Contracted Community Nursing Provider.", icon: "registration", references: [NDIS_SOURCE, DVA_SOURCE] },
-      { label: "Service area", value: "Sydney and surrounds, with visits scheduled around real travel distances and household routines.", icon: "area", references: [INTERNAL_SOURCE] },
+      { label: "Service area", value: "The Lower North Shore, Hunters Hill and surrounding areas, the Inner West, and the Eastern Suburbs.", icon: "area", references: [INTERNAL_SOURCE] },
       { label: "Enquiries and referrals", value: "Contact us to discuss nursing care. Urgent referrals are prioritised.", icon: "response", references: [INTERNAL_SOURCE] },
       { label: "Funding accepted", value: "NDIS, DVA Community Nursing, aged care (Support at Home, CHSP), and private fee-for-service.", icon: "funding", references: [NDIS_SOURCE, DVA_SOURCE, AGED_CARE_SOURCE] },
       { label: "Scope of nursing", value: "Wound care, medication management, chronic disease monitoring, complex care (PEG, tracheostomy, catheter), post-surgical and palliative support.", icon: "scope" },
@@ -1399,7 +1399,7 @@ export const PERSONAL_CARE_PAGE: ServicePageData = {
     heading: "Quick facts: personal care with Gentle Care",
     intro: "Citable facts for families, coordinators, and referrers looking for respectful personal care at home in Sydney.",
     items: [
-      { label: "Service area", value: "Sydney and surrounds — visits coordinated around your suburb, routine, and preferred timing.", icon: "area", references: [INTERNAL_SOURCE] },
+      { label: "Service area", value: "The Lower North Shore, Hunters Hill and surrounding areas, the Inner West, and the Eastern Suburbs.", icon: "area", references: [INTERNAL_SOURCE] },
       { label: "Visit style", value: "Consistent carers wherever possible, so private routines don’t need to be re-explained every visit.", icon: "credential" },
       { label: "Privacy", value: "Support is delivered with discretion, dignity, and minimal intrusion into your home life.", icon: "scope" },
       { label: "Funding accepted", value: "NDIS, DVA, aged care packages, and private fee-for-service depending on your situation.", icon: "funding", references: [NDIS_SOURCE, DVA_SOURCE, AGED_CARE_SOURCE] },
@@ -1534,7 +1534,7 @@ export const DAILY_LIVING_PAGE: ServicePageData = {
     heading: "Quick facts: daily living support with Gentle Care",
     intro: "Citable facts for NDIS participants, older adults, and families who need practical help at home.",
     items: [
-      { label: "Service area", value: "Sydney and surrounds, with support scheduled around your weekly routine and household needs.", icon: "area", references: [INTERNAL_SOURCE] },
+      { label: "Service area", value: "The Lower North Shore, Hunters Hill and surrounding areas, the Inner West, and the Eastern Suburbs.", icon: "area", references: [INTERNAL_SOURCE] },
       { label: "Funding accepted", value: "NDIS Core Supports, aged care packages, and private fee-for-service depending on the care plan.", icon: "funding", references: [NDIS_SOURCE, AGED_CARE_SOURCE] },
       { label: "Enquiries and referrals", value: "Contact us to discuss your care needs and next steps.", icon: "response", references: [INTERNAL_SOURCE] },
       { label: "Practical scope", value: "Meal prep, light housekeeping, laundry, grocery support, household admin, and routine help.", icon: "scope" },
@@ -1668,7 +1668,7 @@ export const COMMUNITY_PARTICIPATION_PAGE: ServicePageData = {
     heading: "Quick facts: community participation support with Gentle Care",
     intro: "Citable facts for participants, families, and coordinators looking for reliable community access support in Sydney.",
     items: [
-      { label: "Service area", value: "Sydney and surrounds, with transport and outing support planned around your destination and timing.", icon: "area", references: [INTERNAL_SOURCE] },
+      { label: "Service area", value: "The Lower North Shore, Hunters Hill and surrounding areas, the Inner West, and the Eastern Suburbs.", icon: "area", references: [INTERNAL_SOURCE] },
       { label: "Support style", value: "Companion-led support that helps you build confidence, independence, and social participation.", icon: "credential" },
       { label: "Transport", value: "We can support trips in our own insured vehicle, your vehicle, or via public transport where appropriate.", icon: "scope" },
       { label: "Enquiries and referrals", value: "Contact us to discuss your care needs and next steps.", icon: "response", references: [INTERNAL_SOURCE] },
@@ -1801,7 +1801,7 @@ export const OVERNIGHT_SUPPORT_PAGE: ServicePageData = {
     heading: "Quick facts: overnight support with Gentle Care",
     intro: "Citable facts for families, participants, and referrers planning overnight care in Sydney.",
     items: [
-      { label: "Service area", value: "Sydney and surrounds, with overnight visits planned around your home, routine, and safety needs.", icon: "area", references: [INTERNAL_SOURCE] },
+      { label: "Service area", value: "The Lower North Shore, Hunters Hill and surrounding areas, the Inner West, and the Eastern Suburbs.", icon: "area", references: [INTERNAL_SOURCE] },
       { label: "Support models", value: "Active overnight care or sleepover support depending on the level of overnight supervision required.", icon: "credential" },
       { label: "Safety focus", value: "Comfort checks, medication support, toileting help, and calm, minimally disruptive monitoring.", icon: "scope" },
       { label: "Enquiries and referrals", value: "Contact us to discuss your care needs and next steps.", icon: "response", references: [INTERNAL_SOURCE] },

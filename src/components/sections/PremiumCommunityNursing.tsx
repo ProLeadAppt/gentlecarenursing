@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { FormModalTrigger } from "@/components/ui/FormModalTrigger";
 import { ServiceCtaWithModal } from "./ServiceCtaWithModal";
+import { NursingAnswerBlock } from "./NursingAnswerBlock";
 import { AREAS_CONTENT } from "@/content/areas-content";
 import { CTA_LINKS } from "@/lib/constants";
 import { getBreadcrumbListSchema, getFaqSchema, getServiceSchema } from "@/lib/schema";
@@ -176,12 +177,14 @@ export function PremiumCommunityNursing() {
         </div>
       </section>
 
+      <NursingAnswerBlock headingId="community-nursing-answers" variant="care" />
+
       <section id="community-regions" className="care-section" aria-labelledby="community-regions-title">
         <div className="care-wrap">
           <p className="care-eyebrow">Where we visit</p>
           <div className="care-section-head">
-            <h2 id="community-regions-title">Community nursing across Sydney</h2>
-            <p>Choose a region for local information. Availability still depends on the suburb and the nurse roster.</p>
+            <h2 id="community-regions-title">Community nursing in the areas we serve</h2>
+            <p>Choose an area for local information. Availability still depends on the suburb and the nurse roster.</p>
           </div>
           <div className="care-feature-grid">
             {AREAS_CONTENT.map((area) => (

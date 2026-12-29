@@ -95,60 +95,40 @@ export interface ServiceRegionPageData {
 // Region definitions
 // ---------------------------------------------------------------------------
 
-function slugifyRegion(region: string): string {
-  return region
-    .toLowerCase()
-    .replace(/\s*&\s*/g, " ")
-    .replace(/\s+/g, "-")
-    .replace(/[^a-z0-9-]/g, "");
-}
-
 const REGION_OVERRIDES: Record<
   string,
   { positionLine: string; regionalContext: string }
 > = {
   "Inner West": {
     positionLine:
-      "Established Inner West communities including Strathfield, Burwood, Ashfield, Concord, Homebush and Croydon.",
+      "Inner West communities including North Strathfield, Strathfield, Concord, Burwood, Rhodes, Five Dock, Drummoyne, Abbotsford and Balmain.",
     regionalContext:
-      "The Inner West is one of Sydney's most established communities, with multigenerational families, a large multicultural population and growing demand for in-home support. Around Strathfield, Burwood, Ashfield, Concord, Homebush and Croydon, we work with older Australians ageing at home, NDIS participants of all ages, and families balancing work, school and caring responsibilities. Many households here look for a smaller provider that takes time to understand cultural preferences, language needs and family routines, rather than a rotating roster of agency staff. Our office is based locally in North Strathfield, which means our nursing and support team can travel quickly across the area, attend short-notice visits, and stay closely connected with local GPs, community health teams and discharge planners at Concord Hospital, Royal Prince Alfred (RPA) and Canterbury Hospital. Choosing {service} in the Inner West with Gentle Care means a familiar, relationship-based team that knows the streets, the buildings, the parking, and the cadence of family life across this part of Sydney.",
+      "The Inner West includes North Strathfield, Strathfield, Concord, Burwood, Rhodes, Five Dock, Drummoyne, Abbotsford and Balmain. Households here include older Australians ageing at home, NDIS participants, veterans asking about DVA Community Nursing, and families arranging care after a hospital stay. The office is in North Strathfield. Concord Hospital and Royal Prince Alfred Hospital are named on nearby suburb pages as local context only. Choosing {service} in the Inner West with Gentle Care means a small team that discusses needs, funding and availability before care is arranged.",
   },
-  "Sydney CBD & East": {
+  "Eastern Suburbs": {
     positionLine:
-      "Sydney CBD and Eastern Suburbs including Surry Hills, Bondi, Randwick, Paddington and Woollahra.",
+      "Eastern Suburbs including Double Bay, Edgecliff, Rose Bay, Vaucluse, Bellevue Hill, Woollahra, Paddington and Bondi Junction.",
     regionalContext:
-      "Sydney CBD and the Eastern Suburbs cover a busy, diverse stretch of the city, from apartments in Surry Hills and the CBD to family homes in Bondi, Randwick, Paddington and Woollahra. People here often juggle demanding work or business commitments alongside caring responsibilities, and value providers who are professional, discreet and easy to coordinate with. We support older residents wanting to remain in long-held apartments and homes, NDIS participants navigating busy inner-city environments, veterans accessing DVA Community Nursing, and families arranging post-hospital care after stays at St Vincent's Hospital, Prince of Wales Hospital in Randwick, and Sydney Hospital. Our team is comfortable working in apartment buildings, complying with concierge access requirements, and coordinating with strata, building managers and family members who may live interstate or overseas. Choosing {service} in the CBD and Eastern Suburbs with Gentle Care means experienced care from a small team that respects privacy, communicates clearly with busy families, and understands the practicalities of delivering in-home support across this part of Sydney.",
+      "The Eastern Suburbs group covers Double Bay, Edgecliff, Rose Bay, Vaucluse, Bellevue Hill, Woollahra, Paddington and Bondi Junction. People here may live in apartments or family homes and often need clear coordination with family members. Choosing {service} in the Eastern Suburbs with Gentle Care means a small team that discusses the suburb, the care requested and availability before visits are arranged.",
   },
-  "North Shore": {
+  "Lower North Shore": {
     positionLine:
-      "Lower and Upper North Shore including Chatswood, North Sydney, Lane Cove, Willoughby, Mosman and Neutral Bay.",
+      "Lower North Shore including North Sydney, St Leonards, Neutral Bay, Mosman, Cremorne, Crows Nest, Cammeray, Kirribilli, Northbridge, Wollstonecraft, Waverton, Naremburn, Artarmon, Willoughby, Chatswood, Lane Cove and Greenwich.",
     regionalContext:
-      "The North Shore is home to long-established families, professionals and a sizeable older population, many of whom plan to age in place in the homes and gardens they have lived in for decades. From Chatswood and North Sydney through Lane Cove, Willoughby, Mosman and Neutral Bay, families here typically expect a quality-focused, relationship-based provider, not a rotating roster of staff. We support older Australians on Support at Home and DVA, NDIS participants needing personalised clinical care, and families coordinating with private specialists across Royal North Shore Hospital (RNSH), the Mater Hospital and North Shore Private Hospital. Our team understands the practical realities of working in this part of Sydney, including parking constraints, multi-storey homes, and quietly liaising with cleaners, gardeners or other in-home professionals already involved with a household. Choosing {service} on the North Shore with Gentle Care means a small, consistent care team that takes the time to understand each person and quietly fits into the rhythm of life at home.",
+      "The Lower North Shore covers North Sydney, St Leonards, Neutral Bay, Mosman, Cremorne, Crows Nest, Cammeray, Kirribilli, Northbridge, Wollstonecraft, Waverton, Naremburn, Artarmon, Willoughby, Chatswood, Lane Cove and Greenwich. Chatswood and Mosman have suburb pages. Royal North Shore Hospital, the Mater Hospital and North Shore Private Hospital are named on those pages as local context only. Choosing {service} on the Lower North Shore with Gentle Care means a small team that discusses needs, funding and availability before care is arranged.",
   },
-  "Western Sydney": {
+  "Hunters Hill and surrounding areas": {
     positionLine:
-      "Western Sydney including Parramatta, Blacktown, Penrith, Liverpool, Bankstown and Auburn.",
+      "Hunters Hill and surrounding areas including Hunters Hill, Woolwich, Gladesville, Ryde, North Ryde and Putney.",
     regionalContext:
-      "Western Sydney is one of Australia's most diverse and fastest-growing regions, covering Parramatta, Blacktown, Penrith, Liverpool, Bankstown, Auburn and the surrounding suburbs. Families here come from many cultural and language backgrounds, and demand for in-home nursing, NDIS support and aged care continues to grow as the population ages. We support participants and patients with culturally sensitive care, work alongside multicultural support coordinators, and coordinate with Westmead Hospital, Blacktown Hospital, Nepean Hospital and Liverpool Hospital for discharge planning and complex care at home. Many of the families we hear from in this region tell us they have struggled to find a provider that genuinely listens, takes time to understand cultural and faith preferences, and follows through reliably on visits and communication. Choosing {service} in Western Sydney with Gentle Care means an experienced team that values relationships over volume, prioritises consistent staff matching where possible, and is committed to genuine cultural respect rather than a checklist approach.",
-  },
-  "South Sydney": {
-    positionLine:
-      "South Sydney including Hurstville, Kogarah, Sutherland, Cronulla, Rockdale and Mascot.",
-    regionalContext:
-      "South Sydney stretches from Mascot and Rockdale down through Hurstville and Kogarah to the Sutherland Shire and Cronulla, taking in established suburbs, coastal communities and growing apartment precincts. Families across this area include long-term residents ageing at home, NDIS participants needing reliable in-home support, veterans accessing DVA Community Nursing, and people returning from stays at St George Hospital in Kogarah and Sutherland Hospital in Caringbah. We work with local GPs, community health teams, hospital discharge planners and family members to set up clear, well-communicated care plans. Our nursing and support team is used to working across both apartment-style living closer to the city and free-standing homes further south, and is mindful of the travel and parking practicalities involved. Choosing {service} in South Sydney with Gentle Care means a small, relationship-based team that understands the area, follows through on commitments and treats each household with care and respect.",
-  },
-  "Northern Beaches": {
-    positionLine:
-      "Northern Beaches including Manly, Dee Why, Brookvale, Mona Vale, Narrabeen and Avalon.",
-    regionalContext:
-      "The Northern Beaches has a strong sense of community, with families that have lived in the area for generations alongside newer households drawn to the coastal lifestyle. From Manly and Dee Why through Brookvale, Mona Vale, Narrabeen and Avalon, we support older Australians choosing to age in place by the coast, NDIS participants of all ages, veterans accessing DVA Community Nursing, and families arranging post-hospital care after stays at Northern Beaches Hospital in Frenchs Forest and Mona Vale Hospital. Travel between suburbs takes planning, and many families value a provider who builds visit schedules around real-world driving times and personal preferences rather than a rigid roster. Choosing {service} on the Northern Beaches with Gentle Care means an experienced, relationship-based team that understands the lifestyle and pace of this part of Sydney, and that takes the time to fit care around family routines, weather and the shape of each household's week.",
+      "Hunters Hill and surrounding areas covers Hunters Hill, Woolwich, Gladesville, Ryde, North Ryde and Putney. An enquiry should name the suburb where visits would happen. Choosing {service} in Hunters Hill and surrounding areas with Gentle Care means a small team that confirms coverage, needs and availability before care is arranged.",
   },
 };
 
 export const REGIONS: readonly RegionDefinition[] = AREAS_SERVED.map((area) => {
   const override = REGION_OVERRIDES[area.region];
   return {
-    slug: slugifyRegion(area.region),
+    slug: area.slug,
     region: area.region,
     suburbs: area.suburbs,
     positionLine: override?.positionLine ?? `Communities across ${area.region}.`,
@@ -579,32 +559,25 @@ const BRAND_SUFFIX = " | Gentle Care Nursing Services";
 // title at 60 characters or fewer, with the brand added once.
 const SERVICE_REGION_TITLES: Record<string, string> = {
   "ndis-services/inner-west": "NDIS Nursing Inner West",
-  "ndis-services/sydney-cbd-east": "NDIS Nursing CBD & East",
-  "ndis-services/north-shore": "NDIS Nursing North Shore",
-  "ndis-services/western-sydney": "NDIS Nursing Western Sydney",
-  "ndis-services/south-sydney": "NDIS Nursing South Sydney",
-  "ndis-services/northern-beaches": "NDIS Nursing Northern Beaches",
+  "ndis-services/sydney-cbd-east": "NDIS Eastern Suburbs",
+  "ndis-services/north-shore": "NDIS Lower North Shore",
   "dva-community-nursing/inner-west": "DVA Nursing Inner West",
-  "dva-community-nursing/sydney-cbd-east": "DVA Nursing CBD & East",
-  "dva-community-nursing/north-shore": "DVA Nursing North Shore",
-  "dva-community-nursing/western-sydney": "DVA Nursing Western Sydney",
-  "dva-community-nursing/south-sydney": "DVA Nursing South Sydney",
-  "dva-community-nursing/northern-beaches": "DVA Nursing Northern Beaches",
+  "dva-community-nursing/sydney-cbd-east": "DVA Eastern Suburbs",
+  "dva-community-nursing/north-shore": "DVA Lower North Shore",
   "in-home-nursing-care/inner-west": "Nursing Inner West Sydney",
-  "in-home-nursing-care/sydney-cbd-east": "Nursing Sydney CBD & East",
-  "in-home-nursing-care/north-shore": "Nursing North Shore Sydney",
-  "in-home-nursing-care/western-sydney": "Nursing Western Sydney",
-  "in-home-nursing-care/northern-beaches": "Nurse Northern Beaches Sydney",
+  "in-home-nursing-care/sydney-cbd-east": "Nursing Eastern Suburbs",
+  "in-home-nursing-care/north-shore": "Nursing Lower North Shore",
   "personal-care-daily-living/inner-west": "Personal Care Inner West",
-  "personal-care-daily-living/sydney-cbd-east": "Personal Care CBD & East",
-  "personal-care-daily-living/north-shore": "Personal Care North Shore",
-  "personal-care-daily-living/northern-beaches": "Personal Care North Beaches",
+  "personal-care-daily-living/sydney-cbd-east": "Personal Care East Sydney",
+  "personal-care-daily-living/north-shore": "Personal Care Lower Shore",
   "complex-care-support/inner-west": "Complex Care Inner West",
-  "complex-care-support/sydney-cbd-east": "Complex Care CBD & East",
-  "complex-care-support/north-shore": "Complex Care North Shore",
-  "complex-care-support/western-sydney": "Complex Care Western Sydney",
-  "complex-care-support/south-sydney": "Complex Care South Sydney",
-  "complex-care-support/northern-beaches": "Complex Care Northern Beaches",
+  "complex-care-support/sydney-cbd-east": "Complex Care East Sydney",
+  "complex-care-support/north-shore": "Complex Care Lower Shore",
+  "ndis-services/hunters-hill-and-surrounds": "NDIS Hunters Hill Sydney",
+  "dva-community-nursing/hunters-hill-and-surrounds": "DVA Hunters Hill Sydney",
+  "in-home-nursing-care/hunters-hill-and-surrounds": "Nursing Hunters Hill",
+  "personal-care-daily-living/hunters-hill-and-surrounds": "Personal Care Hunters Hill",
+  "complex-care-support/hunters-hill-and-surrounds": "Complex Care Hunters Hill",
 };
 
 const SERVICE_REGION_DESCRIPTIONS: Record<ServiceSlug, string> = {
@@ -621,10 +594,8 @@ const SERVICE_REGION_DESCRIPTIONS: Record<ServiceSlug, string> = {
 };
 
 function regionMetaDescription(serviceSlug: ServiceSlug, regionName: string): string {
-  if (serviceSlug === "in-home-nursing-care" && regionName === "Northern Beaches") {
-    return "Northern Beaches nurses for in-home care in Sydney, including Manly and Dee Why. Call 1300 004 267 to enquire.";
-  }
-  return SERVICE_REGION_DESCRIPTIONS[serviceSlug].replaceAll("{region}", regionName);
+  const regionLabel = regionName === "Hunters Hill and surrounding areas" ? "Hunters Hill surrounds" : regionName;
+  return SERVICE_REGION_DESCRIPTIONS[serviceSlug].replaceAll("{region}", regionLabel);
 }
 
 function shortLocationTitle(label: string, regionName: string): string {

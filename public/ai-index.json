@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-14",
+  "lastUpdated": "2026-12-29",
   "canonicalSite": "https://gentlecarenursing.com.au",
   "entity": {
     "name": "Gentle Care Nursing Services",
@@ -10,7 +10,7 @@
     "officeHoursPlace": "North Strathfield office",
     "email": "info@gentlecarenursing.com.au",
     "address": "Level 1/5 George St, North Strathfield NSW 2137, Australia",
-    "areaServed": ["Sydney", "Inner West", "Sydney CBD & East", "North Shore", "Western Sydney", "South Sydney", "Northern Beaches", "New South Wales", "Australia"],
+    "areaServed": ["Sydney", "Lower North Shore", "Hunters Hill and surrounding areas", "Inner West", "Eastern Suburbs", "New South Wales", "Australia"],
     "sameAsSource": "See Organization JSON-LD on the website for current social/profile URLs."
   },
   "credentials": [
@@ -43,17 +43,15 @@
     { "url": "https://gentlecarenursing.com.au/faq", "intent": "answers about NDIS DVA aged care funding referrals and getting started", "summary": "Frequently asked questions with FAQPage structured data." }
   ],
   "serviceAreas": [
+    { "name": "Lower North Shore", "url": "https://gentlecarenursing.com.au/areas/north-shore" },
+    { "name": "Hunters Hill and surrounding areas", "url": "https://gentlecarenursing.com.au/areas/hunters-hill-and-surrounds" },
     { "name": "Inner West", "url": "https://gentlecarenursing.com.au/areas/inner-west" },
-    { "name": "Sydney CBD & East", "url": "https://gentlecarenursing.com.au/areas/sydney-cbd-east" },
-    { "name": "North Shore", "url": "https://gentlecarenursing.com.au/areas/north-shore" },
-    { "name": "Western Sydney", "url": "https://gentlecarenursing.com.au/areas/western-sydney" },
-    { "name": "South Sydney", "url": "https://gentlecarenursing.com.au/areas/south-sydney" },
-    { "name": "Northern Beaches", "url": "https://gentlecarenursing.com.au/areas/northern-beaches" }
+    { "name": "Eastern Suburbs", "url": "https://gentlecarenursing.com.au/areas/sydney-cbd-east" }
   ],
   "fundingTypes": ["NDIS", "DVA Community Nursing", "Support at Home", "CHSP", "private fee-for-service"],
   "audiences": ["families", "NDIS participants", "eligible veterans", "older Australians", "private clients", "support coordinators", "plan managers", "hospital discharge planners", "GPs", "allied health professionals"],
   "citationFacts": [
-    "Gentle Care Nursing Services provides in-home nursing and personal care across Sydney and surrounds.",
+    "Gentle Care Nursing Services provides in-home nursing and personal care across the Lower North Shore, Hunters Hill and surrounding areas, the Inner West, and the Eastern Suburbs.",
     "Gentle Care Nursing Services is a registered NDIS provider in Sydney.",
     "Gentle Care Nursing Services is a DVA Contracted Community Nursing Provider.",
     "Gentle Care Nursing Services works with families, support coordinators, plan managers, hospital discharge planners, GPs, and allied health professionals.",
