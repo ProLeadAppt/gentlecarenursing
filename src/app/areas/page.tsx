@@ -69,6 +69,8 @@ export default function AreasIndexPage() {
           <div className="information-area-action mt-12 text-center">
             <Link
               href={CTA_LINKS.requestCare.href}
+              data-analytics-action="request_care"
+              data-analytics-location="areas"
               className="inline-flex h-12 items-center justify-center rounded-xl bg-primary px-8 font-medium text-primary-foreground transition hover:bg-primary/90"
             >
               {CTA_LINKS.requestCare.label}

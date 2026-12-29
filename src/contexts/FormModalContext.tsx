@@ -12,13 +12,18 @@ import {
 } from "react";
 import { dispatchAnalyticsEvent, getLinkAnalyticsEvent } from "@/lib/analytics";
 import { supportsModalDialog } from "@/lib/dialog-support";
+import { enquiryDialogKind } from "@/lib/enquiry-dialog";
 
 export type FormModalType = "referral" | "contact" | null;
+export type EnquirySurface = "homepage" | "contact";
 type ReturnFocus = HTMLElement | (() => void);
 
 interface FormModalContextValue {
   activeForm: FormModalType;
-  openModal: (type: "referral" | "contact", ctaLocation?: string, returnFocus?: ReturnFocus | null) => void;
+  enquirySurface: EnquirySurface;
+  enquiryHost: HTMLElement | null;
+  setEnquiryHost: (host: HTMLElement | null) => void;
+  openModal: (type: "referral" | "contact", ctaLocation?: string, returnFocus?: ReturnFocus | null, surface?: EnquirySurface) => void;
   returnFocusRef: RefObject<ReturnFocus | null>;
   closeModal: () => void;
 }
@@ -27,7 +32,26 @@ const FormModalContext = createContext<FormModalContextValue | null>(null);
 
 export function FormModalProvider({ children }: { children: ReactNode }) {
   const [activeForm, setActiveForm] = useState<FormModalType>(null);
+  const [enquirySurface, setEnquirySurface] = useState<EnquirySurface>("contact");
+  const [enquiryHost, setEnquiryHost] = useState<HTMLElement | null>(null);
   const returnFocusRef = useRef<ReturnFocus | null>(null);
+
+  const openModal = useCallback((type: "referral" | "contact", ctaLocation?: string, returnFocus?: ReturnFocus | null, surface: EnquirySurface = "contact") => {
+    // Only an explicit modal request may navigate to the existing full form.
+    if (!supportsModalDialog(document.createElement("dialog"))) {
+      window.location.assign(type === "referral" ? "/referral" : "/contact");
+      return;
+    }
+
+    // Capture before a trigger is hidden or removed by the same React update.
+    returnFocusRef.current = returnFocus ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+    dispatchAnalyticsEvent("form_open", {
+      form_type: type,
+      cta_location: ctaLocation,
+    });
+    setEnquirySurface(type === "contact" ? surface : "contact");
+    setActiveForm(type);
+  }, []);
 
   useEffect(() => {
     const handleClick = (event: MouseEvent) => {
@@ -38,6 +62,25 @@ export function FormModalProvider({ children }: { children: ReactNode }) {
         "a[href], [data-analytics-action]"
       );
       if (!interactive) return;
+
+      if (interactive instanceof HTMLAnchorElement) {
+        const kind = enquiryDialogKind(interactive.href, interactive.textContent ?? "");
+        if (kind && supportsModalDialog(document.createElement("dialog"))) {
+          event.preventDefault();
+          const analyticsEvent = getLinkAnalyticsEvent(
+            interactive.href,
+            interactive.dataset.analyticsAction
+          );
+          if (analyticsEvent) {
+            dispatchAnalyticsEvent(analyticsEvent.eventName, {
+              ...analyticsEvent.parameters,
+              cta_location: interactive.dataset.analyticsLocation,
+            });
+          }
+          openModal("contact", interactive.dataset.analyticsLocation, interactive, kind);
+          return;
+        }
+      }
 
       const href =
         interactive instanceof HTMLAnchorElement ? interactive.href : "";
@@ -57,30 +100,15 @@ export function FormModalProvider({ children }: { children: ReactNode }) {
     return () => {
       document.removeEventListener("click", handleClick, true);
     };
-  }, []);
-
-  const openModal = useCallback((type: "referral" | "contact", ctaLocation?: string, returnFocus?: ReturnFocus | null) => {
-    // Only an explicit modal request may navigate to the existing full form.
-    if (!supportsModalDialog(document.createElement("dialog"))) {
-      window.location.assign(type === "referral" ? "/referral" : "/contact");
-      return;
-    }
-
-    // Capture before a trigger is hidden or removed by the same React update.
-    returnFocusRef.current = returnFocus ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
-    dispatchAnalyticsEvent("form_open", {
-      form_type: type,
-      cta_location: ctaLocation,
-    });
-    setActiveForm(type);
-  }, []);
+  }, [openModal]);
 
   const closeModal = useCallback(() => {
     setActiveForm(null);
+    setEnquiryHost(null);
   }, []);
 
   return (
-    <FormModalContext.Provider value={{ activeForm, openModal, closeModal, returnFocusRef }}>
+    <FormModalContext.Provider value={{ activeForm, enquirySurface, enquiryHost, setEnquiryHost, openModal, closeModal, returnFocusRef }}>
       {children}
     </FormModalContext.Provider>
   );
@@ -90,4 +118,8 @@ export function useFormModal() {
   const ctx = useContext(FormModalContext);
   if (!ctx) throw new Error("useFormModal must be used inside FormModalProvider");
   return ctx;
+}
+
+export function useOptionalFormModal() {
+  return useContext(FormModalContext);
 }

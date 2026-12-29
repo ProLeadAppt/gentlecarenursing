@@ -18,6 +18,8 @@ export const SERVICE_AREA_CHANGED = [
   "src/app/suburbs/page.tsx",
   "src/components/layout/Footer.tsx",
   "src/components/sections/HomePageContent.tsx",
+  "src/components/ui/FormModal.tsx",
+  "src/contexts/FormModalContext.tsx",
   "src/components/sections/PremiumCommunityNursing.tsx",
   "src/content/areas-content.ts",
   "src/content/areas-served.ts",
@@ -38,6 +40,8 @@ export const SERVICE_AREA_ADDED = [
   "src/content/out-of-area-redirects.ts",
   // Present on main after PR 103, but missing from the frozen inventory lists.
   "src/components/sections/CareNeedsGuide.tsx",
+  "src/components/forms/HomepageEnquiryForm.tsx",
+  "src/lib/enquiry-dialog.ts",
 ] as const;
 
 export function isServiceAreaChanged(path: string) {

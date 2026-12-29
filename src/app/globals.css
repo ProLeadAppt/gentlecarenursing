@@ -129,6 +129,22 @@ body {
   margin-top: 0;
 }
 
+.enquiry-dialog-panel input,
+.enquiry-dialog-panel select,
+.enquiry-dialog-panel textarea,
+.enquiry-dialog-panel button,
+.enquiry-dialog-panel label,
+.enquiry-dialog-panel p {
+  font-size: 1.125rem;
+}
+
+.enquiry-dialog-panel input,
+.enquiry-dialog-panel select,
+.enquiry-dialog-panel textarea,
+.enquiry-dialog-panel button {
+  min-height: 2.75rem;
+}
+
 /* Focus states — accessibility (ring for consistency with design system) */
 :focus {
   outline: none;

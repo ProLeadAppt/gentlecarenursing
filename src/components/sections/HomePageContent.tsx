@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { SimpleContactForm } from "@/components/forms/SimpleContactForm";
+import { HomepageEnquiryForm } from "@/components/forms/HomepageEnquiryForm";
 import { HOMEPAGE_HERO, WHO_WE_SUPPORT, OUR_SERVICES, WHY_CHOOSE, HOMEPAGE_FAQS } from "@/content/homepage";
 import { SITE } from "@/lib/constants";
 
@@ -187,9 +187,7 @@ export default function HomePageContent() {
             </div>
             <a href={SITE.phoneHref} className="premium-phone"><span>Phone</span>{SITE.phone}</a>
           </div>
-          <div className="premium-form-shell">
-            <SimpleContactForm />
-          </div>
+          <HomepageEnquiryForm />
         </div>
       </section>
     </div>

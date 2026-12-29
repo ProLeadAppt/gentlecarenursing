@@ -70,7 +70,8 @@ test("the actual existing enquiry form renders once with its five labelled requi
   assert.match(html, /Not sure yet/);
   assert.match(html, /aria-busy="false"/);
   assert.match(html, /<button[^>]*type="submit"/);
-  assert.match(source, /<SimpleContactForm \/>/);
+  assert.match(source, /<HomepageEnquiryForm \/>/);
+  assert.match(readFileSync("src/components/forms/HomepageEnquiryForm.tsx", "utf8"), /<SimpleContactForm \/>/);
   assert.doesNotMatch(source, /fetch\(|onSubmit|submitWebsiteForm|setTimeout|"use client"/);
 });
 

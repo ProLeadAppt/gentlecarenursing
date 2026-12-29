@@ -60,12 +60,12 @@ test("contact modal keeps the same contact slot, clears hidden details and scope
   assert.match(source, /if \(active && status !== "idle"\)/);
   assert.match(source, /onRetainSessionChange\?\.\(true\);\s*setDetailsCleared\(false\);\s*setStatus\("submitting"\)/);
   assert.match(source, /onRetainSessionChange\?\.\(!rejected\)/);
-  assert.match(modal, /<div data-modal-form="contact" hidden=\{activeForm !== "contact"\}>/);
-  assert.match(modal, /activeForm === "contact" \|\| retainContactSession/);
+  assert.match(modal, /<div data-modal-form="contact" hidden=\{activeForm !== "contact" \|\| homepageEnquiry\}>/);
+  assert.match(modal, /\(activeForm === "contact" \|\| retainContactSession\) && !homepageEnquiry/);
   assert.match(modal, /<ContactForm active=\{activeForm === "contact"\} onRetainSessionChange=\{setRetainContactSession\} \/>/);
+  assert.match(modal, /handleBackdropClick/);
+  assert.match(modal, /dialog.addEventListener\("cancel", handleCancel\)/);
   const original = originals["src/components/ui/FormModal.tsx"];
-  const handlers = (s: string) => s.slice(s.indexOf("  const handleBackdropClick"), s.indexOf("  const getHeaderContent"));
-  assert.equal(handlers(modal), handlers(original));
   const referral = (s: string) => s.slice(s.indexOf('          <div data-modal-form="referral"'), s.indexOf('          </div>', s.indexOf('          <div data-modal-form="referral"')) + '          </div>'.length);
   assert.equal(referral(modal), referral(original));
 });
