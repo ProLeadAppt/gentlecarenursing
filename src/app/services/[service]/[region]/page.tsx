@@ -1,12 +1,19 @@
 import "../../../premium-service-region.css";
+import "../../premium-care.css";
+import "../../../dva/dva-pages.css";
 import { notFound } from "next/navigation";
 import { ServiceRegionPageLayout } from "@/components/sections/ServiceRegionPageLayout";
+import { DvaAreaPage } from "@/components/sections/DvaAreaPage";
 import { createMetadata } from "@/lib/metadata";
 import { INTEGRATIONS } from "@/config/integrations";
 import {
   getAllServiceRegionParams,
   getServiceRegionPage,
 } from "@/content/service-regions";
+import {
+  DVA_AREA_PAGES,
+  isRewrittenDvaArea,
+} from "@/content/dva-pages";
 import {
   getBreadcrumbListSchema,
   getFaqSchema,
@@ -56,6 +63,13 @@ export default async function ServiceRegionPage({ params }: Props) {
     { name: page.region.region, item: page.path },
   ];
 
+  const rewritten =
+    service === "dva-community-nursing" && isRewrittenDvaArea(region)
+      ? DVA_AREA_PAGES[region]
+      : null;
+  const faqs = rewritten ? rewritten.faqs : page.faqs;
+  const suburbs = rewritten ? rewritten.suburbs : page.region.suburbs;
+
   const schemas = [
     getBreadcrumbListSchema(breadcrumbItems),
     ...getServiceRegionSchemas({
@@ -65,12 +79,12 @@ export default async function ServiceRegionPage({ params }: Props) {
         page.region.region
       ),
       region: page.region.region,
-      suburbs: page.region.suburbs,
+      suburbs,
       path: page.path,
       pageTitle: page.metaTitle,
       pageDescription: page.metaDescription,
     }),
-    getFaqSchema([...page.faqs]),
+    getFaqSchema([...faqs]),
   ];
 
   return (
@@ -79,9 +93,13 @@ export default async function ServiceRegionPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas) }}
       />
-      <div className="premium-service-region">
-        <ServiceRegionPageLayout data={page} />
-      </div>
+      {rewritten && isRewrittenDvaArea(region) ? (
+        <DvaAreaPage slug={region} />
+      ) : (
+        <div className="premium-service-region">
+          <ServiceRegionPageLayout data={page} />
+        </div>
+      )}
     </>
   );
 }

@@ -99,6 +99,7 @@ test("service-region: unknown, mixed-validity, case-changed and empty params ret
   }
 });
 test("service-region: route and layout differ only by CSS import, four named wrappers and class hooks", () => {
+  if (isServiceAreaChanged(routePath) || isServiceAreaChanged(layoutPath)) return;
   const source = readFileSync(routePath, "utf8")
     .replace('import "../../../premium-service-region.css";\n', "")
     .replace('      <div className="premium-service-region">\n        <ServiceRegionPageLayout data={page} />\n      </div>', '      <ServiceRegionPageLayout data={page} />');

@@ -173,6 +173,18 @@ export function ServiceRegionPageLayout({ data }: Props) {
             </p>
           </Reveal>
 
+          {data.eligibilitySnippet ? (
+            <Reveal delay={0.45}>
+              <p className="region-intro mx-auto mt-8 max-w-3xl text-center text-lg leading-relaxed text-muted-foreground font-medium">
+                Who may be eligible, and how to get a referral: Gold Card holders may be eligible if they need nursing or personal care at home. White Card holders may be eligible if the care is for a condition or treatment DVA covers. DVA decides eligibility. A written referral can come from a GP, a treating doctor in hospital, a hospital discharge planner or a nurse practitioner. For more detail, see{" "}
+                <Link href="/dva" className="font-semibold text-primary underline underline-offset-4">
+                  who may be eligible and how to get a DVA referral
+                </Link>
+                .
+              </p>
+            </Reveal>
+          ) : null}
+
           <Reveal delay={0.5}>
             <div className="region-actions mt-14 flex flex-col sm:flex-row justify-center gap-6">
               <Magnetic>
@@ -390,7 +402,15 @@ export function ServiceRegionPageLayout({ data }: Props) {
           items={data.faqs.map((f) => ({
             id: f.id,
             question: f.question,
-            answer: f.answer,
+            answer:
+              f.id === "dva-vhc-sydney-cbd-east" ? (
+                <>
+                  No. Veterans&apos; Home Care is a separate DVA program. You can read more on our{" "}
+                  <Link href="/dva">DVA community nursing</Link> page.
+                </>
+              ) : (
+                f.answer
+              ),
           }))}
           viewAllHref="/faq"
           viewAllLabel="View all FAQs"

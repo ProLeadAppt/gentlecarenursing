@@ -1,0 +1,83 @@
+/* DVA hub and rewritten area pages only. */
+.premium-care.premium-dva .dva-answer {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.25rem 1.25rem 1.5rem;
+  border-left: 2px solid var(--care-sage-ink);
+  background: var(--care-sage);
+  max-width: 68ch;
+}
+.premium-care.premium-dva .dva-status {
+  margin-top: 1rem;
+  color: var(--care-muted);
+  font-size: 0.9375rem;
+}
+.premium-care.premium-dva .dva-copy {
+  max-width: 68ch;
+  color: var(--care-muted);
+}
+.premium-care.premium-dva .dva-copy + .dva-copy,
+.premium-care.premium-dva .dva-copy + p,
+.premium-care.premium-dva p + .dva-copy {
+  margin-top: 1rem;
+}
+.premium-care.premium-dva .dva-table-wrap {
+  overflow-x: auto;
+  margin-top: 1.5rem;
+}
+.premium-care.premium-dva table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  background: var(--care-paper);
+}
+.premium-care.premium-dva th,
+.premium-care.premium-dva td {
+  border-top: 1px solid var(--care-rule);
+  padding: 1rem 1rem 1rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+.premium-care.premium-dva thead th {
+  color: var(--care-berry);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.premium-care.premium-dva .dva-steps {
+  margin: 1.25rem 0 0;
+  padding-left: 1.25rem;
+  max-width: 68ch;
+  color: var(--care-muted);
+}
+.premium-care.premium-dva .dva-steps li + li {
+  margin-top: 0.75rem;
+}
+.premium-care.premium-dva .dva-links {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.premium-care.premium-dva .dva-faq {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+.premium-care.premium-dva .dva-faq h3 {
+  font-size: 1.25rem;
+}
+.premium-care.premium-dva .dva-faq p {
+  margin-top: 0.5rem;
+  color: var(--care-muted);
+  max-width: 68ch;
+}
+.premium-care.premium-dva a.dva-inline {
+  color: var(--care-berry);
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+@media (min-width: 62.5rem) {
+  .premium-care.premium-dva h1 {
+    max-width: 18ch;
+  }
+}

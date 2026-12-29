@@ -14,6 +14,7 @@ import { getAreaPageSchema, getBreadcrumbListSchema } from "@/lib/schema";
 import { INTEGRATIONS } from "@/config/integrations";
 import { SERVICE_REGION_PAGES } from "@/content/service-regions";
 import { getBreadcrumbPaths } from "@/content/topical-map";
+import { AREA_DVA_ANCHORS, AREA_DVA_HUB_ANCHOR } from "@/content/dva-pages";
 import { MapPin, ArrowRight, CheckCircle2, PhoneCall } from "lucide-react";
 import { FormModalTrigger } from "@/components/ui/FormModalTrigger";
 import { EvidencePanel } from "@/components/sections/EvidencePanel";
@@ -256,7 +257,7 @@ export default async function AreaRegionPage({ params }: Props) {
               {SERVICE_REGION_PAGES.filter((page) => page.regionSlug === area.slug).map((page) => (
                 <li key={page.path}>
                   <Link href={page.path} className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">
-                    {page.service.shortTitle}
+                    {page.serviceSlug === "dva-community-nursing" ? AREA_DVA_ANCHORS[area.slug] : page.service.shortTitle}
                   </Link>
                 </li>
               ))}
@@ -314,7 +315,7 @@ export default async function AreaRegionPage({ params }: Props) {
               </li>
               <li>
                 <Link href="/dva" className="block rounded-xl border border-border bg-white p-4 font-semibold text-primary underline underline-offset-4 hover:bg-muted/40">
-                  DVA community nursing
+                  {AREA_DVA_HUB_ANCHOR}
                 </Link>
               </li>
               <li>

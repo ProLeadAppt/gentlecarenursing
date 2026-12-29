@@ -89,6 +89,8 @@ export interface ServiceRegionPageData {
   ctaTitle: string;
   /** CTA supporting line. */
   ctaDescription: string;
+  /** Eastern Suburbs DVA page only: eligibility snippet added under the intro. */
+  eligibilitySnippet?: boolean;
 }
 
 // ---------------------------------------------------------------------------
@@ -640,8 +642,55 @@ function buildPage(
   };
 }
 
+const DVA_AREA_META: Record<string, string> = {
+  "north-shore":
+    "DVA Community Nursing in the Lower North Shore for eligible Veteran Card holders. See how referrals work. Call 1300 004 267.",
+  "hunters-hill-and-surrounds":
+    "DVA Community Nursing in Hunters Hill, Gladesville, Ryde and Putney for eligible Veteran Card holders. Call 1300 004 267.",
+  "inner-west":
+    "DVA Community Nursing in the Inner West, including Strathfield, Concord and Burwood, for eligible Veteran Card holders. Call 1300 004 267.",
+};
+
+const DVA_AREA_H1: Record<string, string> = {
+  "hunters-hill-and-surrounds":
+    "DVA Community Nursing in Hunters Hill and Surrounding Areas",
+};
+
+const EASTERN_DVA_FAQS = [
+  {
+    id: "dva-hospital-referral-sydney-cbd-east",
+    question: "Can a hospital team write the referral?",
+    answer:
+      "Yes. A treating doctor in hospital, a hospital discharge planner or a nurse practitioner can write a written referral. A GP can also write one.",
+  },
+  {
+    id: "dva-vhc-sydney-cbd-east",
+    question: "Is Veterans' Home Care the same as DVA Community Nursing?",
+    answer:
+      "No. Veterans' Home Care is a separate DVA program. You can read more on our DVA community nursing page.",
+  },
+] as const;
+
+function applyDvaPageOverrides(page: ServiceRegionPageData): ServiceRegionPageData {
+  if (page.serviceSlug !== "dva-community-nursing") return page;
+  if (page.regionSlug === "sydney-cbd-east") {
+    return {
+      ...page,
+      faqs: [...page.faqs, ...EASTERN_DVA_FAQS],
+      eligibilitySnippet: true,
+    };
+  }
+  const metaDescription = DVA_AREA_META[page.regionSlug];
+  if (!metaDescription) return page;
+  return {
+    ...page,
+    metaDescription,
+    h1: DVA_AREA_H1[page.regionSlug] ?? page.h1,
+  };
+}
+
 export const SERVICE_REGION_PAGES: readonly ServiceRegionPageData[] = SERVICES.flatMap(
-  (service) => REGIONS.map((region) => buildPage(service, region))
+  (service) => REGIONS.map((region) => applyDvaPageOverrides(buildPage(service, region)))
 );
 
 export function getServiceRegionPage(

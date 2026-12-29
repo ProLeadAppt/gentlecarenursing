@@ -5,6 +5,7 @@ import { Grid } from "@/components/layout/Grid";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { CtaSection } from "@/components/sections/CtaSection";
+import Link from "next/link";
 import { ReferralForm } from "@/components/forms/ReferralForm";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Heading } from "@/components/ui/Heading";
@@ -63,6 +64,17 @@ export default function ReferralPage() {
               For Coordinators &amp; Referrers
             </a>{" "}
             page to see how we work with referrers.
+          </p>
+          <p className="mx-auto mt-4 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
+            For DVA Community Nursing, see{" "}
+            <Link href="/services/dva-community-nursing/hunters-hill-and-surrounds" className="font-medium text-primary underline-offset-2 hover:underline">
+              DVA community nursing in Hunters Hill and surrounding areas
+            </Link>{" "}
+            and{" "}
+            <Link href="/services/dva-community-nursing/inner-west" className="font-medium text-primary underline-offset-2 hover:underline">
+              DVA community nursing in the Inner West
+            </Link>
+            .
           </p>
         </Container>
       </Section>
