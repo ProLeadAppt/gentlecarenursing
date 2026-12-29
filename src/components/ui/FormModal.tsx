@@ -54,7 +54,13 @@ export function FormModal() {
   useEffect(() => {
     if (activeForm === "contact" && enquirySurface === "homepage") {
       setEnquiryHost(homepageHostRef.current);
-      return () => setEnquiryHost(null);
+      const frame = requestAnimationFrame(() => {
+        homepageHostRef.current?.querySelector<HTMLElement>("input:not([type='hidden']):not(:disabled)")?.focus();
+      });
+      return () => {
+        cancelAnimationFrame(frame);
+        setEnquiryHost(null);
+      };
     }
     setEnquiryHost(null);
   }, [activeForm, enquirySurface, setEnquiryHost]);

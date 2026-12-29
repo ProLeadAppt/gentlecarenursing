@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { SimpleContactForm } from "@/components/forms/SimpleContactForm";
 import { useOptionalFormModal } from "@/contexts/FormModalContext";
@@ -10,6 +10,11 @@ export function HomepageEnquiryForm() {
   const enquiryHost = useOptionalFormModal()?.enquiryHost ?? null;
   const [pageHost, setPageHost] = useState<HTMLDivElement | null>(null);
   const target = enquiryHost ?? pageHost;
+
+  useEffect(() => {
+    if (!enquiryHost) return;
+    enquiryHost.querySelector<HTMLElement>("input:not([type='hidden']):not(:disabled)")?.focus();
+  }, [enquiryHost]);
 
   return (
     <>
