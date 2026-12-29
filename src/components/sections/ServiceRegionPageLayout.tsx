@@ -414,7 +414,7 @@ export function ServiceRegionPageLayout({ data }: Props) {
             </div>
           </Reveal>
           <div className="region-related-links flex flex-wrap justify-center gap-4">
-            <RelatedLink href={service.parentHref} label={service.slug === "dva-community-nursing" ? "DVA community nursing" : `${service.title} (overview)`} />
+            <RelatedLink href={service.parentHref} label={service.slug === "dva-community-nursing" && !["western-sydney", "south-sydney", "northern-beaches"].includes(region.slug) ? "DVA community nursing" : `${service.title} (overview)`} />
             <RelatedLink href={`/areas/${region.slug}`} label={`In-home nursing in ${region.region}`} />
             {relatedServices.map((s) => (
               <RelatedLink

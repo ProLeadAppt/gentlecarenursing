@@ -51,7 +51,7 @@ const paths = Object.keys(baseline.routes).sort();
 const walk = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]);
 
 const isPhase1ChangedPath = (path: string) => path === "/services/in-home-nursing-care/northern-beaches";
-const isDvaRegionPath = (path: string) => path.startsWith("/services/dva-community-nursing/");
+const isDvaRegionPath = (path: string) => ["/services/dva-community-nursing/inner-west", "/services/dva-community-nursing/sydney-cbd-east", "/services/dva-community-nursing/north-shore"].includes(path);
 for (const [path, original] of Object.entries(baseline.routes)) {
   test(`${path}: complete original semantic DOM, ordered copy, claims and controls remain exact`, async () => {
     if (isPhase1ChangedPath(path) || isDvaRegionPath(path)) return;
@@ -125,7 +125,7 @@ test("service-region: route and layout differ only by CSS import, four named wra
   const layout = readFileSync(layoutPath, "utf8")
     .replace(/      <div className="region-(?:evidence|faq|cta)">\n([\s\S]*?)\n      <\/div>/g, (_, block: string) => block.split("\n").map(line => line.slice(2)).join("\n"))
     .replace(/className="region-[\w-]+ /g, 'className="')
-    .replace('label={service.slug === "dva-community-nursing" ? "DVA community nursing" : `${service.title} (overview)`}', 'label={`${service.title} (overview)`}');
+    .replace('label={service.slug === "dva-community-nursing" && !["western-sydney", "south-sydney", "northern-beaches"].includes(region.slug) ? "DVA community nursing" : `${service.title} (overview)`}', 'label={`${service.title} (overview)`}');
   assert.equal(layout, baseline.layoutSource);
   // This includes every evidence/funding map, modal formType/analytics prop,
   // FAQ mode, region/service link, schema helper call and finite parameter guard.

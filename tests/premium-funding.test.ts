@@ -79,7 +79,7 @@ for (const { pathway, data } of pages) {
     for (const value of [data.title, ...data.whoItHelps.audiences, ...data.supportAvailable.features.flatMap(item => [item.title, item.description]), ...data.whyChoose.reasons.flatMap(item => [item.title, item.description]), ...data.faqs.flatMap(item => [item.question, item.answer])]) assert.ok(copy.includes(value), value);
     for (const paragraph of elements(html, "p")) {
       const paragraphText = text(paragraph[2]);
-      if (pathway === "dva" && (paragraphText === "Sydney regions" || paragraphText === "These pages cover DVA community nursing in each Sydney region. The main DVA page is the starting point for eligibility and referrals." || AREAS_CONTENT.some(area => paragraphText === `DVA community nursing information for ${area.region}.`))) continue;
+      if (pathway === "dva" && (paragraphText === "Sydney regions" || paragraphText === "These pages cover DVA community nursing in each Sydney region. The main DVA page is the starting point for eligibility and referrals." || AREAS_CONTENT.filter(area => ["inner-west", "sydney-cbd-east", "north-shore"].includes(area.slug)).some(area => paragraphText === `DVA community nursing information for ${area.region}.`))) continue;
       assert.ok(text(original).includes(paragraphText), `Unexpected new paragraph: ${paragraphText}`);
     }
     if (pathway === "dva") {
@@ -123,7 +123,8 @@ for (const { pathway, data } of pages) {
     const originalLinks = links(original).sort();
     if (pathway === "dva") {
       for (const href of originalLinks) assert.ok(currentLinks.includes(href), href);
-      for (const area of AREAS_CONTENT) assert.ok(currentLinks.includes(`/services/dva-community-nursing/${area.slug}`), area.slug);
+      for (const slug of ["inner-west", "sydney-cbd-east", "north-shore"]) assert.ok(currentLinks.includes(`/services/dva-community-nursing/${slug}`), slug);
+      for (const slug of ["western-sydney", "south-sydney", "northern-beaches"]) assert.equal(currentLinks.includes(`/services/dva-community-nursing/${slug}`), false, slug);
     } else {
       assert.deepEqual(currentLinks, originalLinks);
     }

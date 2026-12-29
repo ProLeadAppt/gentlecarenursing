@@ -12,6 +12,9 @@ import { AREAS_CONTENT } from "@/content/areas-content";
 import { CTA_LINKS, SITE_LAST_UPDATED } from "@/lib/constants";
 import { getServiceSchema, getFaqSchema, getMedicalProcedureSchema } from "@/lib/schema";
 
+// Draft PR 109 redirects these DVA region URLs to /areas. Do not add new /dva links to them.
+const DVA_REGION_LINK_SLUGS = ["inner-west", "sydney-cbd-east", "north-shore"] as const;
+
 // Explicit opt-in for existing funded and self-funded care pathways.
 // Programme and private-care wording is retained, not newly verified.
 // Keep funding qualifications with their claims and the original section order.
@@ -122,7 +125,7 @@ export function PremiumFundingCare({ pathway }: { pathway: keyof typeof pageData
         <div className="care-wrap">
           <p className="care-eyebrow">Sydney regions</p>
           <div className="care-section-head"><h2 id="dva-region-title">DVA community nursing by Sydney region</h2><p>These pages cover DVA community nursing in each Sydney region. The main DVA page is the starting point for eligibility and referrals.</p></div>
-          <div className="care-three-columns">{AREAS_CONTENT.map(area => <article className="care-related" key={area.slug}><h3>{area.region}</h3><p>DVA community nursing information for {area.region}.</p><Link className="care-text-link" href={`/services/dva-community-nursing/${area.slug}`}>DVA community nursing in {area.region}<ArrowRight aria-hidden="true" /></Link></article>)}</div>
+          <div className="care-three-columns">{AREAS_CONTENT.filter(area => (DVA_REGION_LINK_SLUGS as readonly string[]).includes(area.slug)).map(area => <article className="care-related" key={area.slug}><h3>{area.region}</h3><p>DVA community nursing information for {area.region}.</p><Link className="care-text-link" href={`/services/dva-community-nursing/${area.slug}`}>DVA community nursing in {area.region}<ArrowRight aria-hidden="true" /></Link></article>)}</div>
         </div>
       </section>}
 

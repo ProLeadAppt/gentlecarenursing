@@ -10,7 +10,6 @@ import { PremiumSupportCare } from "../src/components/sections/PremiumSupportCar
 import { PremiumServicesHub } from "../src/components/sections/PremiumServicesHub";
 import { PremiumCommunityNursing } from "../src/components/sections/PremiumCommunityNursing";
 import { PRIVATE_NURSING_HOME_ANSWER, POST_HOSPITAL_HOME_ANSWER } from "../src/content/nursing-answers";
-import { AREAS_CONTENT } from "../src/content/areas-content";
 import { getServiceRegionPage } from "../src/content/service-regions";
 import { SITE } from "../src/lib/constants";
 
@@ -70,16 +69,27 @@ test("services and community nursing use the private nursing at home anchor", ()
 });
 
 test("DVA hub and region pages link to each other and stay region-qualified", async () => {
-  for (const area of AREAS_CONTENT) {
-    assert.ok(dvaHtml.includes(`href="/services/dva-community-nursing/${area.slug}"`), area.slug);
+  const linkedRegionSlugs = ["inner-west", "sydney-cbd-east", "north-shore"];
+  const redirectedRegionSlugs = ["western-sydney", "south-sydney", "northern-beaches"];
+  for (const slug of linkedRegionSlugs) {
+    assert.ok(dvaHtml.includes(`href="/services/dva-community-nursing/${slug}"`), slug);
+  }
+  for (const slug of redirectedRegionSlugs) {
+    assert.equal(dvaHtml.includes(`href="/services/dva-community-nursing/${slug}"`), false, slug);
   }
   const route = nativeRequire("../src/app/services/[service]/[region]/page.tsx") as {
     default: (props: { params: Promise<{ service: string; region: string }> }) => Promise<ReactNode>;
     generateMetadata: (props: { params: Promise<{ service: string; region: string }> }) => Promise<{ title?: string }>;
   };
-  for (const area of AREAS_CONTENT) {
-    const html = decode(render(await route.default({ params: Promise.resolve({ service: "dva-community-nursing", region: area.slug }) })));
-    assert.ok(linkTexts(html, "/dva").includes("DVA community nursing"), area.slug);
+  for (const slug of linkedRegionSlugs) {
+    const html = decode(render(await route.default({ params: Promise.resolve({ service: "dva-community-nursing", region: slug }) })));
+    assert.ok(linkTexts(html, "/dva").includes("DVA community nursing"), slug);
+    assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
+  }
+  for (const slug of redirectedRegionSlugs) {
+    const html = decode(render(await route.default({ params: Promise.resolve({ service: "dva-community-nursing", region: slug }) })));
+    assert.equal(linkTexts(html, "/dva").includes("DVA community nursing"), false, slug);
+    assert.ok(linkTexts(html, "/dva").includes("DVA Community Nursing (overview)"), slug);
     assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
   }
   const cbd = getServiceRegionPage("dva-community-nursing", "sydney-cbd-east");
