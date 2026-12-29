@@ -15,6 +15,7 @@ test("local business schema is the single canonical organization entity", () => 
   assert.deepEqual(schema["@type"], ["Organization", "MedicalBusiness"]);
   assert.equal(schema["@id"], canonicalEntityId);
   assert.equal(schema.logo, "https://gentlecarenursing.com.au/images/logo.png");
+  assert.equal(schema.image, "https://gentlecarenursing.com.au/images/logo.png");
 });
 
 test("sameAs uses official social profiles and omits the Google review short link", () => {

@@ -29,6 +29,7 @@ export const SERVICE_AREA_CHANGED = [
   "src/content/services.ts",
   "src/content/suburbs.ts",
   "src/content/topical-map.ts",
+  "src/lib/schema.ts",
   "src/lib/sitemap-dates.ts",
 ] as const;
 

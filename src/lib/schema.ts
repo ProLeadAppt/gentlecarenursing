@@ -56,6 +56,7 @@ export function getLocalBusinessSchema() {
     description: ELEVATOR_PITCH,
     url: INTEGRATIONS.siteUrl,
     logo: `${INTEGRATIONS.siteUrl}/images/logo.png`,
+    image: `${INTEGRATIONS.siteUrl}/images/logo.png`,
     telephone: SITE.phone || undefined,
     email: SITE.email || undefined,
     address: postalAddress(),
