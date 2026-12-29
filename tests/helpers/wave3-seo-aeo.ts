@@ -9,6 +9,9 @@ export const WAVE3_CHANGED = [
   "src/components/sections/PremiumNursingCare.tsx",
   "src/components/sections/PremiumServicesHub.tsx",
   "src/components/sections/PremiumSupportCare.tsx",
+  "src/components/sections/PremiumFundingCare.tsx",
+  "src/components/sections/PremiumCommunityNursing.tsx",
+  "src/components/sections/ServiceRegionPageLayout.tsx",
   "src/content/services.ts",
 ] as const;
 
@@ -19,6 +22,7 @@ export const WAVE3_ADDED = [
   "src/components/sections/ConditionCareLinks.tsx",
   "src/content/nursing-answers.ts",
   "src/content/condition-care-links.ts",
+  "src/components/sections/CareNeedsGuide.tsx",
 ] as const;
 
 export function isWave3Changed(path: string) {

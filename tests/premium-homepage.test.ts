@@ -51,7 +51,7 @@ test("one audience gateway retains full caveats and existing private-care route"
   }
   assert.match(html, /subject to DVA eligibility and clinical assessment/);
   assert.equal(WHO_WE_SUPPORT.items[3].href, "/private-nursing");
-  assert.match(readFileSync("src/content/services.ts", "utf8"), /Private in-home nursing is nursing and personal care you pay for yourself/);
+  assert.match(readFileSync("src/content/services.ts", "utf8"), /Private nursing at home is nursing and personal care in a person's home that they pay for themselves/);
   for (const item of OUR_SERVICES.items) assert.ok(html.includes(`href="${item.href}"`));
   for (const href of ["/services", "/areas", "/faq", "/referrers", "/referral"]) assert.ok(html.includes(`href="${href}"`));
   assert.doesNotMatch(html, /Care-Needs Guide|Not sure which page fits your situation|Plain answers/);

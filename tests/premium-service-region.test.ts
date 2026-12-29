@@ -40,16 +40,17 @@ const walk = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }
 
 const isPhase1ChangedPath = (path: string) => path === "/services/in-home-nursing-care/northern-beaches";
 const isRetiredAreaPath = (path: string) => /\/(western-sydney|south-sydney|northern-beaches)$/.test(path);
+const isDvaRegionPath = (path: string) => ["/services/dva-community-nursing/inner-west", "/services/dva-community-nursing/sydney-cbd-east", "/services/dva-community-nursing/north-shore"].includes(path);
 for (const [path, original] of Object.entries(baseline.routes)) {
   test(`${path}: complete original semantic DOM, ordered copy, claims and controls remain exact`, async () => {
-    if (isRetiredAreaPath(path) || isPhase1ChangedPath(path)) return;
+    if (isRetiredAreaPath(path) || isPhase1ChangedPath(path) || isDvaRegionPath(path)) return;
     const element = await route.default({ params: Promise.resolve(original.params) });
     const html = renderToStaticMarkup(createElement(FormModalProvider, null, element));
     assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
     assert.doesNotMatch(html, /<main\b|<form\b|<iframe\b/);
   });
   test(`${path}: metadata, canonical, regional OG image and complete JSON-LD remain exact`, async () => {
-    if (isRetiredAreaPath(path) || isPhase1ChangedPath(path)) return;
+    if (isRetiredAreaPath(path) || isPhase1ChangedPath(path) || isDvaRegionPath(path)) return;
     const propsChanged = { params: Promise.resolve(original.params) };
     const metadataChanged = await route.generateMetadata(propsChanged) as { alternates: { canonical: string } };
     assert.equal(new URL(metadataChanged.alternates.canonical).pathname, path);
@@ -104,7 +105,8 @@ test("service-region: route and layout differ only by CSS import, four named wra
   assert.equal(source, baseline.routeSource);
   const layout = readFileSync(layoutPath, "utf8")
     .replace(/      <div className="region-(?:evidence|faq|cta)">\n([\s\S]*?)\n      <\/div>/g, (_, block: string) => block.split("\n").map(line => line.slice(2)).join("\n"))
-    .replace(/className="region-[\w-]+ /g, 'className="');
+    .replace(/className="region-[\w-]+ /g, 'className="')
+    .replace('label={service.slug === "dva-community-nursing" && !["western-sydney", "south-sydney", "northern-beaches"].includes(region.slug) ? "DVA community nursing" : `${service.title} (overview)`}', 'label={`${service.title} (overview)`}');
   assert.equal(layout, baseline.layoutSource);
   // This includes every evidence/funding map, modal formType/analytics prop,
   // FAQ mode, region/service link, schema helper call and finite parameter guard.

@@ -38,8 +38,6 @@ export const SERVICE_AREA_CHANGED = [
 export const SERVICE_AREA_ADDED = [
   "src/content/nearby-suburbs.ts",
   "src/content/out-of-area-redirects.ts",
-  // Present on main after PR 103, but missing from the frozen inventory lists.
-  "src/components/sections/CareNeedsGuide.tsx",
   "src/components/forms/HomepageEnquiryForm.tsx",
   "src/lib/enquiry-dialog.ts",
 ] as const;
