@@ -5,6 +5,42 @@
 
 export const DVA_UPDATED = "2026-12-29";
 
+export function formatAustralianDate(isoDate: string): string {
+  const [year, month, day] = isoDate.split("-").map(Number);
+  const months = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+  ];
+  return `${day} ${months[month - 1]} ${year}`;
+}
+
+export const DVA_UPDATED_LABEL = formatAustralianDate(DVA_UPDATED);
+
+export const DVA_ELIGIBILITY_ROWS = [
+  {
+    card: "Gold Card",
+    dvaName: "Veteran Card, All Conditions",
+    whatDvaSays:
+      "You may be able to get Community Nursing if you have an assessed clinical need for nursing or personal care at home.",
+  },
+  {
+    card: "White Card",
+    dvaName: "Veteran Card, Specific Conditions",
+    whatDvaSays:
+      "You may be able to get it if the care is clinically necessary for an accepted service-related condition, a DVA-accepted mental health condition, or treatment under Non-Liability Health Care or Provisional Access to Medical Treatment.",
+  },
+] as const;
+
 export const DVA_PANEL_URL =
   "https://www.dva.gov.au/providers/community-nursing-services-and-providers/panel-of-community-nursing-providers";
 export const DVA_COMMUNITY_NURSING_URL =

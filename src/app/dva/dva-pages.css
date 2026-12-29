@@ -21,28 +21,67 @@
   margin-top: 1rem;
 }
 .premium-care.premium-dva .dva-table-wrap {
-  overflow-x: auto;
   margin-top: 1.5rem;
+  max-width: 100%;
 }
-.premium-care.premium-dva table {
+.premium-care.premium-dva .dva-eligibility-table {
+  display: none;
   width: 100%;
-  min-width: 36rem;
   border-collapse: collapse;
   background: var(--care-paper);
 }
-.premium-care.premium-dva th,
-.premium-care.premium-dva td {
+.premium-care.premium-dva .dva-eligibility-table th,
+.premium-care.premium-dva .dva-eligibility-table td {
   border-top: 1px solid var(--care-rule);
   padding: 1rem 1rem 1rem 0;
   text-align: left;
   vertical-align: top;
 }
-.premium-care.premium-dva thead th {
+.premium-care.premium-dva .dva-eligibility-table thead th {
   color: var(--care-berry);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+.premium-care.premium-dva .dva-eligibility-cards {
+  display: grid;
+  gap: 1rem;
+}
+.premium-care.premium-dva .dva-eligibility-card {
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--care-rule);
+  background: var(--care-paper);
+}
+.premium-care.premium-dva .dva-eligibility-card h3 {
+  font-size: 1.25rem;
+}
+.premium-care.premium-dva .dva-eligibility-card dl {
+  margin: 1rem 0 0;
+}
+.premium-care.premium-dva .dva-eligibility-card dl > div + div {
+  margin-top: 0.875rem;
+}
+.premium-care.premium-dva .dva-eligibility-card dt {
+  color: var(--care-berry);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.premium-care.premium-dva .dva-eligibility-card dd {
+  margin: 0.35rem 0 0;
+  color: var(--care-muted);
+  overflow-wrap: anywhere;
+}
+@media (min-width: 48rem) {
+  .premium-care.premium-dva .dva-eligibility-table {
+    display: table;
+  }
+  .premium-care.premium-dva .dva-eligibility-cards {
+    display: none;
+  }
 }
 .premium-care.premium-dva .dva-steps {
   margin: 1.25rem 0 0;

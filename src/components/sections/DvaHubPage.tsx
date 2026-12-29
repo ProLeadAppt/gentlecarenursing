@@ -12,12 +12,14 @@ import {
 import {
   DVA_AREA_LINKS,
   DVA_COMMUNITY_NURSING_URL,
+  DVA_ELIGIBILITY_ROWS,
   DVA_GOLD_CARD_URL,
   DVA_HUB_ANSWER,
   DVA_HUB_FAQS,
   DVA_HUB_H1,
   DVA_PANEL_URL,
   DVA_UPDATED,
+  DVA_UPDATED_LABEL,
   DVA_VHC_URL,
   DVA_WHITE_CARD_URL,
 } from "@/content/dva-pages";
@@ -85,7 +87,9 @@ export function DvaHubPage() {
           <p className="care-lead">
             Gentle Care Nursing Services is listed on the <PanelLink /> for ACT and NSW (list updated November 2026).
           </p>
-          <p className="care-updated">Last updated {DVA_UPDATED}</p>
+          <p className="care-updated">
+            Last updated <time dateTime={DVA_UPDATED}>{DVA_UPDATED_LABEL}</time>
+          </p>
           <div className="care-actions">
             <FormModalTrigger formType="contact" size="xl" variant="primary" className="care-button">
               Request Care
@@ -106,7 +110,7 @@ export function DvaHubPage() {
             DVA decides who can get this care. Having a card does not always mean you will get it. Your GP or DVA can tell you if you are eligible.
           </p>
           <div className="dva-table-wrap">
-            <table>
+            <table className="dva-eligibility-table">
               <thead>
                 <tr>
                   <th scope="col">Card</th>
@@ -115,18 +119,36 @@ export function DvaHubPage() {
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <th scope="row">Gold Card</th>
-                  <td>Veteran Card, All Conditions</td>
-                  <td>You may be able to get Community Nursing if you have an assessed clinical need for nursing or personal care at home.</td>
-                </tr>
-                <tr>
-                  <th scope="row">White Card</th>
-                  <td>Veteran Card, Specific Conditions</td>
-                  <td>You may be able to get it if the care is clinically necessary for an accepted service-related condition, a DVA-accepted mental health condition, or treatment under Non-Liability Health Care or Provisional Access to Medical Treatment.</td>
-                </tr>
+                {DVA_ELIGIBILITY_ROWS.map((row) => (
+                  <tr key={row.card}>
+                    <th scope="row">{row.card}</th>
+                    <td>{row.dvaName}</td>
+                    <td>{row.whatDvaSays}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
+            <div className="dva-eligibility-cards">
+              {DVA_ELIGIBILITY_ROWS.map((row) => (
+                <article className="dva-eligibility-card" key={row.card}>
+                  <h3>{row.card}</h3>
+                  <dl>
+                    <div>
+                      <dt>Card</dt>
+                      <dd>{row.card}</dd>
+                    </div>
+                    <div>
+                      <dt>DVA name</dt>
+                      <dd>{row.dvaName}</dd>
+                    </div>
+                    <div>
+                      <dt>What DVA says</dt>
+                      <dd>{row.whatDvaSays}</dd>
+                    </div>
+                  </dl>
+                </article>
+              ))}
+            </div>
           </div>
           <p className="dva-copy">For a White Card, DVA says the provider must check eligibility with DVA before services start.</p>
           <p className="dva-copy">

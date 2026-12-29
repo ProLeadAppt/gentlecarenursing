@@ -8,10 +8,13 @@ import { FormModalProvider } from "../src/contexts/FormModalContext";
 import { DvaHubPage } from "../src/components/sections/DvaHubPage";
 import {
   DVA_AREA_PAGES,
+  DVA_ELIGIBILITY_ROWS,
   DVA_HUB_DESCRIPTION,
   DVA_HUB_FAQS,
   DVA_HUB_H1,
   DVA_HUB_TITLE,
+  DVA_UPDATED,
+  DVA_UPDATED_LABEL,
   EASTERN_EXTRA_FAQS,
   HUNTERS_HILL_SUBURBS,
   INNER_WEST_SUBURBS,
@@ -48,6 +51,16 @@ test("DVA hub keeps the title, publishes the new H1 and meta, and matches FAQ sc
   assert.match(readFileSync("src/app/dva/page.tsx", "utf8"), /title: DVA_HUB_TITLE/);
   assert.equal((hubHtml.match(/<h1\b/g) ?? []).length, 1);
   assert.ok(hubHtml.includes(DVA_HUB_H1));
+  assert.match(hubHtml, new RegExp(`Last updated <time[^>]*date[Tt]ime="${DVA_UPDATED}"[^>]*>${DVA_UPDATED_LABEL}</time>`));
+  assert.equal(DVA_UPDATED_LABEL, "29 December 2026");
+  assert.doesNotMatch(hubHtml, /Last updated 2026-12-29/);
+  assert.match(hubHtml, /dva-eligibility-table/);
+  assert.match(hubHtml, /dva-eligibility-cards/);
+  for (const row of DVA_ELIGIBILITY_ROWS) {
+    assert.ok(hubHtml.includes(row.card), row.card);
+    assert.ok(hubHtml.includes(row.dvaName), row.dvaName);
+    assert.ok(hubHtml.includes(row.whatDvaSays), row.whatDvaSays);
+  }
   const faq = schemas(hubHtml).find((node) => node["@type"] === "FAQPage");
   assert.deepEqual(faq.mainEntity.map((item: { name: string }) => item.name), DVA_HUB_FAQS.map((item) => item.question));
   for (const item of DVA_HUB_FAQS) {
