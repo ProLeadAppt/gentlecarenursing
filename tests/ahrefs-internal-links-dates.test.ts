@@ -106,6 +106,7 @@ test("repo config does not block Netlify Next.js skew protection", () => {
   assert.equal(existsSync("src/middleware.ts"), false);
   assert.equal(existsSync("proxy.ts"), false);
   assert.doesNotMatch(netlify, /NETLIFY_NEXT_PLUGIN_SKIP/);
+  assert.match(netlify, /NETLIFY_NEXT_SKEW_PROTECTION\s*=\s*"true"/);
   assert.doesNotMatch(netlify, /NETLIFY_NEXT_SKEW_PROTECTION\s*=\s*"?(false|0)"?/);
   assert.doesNotMatch(netlify, /from = "\/_next\/static/);
   assert.doesNotMatch(nextConfig, /deploymentId/);
