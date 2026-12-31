@@ -17,6 +17,7 @@ import { ServiceOverviewTable } from "./ServiceOverviewTable";
 import { ConditionCareLinks } from "./ConditionCareLinks";
 import { DAILY_LIVING_LINK } from "@/content/condition-care-links";
 import { POST_HOSPITAL_HOME_ANSWER } from "@/content/nursing-answers";
+import { AREA_LINK_PHRASES, AREAS_SERVED } from "@/content/areas-served";
 
 // Explicit opt-in for existing standalone service routes. Funding and regional
 // pages retain their shared layouts. Keep original data and interactions;
@@ -163,6 +164,13 @@ export function PremiumSupportCare({ service }: { service: keyof typeof pageData
         <div className="care-wrap">
           <div className="care-section-head"><h2 id={`${service}-related-title`}>Related pages that help families move faster</h2><p>Useful next steps, reading, and referral paths for people comparing options.</p></div>
           <div className="care-three-columns">{data.relatedLinks!.map(link => <article className="care-related" key={link.href}><h3>{link.title}</h3>{link.description && <p>{link.description}</p>}<Link className="care-text-link" href={link.href}>Explore {link.title}<ArrowRight aria-hidden="true" /></Link></article>)}</div>
+        </div>
+      </section>}
+
+      {(service === "personal-care" || service === "assistance-with-daily-living") && <section className="care-section" aria-labelledby={`${service}-area-title`}>
+        <div className="care-wrap">
+          <div className="care-section-head"><h2 id={`${service}-area-title`}>Personal care by area</h2><p>Open the personal care page for the area where support is needed.</p></div>
+          <ul className="care-audiences">{AREAS_SERVED.map(area => <li key={area.slug}><Link className="care-text-link" href={`/services/personal-care-daily-living/${area.slug}`}>Personal care in {AREA_LINK_PHRASES[area.slug]}<ArrowRight aria-hidden="true" /></Link></li>)}</ul>
         </div>
       </section>}
 

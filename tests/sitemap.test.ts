@@ -45,7 +45,7 @@ test("article sitemap entries retain recorded content dates", () => {
   }
 });
 
-test("audited articles keep publication dates and share the 14 December modification date", () => {
+test("audited articles keep publication dates and do not move dateModified backwards", () => {
   const entries = sitemap();
   for (const [slug, dates] of Object.entries(AUDITED_BLOG_DATES)) {
     const post = getBlogPostBySlug(slug);

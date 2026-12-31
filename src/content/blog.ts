@@ -25,6 +25,7 @@ export interface BlogPost {
   category: BlogCategory;
   author: BlogAuthor;
   publishedAt: string;
+  /** Later of main's published dateModified and the last git content change. Falls back to publishedAt. */
   updatedAt?: string;
   readingTimeMinutes: number;
   featuredImageSrc?: string;
@@ -311,19 +312,22 @@ export function getAllBlogCategories(): BlogCategory[] {
   return Array.from(categories);
 }
 
+export function getBlogDateModified(post: Pick<BlogPost, "publishedAt" | "updatedAt">): string {
+  return post.updatedAt ?? post.publishedAt;
+}
+
 export function getRelatedPosts(currentSlug: string, limit = 3): BlogPost[] {
   const current = getBlogPostBySlug(currentSlug);
   if (!current) return [];
 
-  if (current.relatedSlugs?.length) {
-    const related = current.relatedSlugs
-      .map((s) => getBlogPostBySlug(s))
-      .filter((p): p is BlogPost => !!p)
-      .slice(0, limit);
-    if (related.length >= limit) return related;
-  }
-
-  return getAllBlogPosts()
-    .filter((p) => p.slug !== currentSlug)
+  const related = (current.relatedSlugs ?? [])
+    .map((s) => getBlogPostBySlug(s))
+    .filter((p): p is BlogPost => !!p)
     .slice(0, limit);
+
+  if (related.length >= limit) return related;
+
+  const seen = new Set([currentSlug, ...related.map((post) => post.slug)]);
+  const extras = getAllBlogPosts().filter((post) => !seen.has(post.slug));
+  return [...related, ...extras].slice(0, limit);
 }

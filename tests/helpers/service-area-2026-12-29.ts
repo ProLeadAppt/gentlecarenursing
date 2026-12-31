@@ -45,6 +45,12 @@ export const SERVICE_AREA_CHANGED = [
   "src/components/sections/ServiceRegionPageLayout.tsx",
   "src/components/sections/FaqAccordion.tsx",
   "src/components/sections/FaqPreview.tsx",
+  "src/content/blog.ts",
+  "src/app/blog/[slug]/page.tsx",
+  "src/components/sections/DvaAreaPage.tsx",
+  "src/components/sections/PremiumFundingCare.tsx",
+  "src/components/sections/PremiumSupportCare.tsx",
+  "src/components/sections/BlogPostLayout.tsx",
 ] as const;
 
 export const SERVICE_AREA_ADDED = [

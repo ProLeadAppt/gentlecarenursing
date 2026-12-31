@@ -52,11 +52,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const entry = getSuburbBySlug(suburb);
   if (!entry) return {};
 
-  return createMetadata({
-    title: suburbMetaTitle(entry),
-    description: suburbMetaDescription(entry),
+  const northStrathfieldTitle = "In-Home Nursing North Strathfield | Gentle Care";
+  const northStrathfieldDescription =
+    "In-home nursing and personal care in North Strathfield (2137, City of Canada Bay). Ask about NDIS, DVA, aged care or private support. Call 1300 004 267.";
+
+  const metadata = createMetadata({
+    title: entry.slug === "north-strathfield" ? northStrathfieldTitle : suburbMetaTitle(entry),
+    description: entry.slug === "north-strathfield" ? northStrathfieldDescription : suburbMetaDescription(entry),
     canonical: `${INTEGRATIONS.siteUrl}/suburbs/${entry.slug}`,
   });
+
+  if (entry.slug === "north-strathfield") {
+    return { ...metadata, title: { absolute: northStrathfieldTitle } };
+  }
+  return metadata;
 }
 
 /**

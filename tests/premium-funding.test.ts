@@ -87,8 +87,9 @@ for (const { pathway, data } of pages) {
     assert.ok(copy.includes("References provide general programme or service information, not provider-specific verification."));
     const expectedH2 = elements(original, "h2").map(match => text(match[2]));
     if (pathway === "private-nursing") expectedH2.unshift(PRIVATE_NURSING_HOME_ANSWER.question);
+    if (pathway === "ndis") expectedH2.splice(expectedH2.indexOf("Related pages that help families move faster"), 0, "NDIS support by area");
     assert.deepEqual(elements(html, "h2").map(match => text(match[2])), expectedH2, "Hero, evidence, process, who, support, related, why, FAQ, final CTA order");
-    assert.equal((html.match(/<section\b/g) ?? []).length, 9);
+    assert.equal((html.match(/<section\b/g) ?? []).length, pathway === "ndis" ? 10 : 9);
   });
 
   test(`${pathway}: complete evidence terms, values, source provenance and limitations remain paired`, () => {
@@ -114,11 +115,18 @@ for (const { pathway, data } of pages) {
     assert.deepEqual(schemas(html), schemas(original));
     const currentLinks = links(html).filter(href => !href.startsWith("#")).sort();
     const originalLinks = links(original).sort();
-    assert.deepEqual(currentLinks, originalLinks);
+    if (pathway === "ndis") {
+      for (const href of originalLinks) assert.ok(currentLinks.includes(href), href);
+      for (const slug of ["north-shore", "hunters-hill-and-surrounds", "inner-west", "sydney-cbd-east"]) {
+        assert.ok(currentLinks.includes(`/services/ndis-services/${slug}`), slug);
+      }
+    } else {
+      assert.deepEqual(currentLinks, originalLinks);
+    }
     for (const href of links(html).filter(href => href.startsWith("/"))) {
       const slug = /^\/blog\/([^/]+)$/.exec(href)?.[1];
       const conditionSlug = /^\/conditions\/([^/]+)$/.exec(href)?.[1];
-      const regionMatch = /^\/services\/dva-community-nursing\/([^/]+)$/.exec(href);
+      const regionMatch = /^\/services\/(?:dva-community-nursing|ndis-services)\/([^/]+)$/.exec(href);
       assert.ok(
         existsSync(`src/app${href === "/" ? "" : href}/page.tsx`)
           || (slug && existsSync("src/app/blog/[slug]/page.tsx") && getBlogPostBySlug(slug))
