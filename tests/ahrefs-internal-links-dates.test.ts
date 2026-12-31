@@ -17,7 +17,15 @@ nativeRequire.extensions[".css"] = () => undefined;
 const render = (child: React.ReactNode) =>
   renderToStaticMarkup(createElement(FormModalProvider, null, child));
 
-test("blog JSON-LD dateModified falls back to publishedAt and uses git content dates", () => {
+const MAIN_DATE_MODIFIED: Record<string, string> = {
+  "choosing-the-right-home-care-provider": "2026-12-14",
+  "understanding-ndis-in-home-nursing": "2026-12-14",
+  "supporting-a-loved-one-after-hospital": "2026-12-14",
+  "what-families-should-know-about-aged-care": "2026-12-14",
+  "tips-for-family-carers-avoiding-burnout": "2026-12-14",
+};
+
+test("blog JSON-LD dateModified falls back to publishedAt and does not move backwards from main", () => {
   for (const post of getAllBlogPosts()) {
     const schema = getArticleSchema({
       ...post,
@@ -27,6 +35,8 @@ test("blog JSON-LD dateModified falls back to publishedAt and uses git content d
     assert.equal(schema.datePublished, post.publishedAt);
     assert.equal(schema.dateModified, post.updatedAt ?? post.publishedAt);
     assert.ok(schema.dateModified >= schema.datePublished);
+    const mainDate = MAIN_DATE_MODIFIED[post.slug];
+    if (mainDate) assert.ok(schema.dateModified >= mainDate, `${post.slug} ${schema.dateModified} < ${mainDate}`);
   }
 });
 

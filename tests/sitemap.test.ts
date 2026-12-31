@@ -6,11 +6,11 @@ import { getBlogPostBySlug } from "../src/content/blog";
 import { getArticleSchema } from "../src/lib/schema";
 
 const AUDITED_BLOG_DATES: Record<string, { publishedAt: string; updatedAt: string }> = {
-  "choosing-the-right-home-care-provider": { publishedAt: "2025-10-08", updatedAt: "2026-11-05" },
-  "understanding-ndis-in-home-nursing": { publishedAt: "2025-11-15", updatedAt: "2026-06-10" },
-  "supporting-a-loved-one-after-hospital": { publishedAt: "2025-08-12", updatedAt: "2026-12-04" },
-  "what-families-should-know-about-aged-care": { publishedAt: "2025-09-20", updatedAt: "2026-04-28" },
-  "tips-for-family-carers-avoiding-burnout": { publishedAt: "2025-07-05", updatedAt: "2026-12-04" },
+  "choosing-the-right-home-care-provider": { publishedAt: "2025-10-08", updatedAt: "2026-12-14" },
+  "understanding-ndis-in-home-nursing": { publishedAt: "2025-11-15", updatedAt: "2026-12-14" },
+  "supporting-a-loved-one-after-hospital": { publishedAt: "2025-08-12", updatedAt: "2026-12-14" },
+  "what-families-should-know-about-aged-care": { publishedAt: "2025-09-20", updatedAt: "2026-12-14" },
+  "tips-for-family-carers-avoiding-burnout": { publishedAt: "2025-07-05", updatedAt: "2026-12-14" },
 };
 
 test("sitemap includes the public services linked from navigation and service pages", () => {
@@ -45,7 +45,7 @@ test("article sitemap entries retain recorded content dates", () => {
   }
 });
 
-test("audited articles keep publication dates and git-based modification dates", () => {
+test("audited articles keep publication dates and do not move dateModified backwards", () => {
   const entries = sitemap();
   for (const [slug, dates] of Object.entries(AUDITED_BLOG_DATES)) {
     const post = getBlogPostBySlug(slug);
