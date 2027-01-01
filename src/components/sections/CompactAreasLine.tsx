@@ -41,7 +41,7 @@ export function CompactAreasLine({
           />
           <p className="text-sm text-muted-foreground">
             <span className="font-semibold text-foreground">Across Sydney</span>
-            {" — "}
+            {": "}
             {regions.join(", ")}
             {". "}
             <Link

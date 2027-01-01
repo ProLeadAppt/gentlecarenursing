@@ -115,7 +115,7 @@ export function InstallButton({ className = "" }: { className?: string }) {
             </li>
             <li className="flex items-start gap-2">
               <span className="text-white/50">3.</span>
-              <span>Tap &quot;Add&quot; — the app appears on your home screen</span>
+              <span>Tap &quot;Add&quot;: the app appears on your home screen</span>
             </li>
           </ol>
         </div>

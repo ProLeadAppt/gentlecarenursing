@@ -49,9 +49,9 @@ export const CONDITIONS: readonly ConditionEntry[] = [
       href: "/conditions/multiple-sclerosis",
       breadcrumbParent: BREADCRUMB_PARENT,
       snippetAnswer:
-        "In-home nursing for multiple sclerosis (MS) across Sydney provides specialist nursing and personal care for people living with MS — medication support, mobility and fatigue management, continence and catheter care, and help navigating relapses safely at home — coordinated with Sydney MS clinics and neurology teams at RPA, RNSH, and Concord.",
+        "In-home nursing for multiple sclerosis (MS) across Sydney provides specialist nursing and personal care for people living with MS, including medication support, mobility and fatigue management, continence and catheter care, and help navigating relapses safely at home, coordinated with Sydney MS clinics and neurology teams at RPA, RNSH, and Concord.",
       intro:
-        "MS is a long, changing condition. Our in-home nursing and personal care across Sydney is designed to support people living with MS through both the steady periods and the harder ones — working alongside specialist MS clinics and neurology teams at RPA, Royal North Shore, and Concord, and tailoring care as needs change rather than following a fixed plan.",
+        "MS is a long, changing condition. Our in-home nursing and personal care across Sydney is designed to support people living with MS through both the steady periods and the harder ones, working alongside specialist MS clinics and neurology teams at RPA, Royal North Shore, and Concord, and tailoring care as needs change rather than following a fixed plan.",
       evidence: {
         heading: "Quick facts: in-home MS care with Gentle Care",
         intro: "Citable facts for people living with MS, families, MS Australia coordinators, and Sydney neurologists arranging in-home support.",
@@ -61,7 +61,7 @@ export const CONDITIONS: readonly ConditionEntry[] = [
           { label: "Enquiries and referrals", value: "Contact us to discuss your care needs. Relapse-period referrals are prioritised.", icon: "response" },
           { label: "Funding accepted", value: "NDIS (participants under 65 at first plan), aged care (Support at Home, CHSP for 65+), DVA Community Nursing, and private fee-for-service.", icon: "funding" },
           { label: "Scope of support", value: "Medication management (including disease-modifying therapies), continence and catheter care, fatigue and mobility support, pressure care, and family education.", icon: "scope" },
-          { label: "Caseload model", value: "Small caseload so the same experienced nurses get to know each person's MS pattern — what's a bad day versus what warrants escalation.", icon: "credential" },
+          { label: "Caseload model", value: "Small caseload so the same experienced nurses get to know each person's MS pattern: what's a bad day versus what warrants escalation.", icon: "credential" },
         ],
       },
       whoItHelps: {
@@ -80,12 +80,12 @@ export const CONDITIONS: readonly ConditionEntry[] = [
       supportAvailable: {
         title: "Types of MS Support We Provide",
         description:
-          "We tailor MS care to where you are right now — the right level of support, working alongside your MS team and GP.",
+          "We tailor MS care to where you are right now: the right level of support, working alongside your MS team and GP.",
         features: [
           {
             title: "Medication and Symptom Management",
             description:
-              "Support with disease-modifying therapies, symptom medications, and the practical side of staying on a complex regime — without making medical decisions outside your treating team.",
+              "Support with disease-modifying therapies, symptom medications, and the practical side of staying on a complex regime, without making medical decisions outside your treating team.",
           },
           {
             title: "Continence and Catheter Care",
@@ -95,12 +95,12 @@ export const CONDITIONS: readonly ConditionEntry[] = [
           {
             title: "Mobility, Fatigue and Falls Prevention",
             description:
-              "Practical support around transfers, mobility aids, energy management, and home safety — particularly important during relapse recovery and progression.",
+              "Practical support around transfers, mobility aids, energy management, and home safety, particularly important during relapse recovery and progression.",
           },
           {
             title: "Pressure Care and Skin Integrity",
             description:
-              "Regular monitoring of pressure points, repositioning support, and early escalation of skin changes — vital when mobility is reduced.",
+              "Regular monitoring of pressure points, repositioning support, and early escalation of skin changes, vital when mobility is reduced.",
           },
           {
             title: "Family Education and Respite",
@@ -117,7 +117,7 @@ export const CONDITIONS: readonly ConditionEntry[] = [
           {
             title: "Consistent Nurses Across Relapses",
             description:
-              "Our deliberately small caseload means the same nurses see you through good and harder periods — they learn your baseline so they notice when something's changed.",
+              "Our deliberately small caseload means the same nurses see you through good and harder periods. They learn your baseline so they notice when something's changed.",
           },
           {
             title: "Coordinated With Your Treating Team",
@@ -142,7 +142,7 @@ export const CONDITIONS: readonly ConditionEntry[] = [
           id: "ms-relapse",
           question: "Can you support someone during an MS relapse at home?",
           answer:
-            "Yes, where it's clinically safe. Our nurses work alongside your neurology team to support symptom management, mobility, and personal care during relapses — and escalate quickly to your specialist or GP if anything warrants in-person review. We do not replace acute care; we complement it.",
+            "Yes, where it's clinically safe. Our nurses work alongside your neurology team to support symptom management, mobility, and personal care during relapses, and escalate quickly to your specialist or GP if anything warrants in-person review. We do not replace acute care; we complement it.",
         },
         {
           id: "ms-pediatric",
@@ -154,7 +154,7 @@ export const CONDITIONS: readonly ConditionEntry[] = [
       cta: {
         title: "Discuss in-home MS support",
         description:
-          "Tell us where you're at — newly diagnosed, navigating a relapse, or supporting progressive MS — and we'll talk through practical options for care at home.",
+          "Tell us where you're at: newly diagnosed, navigating a relapse, or supporting progressive MS, and we'll talk through practical options for care at home.",
       },
     },
   },
@@ -169,9 +169,9 @@ export const CONDITIONS: readonly ConditionEntry[] = [
       href: "/conditions/motor-neurone-disease",
       breadcrumbParent: BREADCRUMB_PARENT,
       snippetAnswer:
-        "In-home nursing for motor neurone disease (MND) across Sydney provides specialist nursing and progressive care planning — PEG feeding, tracheostomy and suctioning support, non-invasive ventilation management, symptom relief, and family education — coordinated with Sydney MND clinics, neurology teams, and specialist palliative care services.",
+        "In-home nursing for motor neurone disease (MND) across Sydney provides specialist nursing and progressive care planning, including PEG feeding, tracheostomy and suctioning support, non-invasive ventilation management, symptom relief, and family education, coordinated with Sydney MND clinics, neurology teams, and specialist palliative care services.",
       intro:
-        "MND moves quickly, and the care plan needs to keep up. Our in-home nursing across Sydney supports people living with MND and their families through every stage — coordinating with Sydney MND specialist services, neurology teams at RPA and other tertiary hospitals, and specialist palliative care providers, with a small consistent team that learns the household and adapts as needs change.",
+        "MND moves quickly, and the care plan needs to keep up. Our in-home nursing across Sydney supports people living with MND and their families through every stage, coordinating with Sydney MND specialist services, neurology teams at RPA and other tertiary hospitals, and specialist palliative care providers, with a small consistent team that learns the household and adapts as needs change.",
       evidence: {
         heading: "Quick facts: in-home MND care with Gentle Care",
         intro: "Citable facts for people living with MND, families, MND NSW coordinators, neurologists, and palliative care teams arranging in-home support.",
@@ -181,7 +181,7 @@ export const CONDITIONS: readonly ConditionEntry[] = [
           { label: "Response window", value: "MND referrals prioritised, with visits often starting within 24 to 48 hours of referral given the pace of progression.", icon: "response" },
           { label: "Funding accepted", value: "NDIS (under 65 at first plan), aged care (65+, Support at Home / CHSP), DVA Community Nursing, and private fee-for-service.", icon: "funding" },
           { label: "Scope of support", value: "PEG feeding, tracheostomy and suctioning support, non-invasive ventilation (BiPAP) management, symptom relief, personal care with dignity, and family education.", icon: "scope" },
-          { label: "Care model", value: "Small, consistent team across the disease course — including the final stages when family support matters most.", icon: "credential" },
+          { label: "Care model", value: "Small, consistent team across the disease course, including the final stages when family support matters most.", icon: "credential" },
         ],
       },
       whoItHelps: {
@@ -210,17 +210,17 @@ export const CONDITIONS: readonly ConditionEntry[] = [
           {
             title: "Tracheostomy Care and Suctioning Support",
             description:
-              "Airway care, suctioning support, stoma site monitoring, and tube changes as directed by the treating team — delivered in the home by experienced nurses.",
+              "Airway care, suctioning support, stoma site monitoring, and tube changes as directed by the treating team, delivered in the home by experienced nurses.",
           },
           {
             title: "Non-Invasive Ventilation (BiPAP) Support",
             description:
-              "Practical support for BiPAP use at home — mask fit, settings checks following the respiratory team's plan, and family education on safe use.",
+              "Practical support for BiPAP use at home: mask fit, settings checks following the respiratory team's plan, and family education on safe use.",
           },
           {
             title: "Symptom Management and Comfort",
             description:
-              "Regular monitoring and support for symptom management — pain, secretions, anxiety, sleep — in coordination with your MND specialist and palliative care team.",
+              "Regular monitoring and support for symptom management (pain, secretions, anxiety, sleep) in coordination with your MND specialist and palliative care team.",
           },
           {
             title: "Family Education and Respite",
@@ -237,17 +237,17 @@ export const CONDITIONS: readonly ConditionEntry[] = [
           {
             title: "Experienced Clinical Team",
             description:
-              "Our nurses have hands-on experience with PEG, tracheostomy, BiPAP, and progressive neurological conditions in the community — so we're not learning your equipment as we go.",
+              "Our nurses have hands-on experience with PEG, tracheostomy, BiPAP, and progressive neurological conditions in the community, so we're not learning your equipment as we go.",
           },
           {
             title: "Calm, Consistent Presence",
             description:
-              "Small caseload means the same nurses see you and your family through changes — important for trust and confidence at this stage of life.",
+              "Small caseload means the same nurses see you and your family through changes, important for trust and confidence at this stage of life.",
           },
           {
             title: "Coordinated With Your MND Team",
             description:
-              "We work from MND clinic and specialist plans, liaise with palliative care services, and communicate changes that matter — so the plan stays current.",
+              "We work from MND clinic and specialist plans, liaise with palliative care services, and communicate changes that matter, so the plan stays current.",
           },
         ],
       },
@@ -262,7 +262,7 @@ export const CONDITIONS: readonly ConditionEntry[] = [
           id: "mnd-end-of-life",
           question: "Can you support end-of-life care at home for MND?",
           answer:
-            "Yes, where it's clinically safe and the family wishes it. We coordinate with specialist palliative care services across Sydney for symptom management, comfort care, and family support in the final stages. We don't replace specialist palliative care — we complement it with consistent in-home nursing presence.",
+            "Yes, where it's clinically safe and the family wishes it. We coordinate with specialist palliative care services across Sydney for symptom management, comfort care, and family support in the final stages. We don't replace specialist palliative care. We complement it with consistent in-home nursing presence.",
         },
         {
           id: "mnd-equipment",
@@ -274,7 +274,7 @@ export const CONDITIONS: readonly ConditionEntry[] = [
       cta: {
         title: "Discuss in-home MND support",
         description:
-          "Tell us about your situation and we'll talk through what safe, consistent in-home care could look like — at the stage you're at now and as needs change.",
+          "Tell us about your situation and we'll talk through what safe, consistent in-home care could look like at the stage you're at now and as needs change.",
       },
     },
   },
@@ -289,9 +289,9 @@ export const CONDITIONS: readonly ConditionEntry[] = [
       href: "/conditions/parkinsons-disease",
       breadcrumbParent: BREADCRUMB_PARENT,
       snippetAnswer:
-        "In-home nursing for Parkinson's disease across Sydney provides personalised support for people living with Parkinson's — careful medication timing (which matters more in Parkinson's than almost any other condition), falls prevention, swallowing safety, and help managing both motor and non-motor symptoms — coordinated with Sydney movement disorder clinics at RPA, RNSH, and other tertiary services.",
+        "In-home nursing for Parkinson's disease across Sydney provides personalised support for people living with Parkinson's, including careful medication timing (which matters more in Parkinson's than almost any other condition), falls prevention, swallowing safety, and help managing both motor and non-motor symptoms, coordinated with Sydney movement disorder clinics at RPA, RNSH, and other tertiary services.",
       intro:
-        "Parkinson's is more than the tremor it's often associated with — it's a complex condition where medication timing, falls risk, swallowing, sleep, and mood all matter together. Our in-home nursing and personal care across Sydney supports people living with Parkinson's and their families, working alongside movement disorder specialists at RPA, Royal North Shore, and other Sydney teams.",
+        "Parkinson's is more than the tremor it's often associated with. It's a complex condition where medication timing, falls risk, swallowing, sleep, and mood all matter together. Our in-home nursing and personal care across Sydney supports people living with Parkinson's and their families, working alongside movement disorder specialists at RPA, Royal North Shore, and other Sydney teams.",
       evidence: {
         heading: "Quick facts: in-home Parkinson's care with Gentle Care",
         intro: "Citable facts for people living with Parkinson's, families, aged care assessors, neurologists, and Parkinson's NSW coordinators arranging in-home support.",
@@ -301,7 +301,7 @@ export const CONDITIONS: readonly ConditionEntry[] = [
           { label: "Enquiries and referrals", value: "Contact us to discuss your care needs. Post-fall and post-hospital referrals are prioritised.", icon: "response" },
           { label: "Funding accepted", value: "Aged care (Support at Home / CHSP for most people 65+), DVA Community Nursing, NDIS (for people under 65 with significant disability), and private fee-for-service.", icon: "funding" },
           { label: "Scope of support", value: "Precise medication timing, falls prevention, swallowing safety, mobility and transfer support, personal care, and non-motor symptom monitoring (sleep, mood, cognition).", icon: "scope" },
-          { label: "Caseload model", value: "Small caseload so the same nurses learn each person's 'on' and 'off' patterns — vital for safe care planning around medication windows.", icon: "credential" },
+          { label: "Caseload model", value: "Small caseload so the same nurses learn each person's 'on' and 'off' patterns, vital for safe care planning around medication windows.", icon: "credential" },
         ],
       },
       whoItHelps: {
@@ -320,17 +320,17 @@ export const CONDITIONS: readonly ConditionEntry[] = [
       supportAvailable: {
         title: "Types of Parkinson's Support We Provide",
         description:
-          "We tailor care to where Parkinson's sits in someone's life — early independence support, mid-stage daily help, or advanced complex care.",
+          "We tailor care to where Parkinson's sits in someone's life: early independence support, mid-stage daily help, or advanced complex care.",
         features: [
           {
             title: "Medication Timing and Management",
             description:
-              "Support with the exacting Parkinson's medication schedule — getting doses on time matters because being late can trigger 'off' periods, falls, and swallowing risk. We work from the neurologist's plan and don't adjust without consultation.",
+              "Support with the exacting Parkinson's medication schedule: getting doses on time matters because being late can trigger 'off' periods, falls, and swallowing risk. We work from the neurologist's plan and don't adjust without consultation.",
           },
           {
             title: "Falls Prevention and Mobility Support",
             description:
-              "Practical home assessments for thresholds, rugs, bathroom transfers, and mobility aids — falls are the leading cause of injury and hospital admission in Parkinson's.",
+              "Practical home assessments for thresholds, rugs, bathroom transfers, and mobility aids. Falls are the leading cause of injury and hospital admission in Parkinson's.",
           },
           {
             title: "Swallowing Safety and Mealtime Support",
@@ -340,19 +340,19 @@ export const CONDITIONS: readonly ConditionEntry[] = [
           {
             title: "Personal Care With Dignity",
             description:
-              "Gentle assistance with bathing, dressing, grooming, and toileting — timed around the person's 'on' periods wherever possible so they can do as much as they're able.",
+              "Gentle assistance with bathing, dressing, grooming, and toileting, timed around the person's 'on' periods wherever possible so they can do as much as they're able.",
           },
           {
             title: "Non-Motor Symptom Monitoring",
             description:
-              "Watching for changes in sleep, mood, cognition, blood pressure, and continence — non-motor symptoms can affect quality of life as much as motor symptoms and often warrant specialist review.",
+              "Watching for changes in sleep, mood, cognition, blood pressure, and continence. Non-motor symptoms can affect quality of life as much as motor symptoms and often warrant specialist review.",
           },
         ],
       },
       whyChoose: {
         title: "Why Choose Gentle Care for Parkinson's",
         description:
-          "Good Parkinson's care depends on consistency — the same nurses recognising someone's patterns over time.",
+          "Good Parkinson's care depends on consistency: the same nurses recognising someone's patterns over time.",
         reasons: [
           {
             title: "Consistency Across Visits",
@@ -367,7 +367,7 @@ export const CONDITIONS: readonly ConditionEntry[] = [
           {
             title: "Falls and Safety Focus",
             description:
-              "Falls prevention runs through everything we do — from bathroom transfers to mobility aids to home environment changes.",
+              "Falls prevention runs through everything we do, from bathroom transfers to mobility aids to home environment changes.",
           },
         ],
       },
@@ -382,19 +382,19 @@ export const CONDITIONS: readonly ConditionEntry[] = [
           id: "parkinsons-medication",
           question: "Can your nurses manage Parkinson's medication timing?",
           answer:
-            "Yes. We work from the prescribing neurologist's medication plan and support people to take medications on schedule — which matters more in Parkinson's than almost any other condition because being late can trigger 'off' periods, falls, and swallowing risk. We don't adjust doses without the treating team.",
+            "Yes. We work from the prescribing neurologist's medication plan and support people to take medications on schedule, which matters more in Parkinson's than almost any other condition because being late can trigger 'off' periods, falls, and swallowing risk. We don't adjust doses without the treating team.",
         },
         {
           id: "parkinsons-falls",
           question: "How do you help with falls prevention?",
           answer:
-            "Falls prevention runs through every visit — we look at the home environment (rugs, lighting, thresholds), support safe transfers and mobility, escort to higher-risk activities like bathing, and watch for signs that medication timing or 'off' periods are contributing to instability so the GP or neurologist can review.",
+            "Falls prevention runs through every visit. We look at the home environment (rugs, lighting, thresholds), support safe transfers and mobility, escort to higher-risk activities like bathing, and watch for signs that medication timing or 'off' periods are contributing to instability so the GP or neurologist can review.",
         },
       ],
       cta: {
         title: "Discuss in-home Parkinson's support",
         description:
-          "Tell us about your situation — newly diagnosed, managing mid-stage Parkinson's, or supporting someone with advanced Parkinson's — and we'll talk through practical home care options.",
+          "Tell us about your situation: newly diagnosed, managing mid-stage Parkinson's, or supporting someone with advanced Parkinson's, and we'll talk through practical home care options.",
       },
     },
   },
@@ -409,9 +409,9 @@ export const CONDITIONS: readonly ConditionEntry[] = [
       href: "/conditions/spinal-cord-injury",
       breadcrumbParent: BREADCRUMB_PARENT,
       snippetAnswer:
-        "In-home nursing for spinal cord injury (SCI) across Sydney provides skilled support for daily routines, bowel and bladder management, pressure injury prevention, autonomic dysreflexia awareness, and respiratory support — coordinated with Royal Rehab (Ryde) and the Prince of Wales Hospital Spinal Cord Injury Service.",
+        "In-home nursing for spinal cord injury (SCI) across Sydney provides skilled support for daily routines, bowel and bladder management, pressure injury prevention, autonomic dysreflexia awareness, and respiratory support, coordinated with Royal Rehab (Ryde) and the Prince of Wales Hospital Spinal Cord Injury Service.",
       intro:
-        "After spinal cord injury, getting home is often the goal — but doing it safely needs the right clinical backup. Our in-home nursing across Sydney supports people living with SCI, working alongside Royal Rehab (Ryde) and the Prince of Wales Hospital Spinal Cord Injury Service — the two main Sydney inpatient SCI rehab pathways — and continuing the disciplined routines that protect skin, bowel, bladder, and respiratory health long-term.",
+        "After spinal cord injury, getting home is often the goal, but doing it safely needs the right clinical backup. Our in-home nursing across Sydney supports people living with SCI, working alongside Royal Rehab (Ryde) and the Prince of Wales Hospital Spinal Cord Injury Service, the two main Sydney inpatient SCI rehab pathways, and continuing the disciplined routines that protect skin, bowel, bladder, and respiratory health long-term.",
       evidence: {
         heading: "Quick facts: in-home SCI care with Gentle Care",
         intro: "Citable facts for people living with SCI, families, NDIS support coordinators, SCI specialists, and discharge planners arranging in-home support.",
@@ -421,13 +421,13 @@ export const CONDITIONS: readonly ConditionEntry[] = [
           { label: "Response window", value: "Discharge-from-rehab referrals prioritised, with structured visit schedules confirmed before discharge wherever possible.", icon: "response" },
           { label: "Funding accepted", value: "NDIS (most SCI participants), DVA Community Nursing, aged care (for older participants), private fee-for-service, and ILC funding where applicable.", icon: "funding" },
           { label: "Scope of support", value: "Bowel and bladder management, indwelling and intermittent catheter care, pressure injury monitoring and prevention, autonomic dysreflexia awareness, respiratory support including suctioning where indicated, and personal care.", icon: "scope" },
-          { label: "Care model", value: "Routines protect long-term SCI health — the same nurses, doing the same checks, on schedule. Small caseload makes that possible.", icon: "credential" },
+          { label: "Care model", value: "Routines protect long-term SCI health: the same nurses, doing the same checks, on schedule. Small caseload makes that possible.", icon: "credential" },
         ],
       },
       whoItHelps: {
         title: "Who In-Home SCI Care Is For",
         description:
-          "Our SCI in-home support is designed for people at every stage after spinal cord injury — recent discharge, established home routines, or new complications.",
+          "Our SCI in-home support is designed for people at every stage after spinal cord injury: recent discharge, established home routines, or new complications.",
         audiences: [
           "Adults recently discharged from Royal Rehab or POW SCI Service setting up home routines",
           "NDIS participants with established SCI needing daily personal and clinical support",
@@ -450,7 +450,7 @@ export const CONDITIONS: readonly ConditionEntry[] = [
           {
             title: "Pressure Injury Prevention",
             description:
-              "Regular pressure point monitoring, repositioning support, transfer technique, and skin care — the core of long-term SCI health and the highest-priority preventive routine.",
+              "Regular pressure point monitoring, repositioning support, transfer technique, and skin care: the core of long-term SCI health and the highest-priority preventive routine.",
           },
           {
             title: "Autonomic Dysreflexia Awareness",
@@ -460,12 +460,12 @@ export const CONDITIONS: readonly ConditionEntry[] = [
           {
             title: "Respiratory Support",
             description:
-              "For people with higher-level injuries, suctioning support, secretion management, and monitoring of breathing — coordinated with the SCI respiratory team.",
+              "For people with higher-level injuries, suctioning support, secretion management, and monitoring of breathing, coordinated with the SCI respiratory team.",
           },
           {
             title: "Personal Care and Transfers",
             description:
-              "Skilled help with bathing, dressing, hoisting and transfers, and daily routines — preserving dignity and protecting carer (and client) backs.",
+              "Skilled help with bathing, dressing, hoisting and transfers, and daily routines, preserving dignity and protecting carer (and client) backs.",
           },
         ],
       },
@@ -477,7 +477,7 @@ export const CONDITIONS: readonly ConditionEntry[] = [
           {
             title: "Same Nurses Across Routines",
             description:
-              "Pressure care, bowel programs, and catheter management all benefit from continuity — the same nurses notice subtle changes (a darker patch of skin, a different bowel pattern) that a rotating roster wouldn't catch.",
+              "Pressure care, bowel programs, and catheter management all benefit from continuity: the same nurses notice subtle changes (a darker patch of skin, a different bowel pattern) that a rotating roster wouldn't catch.",
           },
           {
             title: "Worked Alongside Sydney SCI Services",
@@ -487,7 +487,7 @@ export const CONDITIONS: readonly ConditionEntry[] = [
           {
             title: "Education for Families and Carers",
             description:
-              "We teach safe transfer technique, pressure care, and early warning signs — so family and other supports work with us, not against us.",
+              "We teach safe transfer technique, pressure care, and early warning signs, so family and other supports work with us, not against us.",
           },
         ],
       },
@@ -502,7 +502,7 @@ export const CONDITIONS: readonly ConditionEntry[] = [
           id: "sci-rehab",
           question: "Do you work with Royal Rehab and POW Spinal Cord Injury Service?",
           answer:
-            "Yes. We routinely coordinate with discharge planners and SCI clinical teams at Royal Rehab (Ryde) and the Prince of Wales Hospital Spinal Cord Injury Service — the two main inpatient SCI rehab pathways in Sydney. Care plans continue the rehab approach rather than restart it.",
+            "Yes. We routinely coordinate with discharge planners and SCI clinical teams at Royal Rehab (Ryde) and the Prince of Wales Hospital Spinal Cord Injury Service, the two main inpatient SCI rehab pathways in Sydney. Care plans continue the rehab approach rather than restart it.",
         },
         {
           id: "sci-dysreflexia",
@@ -514,7 +514,7 @@ export const CONDITIONS: readonly ConditionEntry[] = [
       cta: {
         title: "Discuss in-home SCI support",
         description:
-          "Tell us where you are — leaving rehab, established at home, or facing new complications — and we'll talk through what safe, consistent in-home care could look like.",
+          "Tell us where you are: leaving rehab, established at home, or facing new complications, and we'll talk through what safe, consistent in-home care could look like.",
       },
     },
   },
@@ -529,9 +529,9 @@ export const CONDITIONS: readonly ConditionEntry[] = [
       href: "/conditions/acquired-brain-injury",
       breadcrumbParent: BREADCRUMB_PARENT,
       snippetAnswer:
-        "In-home nursing for acquired brain injury (ABI) across Sydney provides specialist support for people recovering from stroke, traumatic brain injury, or other brain injury — medication management, falls prevention, swallowing safety, behavioural-support coordination, and family education — working alongside Royal Rehab (Ryde), the POW Brain Injury Rehabilitation Service, and Westmead rehabilitation.",
+        "In-home nursing for acquired brain injury (ABI) across Sydney provides specialist support for people recovering from stroke, traumatic brain injury, or other brain injury, including medication management, falls prevention, swallowing safety, behavioural-support coordination, and family education, working alongside Royal Rehab (Ryde), the POW Brain Injury Rehabilitation Service, and Westmead rehabilitation.",
       intro:
-        "ABI recovery is rarely linear, and the support that works at six weeks isn't the same as what works at six months. Our in-home nursing across Sydney supports people recovering from stroke, traumatic brain injury, hypoxic injury, and other ABI — working alongside Royal Rehab (Ryde), the POW Brain Injury Rehabilitation Service, Westmead rehabilitation, and community ABI teams.",
+        "ABI recovery is rarely linear, and the support that works at six weeks isn't the same as what works at six months. Our in-home nursing across Sydney supports people recovering from stroke, traumatic brain injury, hypoxic injury, and other ABI, working alongside Royal Rehab (Ryde), the POW Brain Injury Rehabilitation Service, Westmead rehabilitation, and community ABI teams.",
       evidence: {
         heading: "Quick facts: in-home ABI care with Gentle Care",
         intro: "Citable facts for people living with ABI, families, NDIS coordinators, rehab teams, and discharge planners arranging in-home support.",
@@ -541,7 +541,7 @@ export const CONDITIONS: readonly ConditionEntry[] = [
           { label: "Response window", value: "Discharge-from-rehab referrals prioritised, with visits often starting within 24 to 48 hours.", icon: "response" },
           { label: "Funding accepted", value: "NDIS (most ABI participants under 65), aged care (for older participants), DVA Community Nursing, icare Lifetime Care (for catastrophic motor injuries), and private fee-for-service.", icon: "funding" },
           { label: "Scope of support", value: "Medication management, falls prevention, swallowing safety, fatigue management, behavioural-support coordination with treating teams, and family education on safe support strategies.", icon: "scope" },
-          { label: "Care model", value: "Small caseload — the same nurses recognise gradual recovery patterns and watch for the secondary changes (mood, fatigue, behaviour) families often spot last.", icon: "credential" },
+          { label: "Care model", value: "Small caseload: the same nurses recognise gradual recovery patterns and watch for the secondary changes (mood, fatigue, behaviour) families often spot last.", icon: "credential" },
         ],
       },
       whoItHelps: {
@@ -565,22 +565,22 @@ export const CONDITIONS: readonly ConditionEntry[] = [
           {
             title: "Medication Management",
             description:
-              "Support with anti-epileptic medications, blood pressure management, blood thinners (particularly post-stroke), and other prescribed regimes — without making decisions outside the treating team.",
+              "Support with anti-epileptic medications, blood pressure management, blood thinners (particularly post-stroke), and other prescribed regimes, without making decisions outside the treating team.",
           },
           {
             title: "Falls Prevention and Mobility Support",
             description:
-              "Practical falls prevention — home environment, transfers, mobility aids, and supervision during higher-risk activities. Falls are a leading cause of secondary injury after ABI.",
+              "Practical falls prevention covering home environment, transfers, mobility aids, and supervision during higher-risk activities. Falls are a leading cause of secondary injury after ABI.",
           },
           {
             title: "Swallowing Safety and Mealtime Support",
             description:
-              "Support at mealtimes with modified diet implementation per speech pathologist's plan and monitoring for aspiration signs — particularly important after stroke and in ABI with bulbar involvement.",
+              "Support at mealtimes with modified diet implementation per speech pathologist's plan and monitoring for aspiration signs, particularly important after stroke and in ABI with bulbar involvement.",
           },
           {
             title: "Behavioural Support Coordination",
             description:
-              "We work alongside specialist behaviour support practitioners and treating teams, implementing strategies that have been planned by qualified clinicians — we don't develop independent behaviour plans.",
+              "We work alongside specialist behaviour support practitioners and treating teams, implementing strategies that have been planned by qualified clinicians. We don't develop independent behaviour plans.",
           },
           {
             title: "Family Education and Respite",
@@ -592,7 +592,7 @@ export const CONDITIONS: readonly ConditionEntry[] = [
       whyChoose: {
         title: "Why Choose Gentle Care for ABI",
         description:
-          "ABI recovery happens in small steps over months and years — and the right support recognises and supports those steps.",
+          "ABI recovery happens in small steps over months and years, and the right support recognises and supports those steps.",
         reasons: [
           {
             title: "Consistent Nurses Across Recovery",
@@ -628,13 +628,13 @@ export const CONDITIONS: readonly ConditionEntry[] = [
           id: "abi-behaviour",
           question: "Can you support someone with behavioural changes after ABI?",
           answer:
-            "We work alongside specialist behaviour support practitioners and treating teams to implement plans they've developed. We don't independently develop behaviour plans — that's specialist work — but our nurses are experienced with the behavioural changes that can follow ABI and implement strategies consistently and calmly.",
+            "We work alongside specialist behaviour support practitioners and treating teams to implement plans they've developed. We don't independently develop behaviour plans, as that's specialist work, but our nurses are experienced with the behavioural changes that can follow ABI and implement strategies consistently and calmly.",
         },
       ],
       cta: {
         title: "Discuss in-home ABI support",
         description:
-          "Tell us about your situation — leaving rehab, established at home, or facing new challenges — and we'll talk through what consistent in-home care could look like.",
+          "Tell us about your situation: leaving rehab, established at home, or facing new challenges, and we'll talk through what consistent in-home care could look like.",
       },
     },
   },
@@ -649,9 +649,9 @@ export const CONDITIONS: readonly ConditionEntry[] = [
       href: "/conditions/cerebral-palsy",
       breadcrumbParent: BREADCRUMB_PARENT,
       snippetAnswer:
-        "In-home nursing for cerebral palsy across Sydney provides personalised NDIS-funded support at every life stage — from school-age routines and complex clinical care (PEG feeding, catheter management, pressure care) to adult independent living and transition planning — working alongside the Sydney Children's Hospitals Network, Royal Rehab, and Cerebral Palsy Alliance.",
+        "In-home nursing for cerebral palsy across Sydney provides personalised NDIS-funded support at every life stage, from school-age routines and complex clinical care (PEG feeding, catheter management, pressure care) to adult independent living and transition planning, working alongside the Sydney Children's Hospitals Network, Royal Rehab, and Cerebral Palsy Alliance.",
       intro:
-        "Cerebral palsy is a lifelong condition, and the right support changes through every stage of life. Our in-home nursing across Sydney supports NDIS participants with cerebral palsy and their families — coordinating with the Sydney Children's Hospitals Network (Westmead and Randwick), Royal Rehab transition clinics, and Cerebral Palsy Alliance — with a small consistent team that learns each person's communication, routines, and clinical needs.",
+        "Cerebral palsy is a lifelong condition, and the right support changes through every stage of life. Our in-home nursing across Sydney supports NDIS participants with cerebral palsy and their families, coordinating with the Sydney Children's Hospitals Network (Westmead and Randwick), Royal Rehab transition clinics, and Cerebral Palsy Alliance, with a small consistent team that learns each person's communication, routines, and clinical needs.",
       evidence: {
         heading: "Quick facts: in-home cerebral palsy care with Gentle Care",
         intro: "Citable facts for NDIS participants with cerebral palsy, families, support coordinators, paediatric specialists, and Cerebral Palsy Alliance coordinators arranging in-home support.",
@@ -661,13 +661,13 @@ export const CONDITIONS: readonly ConditionEntry[] = [
           { label: "Enquiries and referrals", value: "Contact us to discuss your care needs. Hospital-discharge and transition referrals are prioritised.", icon: "response" },
           { label: "Funding accepted", value: "NDIS (primary funding for most CP participants), DVA Community Nursing where eligible, aged care (for older participants), and private fee-for-service.", icon: "funding" },
           { label: "Scope of support", value: "Personal care and daily routines, complex care (PEG feeding, catheter management, bowel program, pressure care), seizure-aware support where relevant, school and community participation, and family education.", icon: "scope" },
-          { label: "Care model", value: "Small caseload so the same nurses learn each person's communication style, routines, and clinical baseline — continuity matters more here than almost anywhere.", icon: "credential" },
+          { label: "Care model", value: "Small caseload so the same nurses learn each person's communication style, routines, and clinical baseline. Continuity matters more here than almost anywhere.", icon: "credential" },
         ],
       },
       whoItHelps: {
         title: "Who In-Home CP Care Is For",
         description:
-          "Our CP support is for participants at every life stage — school-age, transition, and adult — and the families and care teams supporting them.",
+          "Our CP support is for participants at every life stage, including school-age, transition, and adult, and the families and care teams supporting them.",
         audiences: [
           "School-age NDIS participants with CP needing personal and clinical support at home",
           "Adolescents transitioning from paediatric to adult NDIS pathways",
@@ -685,7 +685,7 @@ export const CONDITIONS: readonly ConditionEntry[] = [
           {
             title: "Personal Care and Daily Routines",
             description:
-              "Skilled help with bathing, dressing, grooming, toileting, transfers, and mealtimes — delivered at the participant's pace and according to the routines that work for them.",
+              "Skilled help with bathing, dressing, grooming, toileting, transfers, and mealtimes, delivered at the participant's pace and according to the routines that work for them.",
           },
           {
             title: "PEG Feeding and Enteral Nutrition",
@@ -695,12 +695,12 @@ export const CONDITIONS: readonly ConditionEntry[] = [
           {
             title: "Bowel Program and Continence Care",
             description:
-              "Bowel program support, catheter management where used, and continence routines — supporting dignity and reducing complications.",
+              "Bowel program support, catheter management where used, and continence routines, supporting dignity and reducing complications.",
           },
           {
             title: "Pressure Care and Skin Integrity",
             description:
-              "Regular monitoring of pressure points, repositioning support, and early escalation of skin changes — particularly important for participants with limited mobility.",
+              "Regular monitoring of pressure points, repositioning support, and early escalation of skin changes, particularly important for participants with limited mobility.",
           },
           {
             title: "Seizure-Aware Support",
@@ -712,7 +712,7 @@ export const CONDITIONS: readonly ConditionEntry[] = [
       whyChoose: {
         title: "Why Choose Gentle Care for Cerebral Palsy",
         description:
-          "CP care benefits enormously from continuity — the same people learning communication, routines, and clinical baseline.",
+          "CP care benefits enormously from continuity: the same people learning communication, routines, and clinical baseline.",
         reasons: [
           {
             title: "Same Nurses Across Years",
@@ -722,12 +722,12 @@ export const CONDITIONS: readonly ConditionEntry[] = [
           {
             title: "Family Partnership",
             description:
-              "We work with families, not just for them — partnering on routines, sharing knowledge, and offering meaningful respite that doesn't disrupt the household.",
+              "We work with families, not just for them, partnering on routines, sharing knowledge, and offering meaningful respite that doesn't disrupt the household.",
           },
           {
             title: "Transition-Aware Support",
             description:
-              "We support adolescents and adults through transition from paediatric to adult NDIS pathways — a stage when continuity often breaks and families feel left to navigate alone.",
+              "We support adolescents and adults through transition from paediatric to adult NDIS pathways, a stage when continuity often breaks and families feel left to navigate alone.",
           },
         ],
       },
@@ -742,19 +742,19 @@ export const CONDITIONS: readonly ConditionEntry[] = [
           id: "cp-paediatric",
           question: "Do you support school-age participants with CP?",
           answer:
-            "Yes. Our team supports school-age NDIS participants with CP — typically focused on home routines (morning, after-school, evening, weekend) and clinical needs like PEG feeding, catheter management, or seizure-aware support. We coordinate with paediatric teams at the Sydney Children's Hospitals Network where relevant.",
+            "Yes. Our team supports school-age NDIS participants with CP, typically focused on home routines (morning, after-school, evening, weekend) and clinical needs like PEG feeding, catheter management, or seizure-aware support. We coordinate with paediatric teams at the Sydney Children's Hospitals Network where relevant.",
         },
         {
           id: "cp-transition",
           question: "Can you support transition from paediatric to adult NDIS pathways?",
           answer:
-            "Yes. Transition is one of the moments when continuity often breaks for people with CP and their families. We can support before, during, and after transition — keeping the same nurses and routines while the broader plan changes around them.",
+            "Yes. Transition is one of the moments when continuity often breaks for people with CP and their families. We can support before, during, and after transition, keeping the same nurses and routines while the broader plan changes around them.",
         },
       ],
       cta: {
         title: "Discuss in-home cerebral palsy support",
         description:
-          "Tell us about the participant and what stage of life they're at — school-age, transition, or adult — and we'll talk through what consistent in-home care could look like.",
+          "Tell us about the participant and what stage of life they're at: school-age, transition, or adult, and we'll talk through what consistent in-home care could look like.",
       },
     },
   },

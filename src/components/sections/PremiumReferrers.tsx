@@ -26,7 +26,7 @@ const REFERRER_FAQS = [
   {
     question: "Will I receive updates after care begins?",
     answer:
-      "Yes. With the client’s consent, we provide clear updates at key points—after assessment, when care begins, and if there are significant changes. We’re happy to join case meetings or case conferences when needed.",
+      "Yes. With the client’s consent, we provide clear updates at key points: after assessment, when care begins, and if there are significant changes. We’re happy to join case meetings or case conferences when needed.",
   },
 ] as const;
 

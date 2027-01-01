@@ -56,7 +56,7 @@ function buildRegionEvidence(data: ServiceRegionPageData): readonly EvidenceItem
     "ndis-services":
       "Self-Managed, Plan-Managed and NDIA-Managed NDIS participants. Core Supports and Capacity Building line items where applicable.",
     "dva-community-nursing":
-      "DVA Community Nursing programme — claims submitted directly to the Department of Veterans' Affairs; no out-of-pocket cost for clinically required, approved care.",
+      "DVA Community Nursing programme: claims submitted directly to the Department of Veterans' Affairs; no out-of-pocket cost for clinically required, approved care.",
     "in-home-nursing-care":
       "NDIS, DVA Community Nursing, aged care (Support at Home, CHSP), and private fee-for-service.",
     "personal-care-daily-living":
@@ -86,7 +86,7 @@ function buildRegionEvidence(data: ServiceRegionPageData): readonly EvidenceItem
     },
     {
       label: "Service area",
-      value: `${region.region}, Sydney — including ${suburbList}.`,
+      value: `${region.region}, Sydney, including ${suburbList}.`,
       icon: "area",
     },
     {
