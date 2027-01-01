@@ -12,7 +12,7 @@ export const metadata = createMetadata({
     "For NDIS support coordinators, plan managers and discharge planners who want to refer someone to Gentle Care Nursing Services.",
   canonical,
   openGraph: {
-    images: [{ url: "/images/og/referrers.png", width: 1200, height: 630, alt: "For Referrers — Gentle Care Nursing Services" }],
+    images: [{ url: "/images/og/referrers.png", width: 1200, height: 630, alt: "For Referrers: Gentle Care Nursing Services" }],
   },
 });
 

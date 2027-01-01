@@ -43,7 +43,7 @@ export default function ReviewPage() {
               <span className="text-primary">choosing Gentle Care</span>
             </h1>
             <p className="mt-5 text-lg sm:text-xl text-muted-foreground leading-relaxed">
-              Your honest feedback helps us improve — and helps other families
+              Your honest feedback helps us improve, and helps other families
               find care that feels right.
             </p>
           </div>

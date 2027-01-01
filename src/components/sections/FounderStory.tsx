@@ -78,7 +78,7 @@ export function FounderStory({
                 &ldquo;{quote}&rdquo;
               </p>
               <cite className="mt-3 block text-sm font-semibold text-primary not-italic">
-                — {name}
+                {name}
               </cite>
             </motion.blockquote>
           </div>

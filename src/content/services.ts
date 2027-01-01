@@ -996,11 +996,11 @@ export const HOSPITAL_AT_HOME_PAGE: ServicePageData = {
     intro: "Citable facts for hospital discharge planners, GPs, families, and case managers arranging step-down care across Sydney.",
     items: [
       { label: "Service area", value: "The Lower North Shore, Hunters Hill and surrounding areas, the Inner West, and the Eastern Suburbs.", icon: "area", references: [INTERNAL_SOURCE] },
-      { label: "Hospitals coordinated with", value: "Discharge planners at RPA, Westmead, Royal North Shore, St Vincent's, and Concord — among other Sydney metropolitan hospitals.", icon: "credential" },
+      { label: "Hospitals coordinated with", value: "Discharge planners at RPA, Westmead, Royal North Shore, St Vincent's, and Concord, among other Sydney metropolitan hospitals.", icon: "credential" },
       { label: "Care framework", value: "Step-down support that complements NSW Health Hospital in the Home (HITH) and Out of Hospital Care pathways, not a replacement for hospital-led HITH services.", icon: "credential" },
       { label: "Response window", value: "Discharge referrals prioritised, with structured visit schedules confirmed before discharge wherever possible.", icon: "response", references: [INTERNAL_SOURCE] },
       { label: "Funding accepted", value: "NDIS, DVA Community Nursing, aged care (Support at Home, CHSP), and private fee-for-service.", icon: "funding", references: [NDIS_SOURCE, DVA_SOURCE, AGED_CARE_SOURCE] },
-      { label: "Scope of support", value: "Observations, medication management, wound care, mobility and transfer support, personal care, and family education — with clear escalation pathways.", icon: "scope", references: [INTERNAL_SOURCE] },
+      { label: "Scope of support", value: "Observations, medication management, wound care, mobility and transfer support, personal care, and family education, with clear escalation pathways.", icon: "scope", references: [INTERNAL_SOURCE] },
     ],
   },
 
